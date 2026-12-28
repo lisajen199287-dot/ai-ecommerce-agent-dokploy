@@ -4,7 +4,7 @@ AI 电商智能体  |  仓山 1.94 灰度环境单点登录切换
 
 一、更新前
 • 备份现有 /data 卷，保留上一版镜像、运行时配置和路由。切换时先停旧副本，再启动新副本，避免同时写同一个卷。
-• 另行安全接收 .env.sso，在现有应用 Environment 中合并这 8 项运行时变量，保留 AI 网关等其他变量。确认 AIEC_AUTH_MODE=sso，AIEC_SSO_ADMINS={}。不要将密钥放进 ZIP、构建参数、前端、截图或群聊。未加载配置会继续使用旧密码。
+• 另行安全接收 .env.sso，在现有应用 Environment 中合并这 8 项运行时变量，保留 AI 网关等其他变量。确认 AIEC_AUTH_MODE=sso，AIEC_SSO_ADMINS={}。不要将密钥放进 ZIP、构建参数、前端、截图或群聊。公开版不含预设共享密码。只上传 ZIP 而不配置环境变量不会启用单点登录。
 
 二、部署
 • 使用 Dokploy 的 Drop 上传同目录下的 ai-ecommerce-agent-dokploy.zip。Build Path 为 /，Build Type 为 Dockerfile，文件为 Dockerfile，Context 为 .，容器端口 8080。沿用 /data 持久卷。
@@ -13,7 +13,7 @@ AI 电商智能体  |  仓山 1.94 灰度环境单点登录切换
 
 三、上线验收
 1. https://portalgray.cii-group.com/dokpoly/aiec/healthz 应返回 HTTP 200 且 ok 为 true。
-2. 从下面的登录入口测试，确认跳转至仓山认证页。使用已授权的 connectdemo 账号，确认返回个人工作台、地址栏不保留 code 和 state、个人账号无企业成员管理权限、退出后不能再进入受限页面。
+2. 从下面的登录入口测试，确认跳转至仓山认证页。使用已授权的测试账号，确认返回个人工作台、地址栏不保留 code 和 state、个人账号无企业成员管理权限、退出后不能再进入受限页面。
    https://portalgray.cii-group.com/dokpoly/aiec/auth/cangshan/login
 3. 已登记的回调如下，仅供配置核对，不要把它作为菜单链接或直接打开验收。
    https://portalgray.cii-group.com/dokpoly/aiec/auth/cangshan/callback
@@ -21,4 +21,4 @@ AI 电商智能体  |  仓山 1.94 灰度环境单点登录切换
 5. 如切换失败，回退至上一版镜像、原环境变量和路由，必要时配合相应卷备份恢复。请反馈出错步骤、时间和 HTTP 状态码。
 
 部署 ZIP 的 SHA-256
-771e9e326e009f945763527abaefa609caf110e2e8c944bf0ecdf4e445e39963
+888193550898c2322cb036d3144f9047bc93860625ef1d17935006654168b3ce

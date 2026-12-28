@@ -1,6 +1,6 @@
 # AI 电商智能体 · 仓山 1.94 部署包
 
-[打开最新版本，下载部署包](https://github.com/lisajen199287-dot/ai-ecommerce-agent-dokploy/releases/latest) · [查看上线说明](./DEPLOY.txt)
+[下载部署包 ZIP](https://github.com/lisajen199287-dot/ai-ecommerce-agent-dokploy/releases/latest/download/ai-ecommerce-agent-dokploy.zip) · [查看最新发布](https://github.com/lisajen199287-dot/ai-ecommerce-agent-dokploy/releases/latest) · [查看上线说明](./DEPLOY.txt)
 
 在发布页的 **Assets** 下下载 **ai-ecommerce-agent-dokploy.zip**，约 469 MiB。将这个 ZIP 原样上传到 Dokploy 的 Drop。GitHub 自动生成的 Source code 压缩包只包含说明文件，无法用于部署。
 
@@ -14,4 +14,4 @@
 
 从同一个发布版本下载 ZIP、DEPLOY.txt 和 SHA256SUMS，放在同一目录。Linux 下运行 `sha256sum -c SHA256SUMS`，macOS 下运行 `shasum -a 256 -c SHA256SUMS`。
 
-此仓库用于交付部署文件，实际运行的源码、前端构建产物和 Linux 依赖位于发布附件中。私密运行时配置由项目负责人另行提供。
+此仓库用于交付部署文件，实际运行的源码、前端构建产物和 Linux 依赖位于发布附件中。公开版不含默认共享密码或实例密钥，私密运行时配置由项目负责人另行提供。
