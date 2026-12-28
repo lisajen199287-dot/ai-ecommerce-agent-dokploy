@@ -169,11 +169,14 @@ class SsoGateway:
         if previous:
             await asyncio.to_thread(self.directory.leave, previous.api)
         self.sessions[key] = Session(token, api, identity.account, identity.team, expiry, time.time())
-        home = "/support/inbox" if profile["role"] == "support" else "/"
-        response = RedirectResponse(self.mount + "/#" + home, 303, headers=HEADERS)
+        response = self.workbench(profile)
         self.cookie(response, self.flow_cookie, "", 0)
         self.cookie(response, self.session_cookie, key, ttl)
         return response
+
+    def workbench(self, profile):
+        home = "/support/inbox" if profile["role"] == "support" else "/"
+        return RedirectResponse(self.mount + "/#" + home, 303, headers=HEADERS)
 
     async def validate(self, key, session, force=False):
         async with session.lock:
@@ -224,6 +227,18 @@ class SsoGateway:
         key = request.cookies.get(self.session_cookie)
         session = self.sessions.get(key)
         if path == LOGIN and method == "GET":
+            if session:
+                # A portal bookmark can be opened repeatedly. Recheck the platform
+                # identity and local permissions before reusing the original session.
+                try:
+                    profile = await self.validate(key, session, force=True)
+                except Failure as error:
+                    if error.status not in (401, 403):
+                        raise
+                    if self.sessions.pop(key, None):
+                        await asyncio.to_thread(self.directory.leave, session.api)
+                else:
+                    return self.workbench(profile)
             return self.begin(request)
         if path == CALLBACK and method == "GET":
             return await self.finish(request)

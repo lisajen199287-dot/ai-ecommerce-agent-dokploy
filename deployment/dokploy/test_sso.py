@@ -230,6 +230,7 @@ class TestSSO(TestCase):
         response = c.get(callback)
         self.assertEqual(response.status_code, 303)
         self.assertEqual(response.headers["location"], home + "#/")
+        self.assertEqual(c.get(mount + LOGIN).headers["location"], home + "#/")
         self.check_cookie(response, flow, home, 0)
         self.check_cookie(response, session, home, 3600)
         self.assertNotIn(flow, c.cookies)
@@ -257,6 +258,43 @@ class TestSSO(TestCase):
         self.assertEqual(c.get(workspace + "/care").status_code, 401)
         self.assertEqual(c.get(asset).status_code, 401)
 
+    def test_repeat_entry_validates_and_keeps_existing_login(self):
+        c = self.connect(team=None)
+        key = c.cookies[SESSION]
+        session = self.app.sso.sessions[key]
+        expiry = session.expires
+        self.fake.calls.clear()
+        r = c.get(LOGIN)
+        self.assertEqual((r.status_code, r.headers["location"]), (303, "/#/"))
+        self.assertEqual([p.split("/")[-1] for p in self.fake.calls], ["introspect", "context"])
+        self.assertNotIn("set-cookie", r.headers)
+        self.assertNotIn(FLOW, c.cookies)
+        self.assertIs(self.app.sso.sessions[key], session)
+        self.assertEqual(session.expires, expiry)
+        self.assertEqual(len(self.fake.used), 1)
+        self.assertEqual(c.post(LOGOUT).status_code, 303)
+        self.start(c)
+
+    def test_repeat_entry_rejects_invalid_sessions_and_handles_outage(self):
+        c = self.connect()
+        self.fake.failed = True
+        self.assertEqual(c.get(LOGIN).status_code, 503)
+        self.assertNotIn(FLOW, c.cookies)
+        self.fake.failed = False
+        self.fake.tokens.clear()
+        self.start(c)
+        self.assertEqual(c.get("/auth/me").status_code, 401)
+
+        c = self.connect()
+        self.app.sso.sessions[c.cookies[SESSION]].expires = 0
+        self.start(c)
+        self.assertEqual(c.get("/auth/me").status_code, 401)
+
+        c = self.connect()
+        self.fake.tokens[self.fake.used[-1]]["account_id"] = "another-account"
+        self.start(c)
+        self.assertEqual(c.get("/auth/me").status_code, 401)
+
     def test_proxy_strips_mount(self):
         mount = "/dokpoly/aiec"
         self.fake.public = ORIGIN + mount
@@ -276,6 +314,7 @@ class TestSSO(TestCase):
         self.assertIn(f'href="{mount + LOGIN}"', c.get(mount + "/").text)
         r = c.get(self.start(c, team=None, mount=mount))
         self.assertEqual(r.headers["location"], mount + "/#/")
+        self.assertEqual(c.get(mount + LOGIN).headers["location"], mount + "/#/")
         self.assertIn("aiec-user", c.get(mount + "/").text)
         c.headers["X-AIEC-Member"] = c.get(mount + "/auth/me").json()["member"]
         self.assertEqual(c.get(self.api(c, mount) + "/market").status_code, 200)
@@ -352,8 +391,10 @@ class TestSSO(TestCase):
         self.assertEqual(c.get("/auth/members").status_code, 403)
         prior = self.role(admin, "c", "support")
         self.assertEqual(admin.post("/auth/members", json=dict(prior, role="admin")).status_code, 409)
+        self.start(c, "c")
         self.assertEqual(c.get("/auth/me").status_code, 401)
         c = self.connect("c")
+        self.assertEqual(c.get(LOGIN).headers["location"], "/#/support/inbox")
         self.assertEqual(self.api(c), a)
         self.assertEqual(c.get(a + "/care").status_code, 200)
         self.assertEqual(c.post(a + "/care/settings", json={}).status_code, 403)
