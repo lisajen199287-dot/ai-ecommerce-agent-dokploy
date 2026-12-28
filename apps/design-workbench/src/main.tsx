@@ -1,5 +1,5 @@
-import {account} from './identity';
-import {PermissionGate,watchIdentity} from './components/Account';
+import {account,watchIdentity} from './identity';
+import {PermissionGate} from './components/Account';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';

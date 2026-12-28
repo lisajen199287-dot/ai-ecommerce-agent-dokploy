@@ -2,6 +2,10 @@
 
 从 GitHub 的 `main` 分支直接构建。根目录的 [Dockerfile](./Dockerfile) 会编译前端、安装 Python 依赖，并下载和校验模型及字体。首次构建需要联网。
 
+## 单点登录
+
+电商首页会自动发起仓山授权。通过门户首次免密进入还需要仓山识别当前客户的登录状态。认证端可使用[仓山授权页接入模块及说明](./deployment/cangshan/README.md)。若已有兼容的免密入口，设置电商运行时变量 `AIEC_SSO_AUTHORIZE_URL` 即可使用该入口。
+
 ## 在 Dokploy 部署
 
 | 设置 | 值 |

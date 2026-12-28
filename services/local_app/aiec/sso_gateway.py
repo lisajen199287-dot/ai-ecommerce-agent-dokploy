@@ -24,6 +24,8 @@ HEADERS = {
 }
 LOGIN = "/auth/cangshan/login"
 LOGOUT = "/auth/cangshan/logout"
+SIGNED_OUT = "/auth/cangshan/signed-out"
+PORTAL_ENTRY = "/auth/cangshan/portal"
 API = "/__aiec"
 LOCAL = API + "/local/session"
 
@@ -113,6 +115,7 @@ class SsoGateway:
         # __Host- requires Path=/. On a shared gateway keep both cookies under the app.
         self.flow_cookie = "__Secure-aiec-flow" if self.mount else FLOW
         self.session_cookie = "__Secure-aiec-sso" if self.mount else SESSION
+        self.logout_cookie = self.session_cookie + "-signed-out"
 
     def cookie(self, response, name, value, seconds):
         response.set_cookie(
@@ -126,17 +129,26 @@ class SsoGateway:
         except Failure:
             return False
 
-    def begin(self, request):
+    def begin(self, request, *, automatic=False):
         now = time.time()
         self.pending = {k: v for k, v in self.pending.items() if v[0] > now}
-        self.pending.pop(request.cookies.get(self.flow_cookie), None)
+        prior = request.cookies.get(self.flow_cookie)
+        if automatic and prior in self.pending:
+            # A refresh or a second tab must not invalidate the first login.
+            _, state, verifier = self.pending[prior]
+            return self.authorize(state, verifier)
+        self.pending.pop(prior, None)
         if len(self.pending) >= 4096:
             reject("登录请求过多，请稍后重试。", 429)
         state, verifier, key = secrets.token_urlsafe(24), secrets.token_urlsafe(32), secrets.token_urlsafe(32)
         self.pending[key] = (now + 300, state, verifier)
-        response = RedirectResponse(self.platform.start(state, verifier), 303, headers=HEADERS)
+        response = self.authorize(state, verifier)
         self.cookie(response, self.flow_cookie, key, 300)
         return response
+
+    def authorize(self, state, verifier):
+        # Explicitly clear the original SPA fragment on the cross-origin redirect.
+        return RedirectResponse(self.platform.start(state, verifier) + "#", 303, headers=HEADERS)
 
     async def finish(self, request):
         saved = self.pending.pop(request.cookies.get(self.flow_cookie), None)
@@ -172,6 +184,8 @@ class SsoGateway:
         response = self.workbench(profile)
         self.cookie(response, self.flow_cookie, "", 0)
         self.cookie(response, self.session_cookie, key, ttl)
+        if self.logout_cookie in request.cookies:
+            self.cookie(response, self.logout_cookie, "", 0)
         return response
 
     def workbench(self, profile):
@@ -205,11 +219,11 @@ class SsoGateway:
         try:
             return await self.dispatch(request, main)
         except Failure as error:
-            if main or path in (LOGIN, CALLBACK):
+            if main or path in (LOGIN, PORTAL_ENTRY, CALLBACK):
                 return message(self.mount, error.detail, error.status)
             return info({"detail": error.detail, "code": "identity"}, error.status)
         except Exception:  # noqa: BLE001 - never serialize credentials or callback URLs on failure
-            if main or path in (LOGIN, CALLBACK):
+            if main or path in (LOGIN, PORTAL_ENTRY, CALLBACK):
                 return message(self.mount, "登录服务暂不可用，请联系管理员。", 503)
             return info({"detail": "身份服务暂不可用，请稍后重试。"}, 503)
 
@@ -226,6 +240,12 @@ class SsoGateway:
             self.sessions.pop(expired, None)
         key = request.cookies.get(self.session_cookie)
         session = self.sessions.get(key)
+        if method == "GET" and path == SIGNED_OUT:
+            return message(self.mount, "已退出或登录已过期。需要继续时，请重新登录。")
+        if method == "GET" and path == PORTAL_ENTRY:
+            # The portal may have switched users. Always request a fresh code
+            # for the current portal identity, even if the browser has a shop cookie.
+            return self.begin(request)
         if path == LOGIN and method == "GET":
             if session:
                 # A portal bookmark can be opened repeatedly. Recheck the platform
@@ -250,20 +270,28 @@ class SsoGateway:
                 await asyncio.to_thread(self.directory.leave, session.api)
                 ok = await self.revoke(session.token)
             response = (
-                RedirectResponse(self.mount + "/", 303, headers=HEADERS)
+                RedirectResponse(self.mount + SIGNED_OUT, 303, headers=HEADERS)
                 if ok
                 else message(self.mount, "已退出电商工作台，平台退出未确认。请同时在仓山平台退出。")
             )
             self.cookie(response, self.session_cookie, "", 0)
             self.cookie(response, self.flow_cookie, "", 0)
+            # Avoid an immediate federated sign-in from Back or a stale tab.
+            self.cookie(response, self.logout_cookie, "1", 300)
             return response
         if not session:
             if main and method == "GET":
-                return message(self.mount)
+                if request.cookies.get(self.logout_cookie) == "1":
+                    return message(self.mount, "已退出电商工作台。")
+                if h.get("sec-fetch-dest", "document") != "document" or any(
+                    "prefetch" in h.get(k, "").lower() for k in ("purpose", "sec-purpose")
+                ):
+                    return message(self.mount)
+                return self.begin(request, automatic=True)
             reject("请先使用仓山账号登录。", 401)
         if path.startswith("/assets/") and method in ("GET", "HEAD"):
             return None
-        user = await self.validate(key, session, path == "/auth/members" and method == "POST")
+        user = await self.validate(key, session, main or (path == "/auth/members" and method == "POST"))
         if main and method == "GET":
             meta = '<meta name="aiec-user" content="' + html.escape(encode(user), quote=True) + '">'
             return HTMLResponse(

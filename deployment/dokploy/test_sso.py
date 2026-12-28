@@ -13,7 +13,7 @@ from uuid import uuid4
 import httpx
 import server
 from aiec.cangshan import Config, pkce
-from aiec.sso_gateway import CALLBACK, FLOW, LOCAL, LOGIN, LOGOUT, SESSION
+from aiec.sso_gateway import CALLBACK, FLOW, LOCAL, LOGIN, LOGOUT, PORTAL_ENTRY, SESSION, SIGNED_OUT
 from starlette.testclient import TestClient
 
 ORIGIN = "https://shop.example"
@@ -124,12 +124,13 @@ class TestSSO(TestCase):
         self.assertFalse(cookie["domain"])
         self.assertTrue(cookie["secure"] and cookie["httponly"])
 
-    def start(self, c, account="amy", team="acme", mount=""):
-        start = c.get(mount + LOGIN)
+    def start(self, c, account="amy", team="acme", mount="", entry=LOGIN):
+        start = c.get(mount + entry)
         self.assertEqual(start.status_code, 303)
         self.check_cookie(start, "__Secure-aiec-flow" if mount else FLOW, mount + "/", 300)
         u = urlsplit(start.headers["location"])
-        self.assertEqual(u._replace(query="").geturl(), self.fake.portal + "/login")
+        self.assertEqual(u._replace(query="").geturl(), self.app.sso.config.authorize_url)
+        self.assertTrue(start.headers["location"].endswith("#"))
         q = parse_qs(u.query)
         self.assertEqual(q["redirect_uri"], [self.fake.public + CALLBACK])
         self.assertEqual(q["app"], ["shop"])
@@ -188,6 +189,12 @@ class TestSSO(TestCase):
             {"AIEC_PUBLIC_URL": ORIGIN + "/shop#other"},
             {"AIEC_SSO_ADMINs": "bad", "AIEC_SSO_ADMINS": "no"},
             {"AIEC_AUTH_MODE": "password"},
+            {"AIEC_SSO_AUTHORIZE_URL": "http://wrong.example/authorize"},
+            {"AIEC_SSO_AUTHORIZE_URL": "https://auth.example/authorize?next=elsewhere"},
+            {"AIEC_SSO_AUTHORIZE_URL": "https://auth.example/authorize#fragment"},
+            {"AIEC_SSO_AUTHORIZE_URL": ORIGIN + CALLBACK},
+            {"AIEC_SSO_AUTHORIZE_URL": ORIGIN + "/"},
+            {"AIEC_SSO_AUTHORIZE_URL": "https://user@auth.example/login"},
             {"AIEC_SSO_SERVICE_SECRET": ""},
         ):
             with self.assertRaises(RuntimeError):
@@ -200,6 +207,79 @@ class TestSSO(TestCase):
         self.assertEqual(self.client().post("/_login").status_code, 401)
         self.assertEqual(self.client().post(LOCAL).status_code, 401)
         self.assertEqual(self.client().get(LOGIN, headers={"host": "other.example"}).status_code, 403)
+
+    def test_auto_entry_reuses_pending_flow_and_validates_existing_session(self):
+        c = self.client()
+        callback = self.start(c, team=None, entry="/")
+        key = c.cookies[FLOW]
+        repeat = c.get("/index.html")
+        self.assertEqual(repeat.status_code, 303)
+        self.assertNotIn("set-cookie", repeat.headers)
+        self.assertEqual(c.cookies[FLOW], key)
+        self.assertEqual(parse_qs(urlsplit(repeat.headers["location"]).query)["state"],
+                         parse_qs(urlsplit(callback).query)["state"])
+        self.assertEqual(c.get(callback).status_code, 303)
+        self.fake.calls.clear()
+        self.assertIn("aiec-user", c.get("/").text)
+        self.assertEqual([x.rsplit("/", 1)[1] for x in self.fake.calls], ["introspect", "context"])
+        self.fake.tokens.clear()
+        self.assertEqual(c.get("/").status_code, 401)
+        self.assertEqual(c.get("/auth/me").status_code, 401)
+        self.assertNotIn(FLOW, c.cookies)
+
+    def test_anonymous_navigation_only_and_no_reauth_loop(self):
+        c = self.client()
+        for h in ({"Sec-Fetch-Dest": "image"}, {"Sec-Fetch-Dest": "iframe"},
+                  {"Sec-Purpose": "prefetch;prerender"}, {"Purpose": "prefetch"}):
+            self.assertNotIn("location", c.get("/", headers=h).headers)
+        self.assertEqual(c.get("/auth/me").status_code, 401)
+        self.assertEqual(c.get("/assets/app.js").status_code, 401)
+        self.assertEqual(c.get(CALLBACK).status_code, 400)
+        self.assertEqual(c.get(SIGNED_OUT).status_code, 200)
+        self.assertFalse(self.app.sso.pending)
+        self.assertNotIn(FLOW, c.cookies)
+        response = c.get("/?redirect_uri=https://wrong.invalid&account=someone&next=elsewhere")
+        q = parse_qs(urlsplit(response.headers["location"]).query)
+        self.assertEqual(set(q), {"app", "project_id", "challenge", "redirect_uri", "state"})
+        self.assertEqual(q["redirect_uri"], [ORIGIN + CALLBACK])
+
+    def test_explicit_logout_stops_auto_entry_and_allows_manual_sign_in(self):
+        c = self.connect()
+        out = c.post(LOGOUT)
+        self.assertEqual(out.headers["location"], SIGNED_OUT)
+        self.check_cookie(out, self.app.sso.logout_cookie, "/", 300)
+        for path in [SIGNED_OUT, "/", "/index.html"]:
+            r = c.get(path)
+            self.assertEqual(r.status_code, 200)
+            self.assertIn("已退出", r.text)
+            self.assertNotIn("location", r.headers)
+        self.assertNotIn(FLOW, c.cookies)
+        self.assertEqual(c.get(self.start(c)).status_code, 303)
+        self.assertNotIn(self.app.sso.logout_cookie, c.cookies)
+        self.assertIn("aiec-user", c.get("/").text)
+
+    def test_alternate_authorization_entry_keeps_token_api_isolated(self):
+        url = "https://customer.example/cangshan/authorize"
+        with patch.dict(os.environ, {"AIEC_SSO_AUTHORIZE_URL": url}):
+            self.restart()
+        self.assertEqual(self.app.sso.config.authorize_url, url)
+        self.assertEqual(self.app.sso.config.portal, ENV["AIEC_SSO_BASE_URL"])
+        c = self.client()
+        self.assertEqual(c.get(self.start(c, entry="/")).status_code, 303)
+        self.assertEqual(c.get("/auth/me").json()["account"], "amy")
+        # Fake.handle also checks that token and service requests stay on the API origin.
+        self.assertNotIn(url, "".join(self.fake.calls))
+
+    def test_portal_entry_requires_fresh_code_on_account_switch(self):
+        c = self.connect("amy", None)
+        old = c.cookies[SESSION]
+        callback = self.start(c, "ben", None, entry=PORTAL_ENTRY)
+        self.assertEqual(c.get(callback).status_code, 303)
+        self.assertNotEqual(c.cookies[SESSION], old)
+        self.assertNotIn(old, self.app.sso.sessions)
+        self.assertEqual(c.get("/auth/me").json()["account"], "ben")
+        self.assertEqual(c.post(LOCAL).status_code, 401)
+        self.assertEqual(c.get(callback).status_code, 400)
 
     def test_mounted_workbench(self):
         origin = ORIGIN + ":8443"
@@ -219,12 +299,12 @@ class TestSSO(TestCase):
         self.assertEqual(c.get(mount).headers["location"], home)
         self.assertNotEqual(c.get(mount + "-other" + LOGIN).status_code, 303)
         self.assertEqual(c.get(mount + LOGIN, headers={"Host": "shop.example"}).status_code, 403)
-        self.assertIn(f'href="{mount + LOGIN}"', c.get(home).text)
+        self.assertEqual(self.client(origin).get(home).status_code, 303)
         self.assertEqual(c.get(home + "care.html").text, "在线客服")
         asset = home + "assets/app.js"
         self.assertEqual(c.get(asset).status_code, 401)
         self.assertEqual(c.post(mount + LOCAL).status_code, 401)
-        callback = self.start(c, team=None, mount=mount)
+        callback = self.start(c, team=None, mount=mount, entry="/index.html")
         flow, session = "__Secure-aiec-flow", "__Secure-aiec-sso"
         self.assertNotIn("cookie", c.build_request("GET", "/identity/connect/login").headers)
         response = c.get(callback)
@@ -250,7 +330,8 @@ class TestSSO(TestCase):
         self.assertEqual(c.get(mount + "/auth/members").status_code, 403)
         response = c.post(mount + LOGOUT)
         self.assertEqual(response.status_code, 303)
-        self.assertEqual(response.headers["location"], home)
+        self.assertEqual(response.headers["location"], mount + SIGNED_OUT)
+        self.assertIn("已退出", c.get(mount + SIGNED_OUT).text)
         self.check_cookie(response, session, home, 0)
         self.check_cookie(response, flow, home, 0)
         self.assertNotIn(session, c.cookies)
@@ -311,14 +392,13 @@ class TestSSO(TestCase):
             proxy, base_url=ORIGIN, follow_redirects=False, headers={"Origin": ORIGIN, "X-AIEC-Local": "1"}
         )
         self.addCleanup(c.close)
-        self.assertIn(f'href="{mount + LOGIN}"', c.get(mount + "/").text)
-        r = c.get(self.start(c, team=None, mount=mount))
+        r = c.get(self.start(c, team=None, mount=mount, entry="/"))
         self.assertEqual(r.headers["location"], mount + "/#/")
         self.assertEqual(c.get(mount + LOGIN).headers["location"], mount + "/#/")
         self.assertIn("aiec-user", c.get(mount + "/").text)
         c.headers["X-AIEC-Member"] = c.get(mount + "/auth/me").json()["member"]
         self.assertEqual(c.get(self.api(c, mount) + "/market").status_code, 200)
-        self.assertEqual(c.post(mount + LOGOUT).headers["location"], mount + "/")
+        self.assertEqual(c.post(mount + LOGOUT).headers["location"], mount + SIGNED_OUT)
         self.assertEqual(c.get(mount + "/auth/me").status_code, 401)
 
     def test_invalid_or_expired_callback(self):

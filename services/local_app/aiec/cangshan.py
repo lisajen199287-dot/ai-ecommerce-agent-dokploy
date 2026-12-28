@@ -58,6 +58,7 @@ class Config:
     secret: str = field(repr=False)
     admins: dict = field(repr=False)
     team_only: bool = False
+    authorize_url: str = ""
 
     @property
     def origin(self):
@@ -97,14 +98,22 @@ class Config:
                 or secret != secret.strip()
             ):
                 raise ValueError()
+            public = endpoint(env["AIEC_PUBLIC_URL"].rstrip("/"))
+            portal = endpoint(env.get("AIEC_SSO_BASE_URL", DEFAULT_PORTAL).rstrip("/"))
+            # Only the browser may use the separate portal entry. Token requests
+            # and service credentials always stay on the configured API base.
+            auth_url = endpoint(env.get("AIEC_SSO_AUTHORIZE_URL", "").strip() or portal + "/login")
+            if auth_url == public or auth_url.startswith(public + "/"):
+                raise ValueError("授权入口不能指向电商工作台")
             return cls(
-                endpoint(env["AIEC_PUBLIC_URL"].rstrip("/")),
-                endpoint(env.get("AIEC_SSO_BASE_URL", DEFAULT_PORTAL).rstrip("/")),
+                public,
+                portal,
                 identifier(env.get("AIEC_SSO_PROJECT_ID", "cangshan-ai")),
                 instance,
                 secret,
                 admins,
                 access == "team",
+                auth_url,
             )
         except (Failure, ValueError, KeyError, TypeError, RecursionError):
             raise RuntimeError(
@@ -137,8 +146,8 @@ class Platform:
     def start(self, state, verifier):
         c = self.config
         return (
-            c.portal
-            + "/login?"
+            (c.authorize_url or c.portal + "/login")
+            + "?"
             + urlencode(
                 {
                     "app": c.instance,

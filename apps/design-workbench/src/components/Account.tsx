@@ -10,7 +10,7 @@ import {
   Megaphone,
   Package,
 } from 'lucide-react';
-import { account, roles, type Role, type Account, mayVisit } from '../identity';
+import { signedOutPath, roles, type Role, type Account, mayVisit } from '../identity';
 import { Modal } from './Shared';
 import '../account.css';
 
@@ -121,7 +121,7 @@ export function AccountDialog({ user, close }: { user: Account; close: () => voi
           : { cache: 'no-store', headers: { 'X-AIEC-Member': user.member } },
       );
       if (response.status === 401) {
-        location.reload();
+        location.replace(signedOutPath);
         return;
       }
       const data = await response.json();
@@ -222,32 +222,4 @@ export function AccountDialog({ user, close }: { user: Account; close: () => voi
       </div>
     </Modal>
   );
-}
-
-export function watchIdentity() {
-  if (!account) return;
-  let checking = false;
-  async function check() {
-    if (checking || document.hidden) return;
-    checking = true;
-    try {
-      const r = await fetch('./auth/me', { cache: 'no-store' });
-      if (r.status === 401 || r.status === 403) {
-        location.replace('./');
-        return;
-      }
-      if (r.ok) {
-        const next: Account = await r.json();
-        if (next.member !== account?.member || next.role !== account.role) location.replace('./');
-      }
-    } catch {
-    } finally {
-      checking = false;
-    }
-  }
-  window.addEventListener('pageshow', (e) => {
-    if (e.persisted) location.reload();
-  });
-  document.addEventListener('visibilitychange', check);
-  window.setInterval(check, 60000);
 }
