@@ -1,0 +1,8 @@
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.password.txt
+*.zip
+.DS_Store
