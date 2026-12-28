@@ -1,0 +1,44 @@
+{
+  "status": "public_cc0_test_samples_not_merchant_products",
+  "samples": [
+    {
+      "id": "shoe_scene",
+      "name": "制鞋现场：检验手与工具误保留",
+      "cache_relative": "raw/shoe-scene.jpg",
+      "sha256": "4cc52679059ebbb0cd8d2cc217c1455c7da996f326825a57befacfe027883e30",
+      "bytes": 171610,
+      "creator": "AmadouSall10",
+      "license": "CC0-1.0",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Leather_shoe_creation_step.jpg",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Leather_shoe_creation_step.jpg",
+      "derivation": "原始公开照片，未用商家商品名或SKU替代",
+      "natural_alpha_ground_truth": false
+    },
+    {
+      "id": "camera",
+      "name": "胶片相机：检验轮廓与孔洞",
+      "cache_relative": "raw/camera.jpg",
+      "sha256": "f71fbcfcba712cc0a3e0a3e0c345376785f1c3cc36ee82a798c04b5f4b599602",
+      "bytes": 6674868,
+      "creator": "Billjones94",
+      "license": "CC0-1.0",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Inside_view_of_a_vintage_film_camera,_photographed_in_West_Bengal,_India,_on_December_1,_2023.jpg",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Inside_view_of_a_vintage_film_camera%2C_photographed_in_West_Bengal%2C_India%2C_on_December_1%2C_2023.jpg",
+      "derivation": "原始公开照片，未用商家商品名或SKU替代",
+      "natural_alpha_ground_truth": false
+    },
+    {
+      "id": "glass_frame0",
+      "name": "玻璃杯：单独提取的首帧样本",
+      "cache_relative": "prepared-002/glass_frame0.png",
+      "sha256": "7910a07bb0670c2eb4f40c85fbbee80155f6ccb45b5a9ae6203a8fd56b35c250",
+      "bytes": 4291545,
+      "creator": "AgustinaCC",
+      "license": "CC0-1.0",
+      "license_url": "https://commons.wikimedia.org/w/index.php?title=File:Paperclips_in_a_glass_of_water.JPG&oldid=1233935023",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Paperclips_in_a_glass_of_water.JPG",
+      "derivation": "原MPO被拒绝；显式提取首帧并缩至长边2048后作为新版本",
+      "natural_alpha_ground_truth": false
+    }
+  ]
+}

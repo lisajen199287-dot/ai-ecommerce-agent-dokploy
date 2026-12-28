@@ -1,0 +1,2818 @@
+{
+  "paths": {
+    "/v1/workspaces/{workspaceId}/conversations/{conversationId}/messages:ingest": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "conversationId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "ingestConversationMessages",
+        "summary": "对话上下文维护",
+        "description": "认证适配器确认来源与空间后才写入；去重包含实例、会话和外部消息标识。\n消费者身份/订单归属另行核验；会话不能跨组织串联。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "command",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "support.schemas.json#/$defs/ingestConversationMessagesResult"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-040"
+        ],
+        "x-design-question-refs": [
+          "DEC-SUPPORT-AUTH",
+          "DEC-SUPPORT-RETENTION"
+        ],
+        "security": [
+          {
+            "verifiedAdapter": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/ingestConversationMessagesInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/conversations/{conversationId}:transition": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "conversationId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "transitionConversation",
+        "summary": "对话状态追踪",
+        "description": "生命周期与处理权分别维护；重新打开会话不会自动解除人工接管。\nresolve进入closing（待结束），close进入closed（已结束），均不证明问题已解决。\n服务端在同一事务核对expected_version、最新顾客原话及分类所属会话/空间；原子保存状态投影与不可变转换事件。topic/intent_update只用于start/update_topic/reopen，结束阶段不能顺带改写意图。\noperator_review仅表达人工输入来源；身份和复核权限由服务端鉴权，不能用mode自授权限。use_classification须核对真实分类版本、消息依据及来源用途。\n新消息后旧意图标为current=false；关闭会话新消息不静默重开。重开保持人工处理权，不自动解除冻结。历史通过listConversationTransitions分页读取，读取旧版本同样核验当前访问范围。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "command",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "support.schemas.json#/$defs/transitionConversationResult"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-041"
+        ],
+        "x-design-question-refs": [],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/transitionConversationInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/conversation-history:archive": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "archiveConversation",
+        "summary": "对话历史管理",
+        "description": "保存、索引与分析必须有已核验的持久化许可；源平台策略不明时返回policy_unconfirmed。\nZendesk新条款适配未决定，不能先归档后补许可。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "command",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "support.schemas.json#/$defs/archiveConversationResult"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-042"
+        ],
+        "x-design-question-refs": [
+          "DEC-SUPPORT-RETENTION"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/archiveConversationInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/conversations/intent:classify": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "classifyIntent",
+        "summary": "意图识别",
+        "description": "查询、咨询、购买、投诉、建议及未知分类由确认标签集映射；阈值与独立评测集版本固定。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-043"
+        ],
+        "x-design-question-refs": [
+          "DEC-MODEL",
+          "DEC-SUPPORT-EVALUATION"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/classifyIntentInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/conversations/entities:extract": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "extractEntities",
+        "summary": "实体抽取",
+        "description": "提取与事实核验分开；识别出订单号不等于允许查看该订单。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-044"
+        ],
+        "x-design-question-refs": [
+          "DEC-MODEL",
+          "DEC-SUPPORT-EVALUATION"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/extractEntitiesInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/conversations/meaning:resolve": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "resolveConversationMeaning",
+        "summary": "语义理解",
+        "description": "省略、指代和上下文引用必须可定位；不确定条件应追问或交人工，不能编造。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-045"
+        ],
+        "x-design-question-refs": [
+          "DEC-MODEL",
+          "DEC-SUPPORT-EVALUATION"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/resolveConversationMeaningInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/conversations/emotion:detect": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "detectEmotion",
+        "summary": "情绪状态检测",
+        "description": "高兴、满意、中性、不满、愤怒和未知标签需业务确认映射；输出作为服务依据而非确定事实。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-046"
+        ],
+        "x-design-question-refs": [
+          "DEC-MODEL",
+          "DEC-SUPPORT-EVALUATION"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/detectEmotionInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/conversations/emotion:track": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "trackEmotionChange",
+        "summary": "情绪变化追踪",
+        "description": "消息顺序、模型版本和策略变化逐条关联；新消息使旧轨迹快照过期。\nat采用ObservedTimestamp：已知时间必须带时区偏移；来源没有完整时间时为unknown/null及原因，不用接收时间、HH:mm或猜测日期替代。轨迹保留来源消息顺序，未知时间不参与时间排序。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-047"
+        ],
+        "x-design-question-refs": [
+          "DEC-SUPPORT-EVALUATION"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/trackEmotionChangeInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/replies:generate": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "generateReply",
+        "summary": "个性化回复生成",
+        "description": "依据不足时不承诺库存/退款等事实；新消息或来源变化使草稿失效。\n转接请求、转接失败和人工状态均冻结自动起草；发送走独立审核执行。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-048"
+        ],
+        "x-design-question-refs": [
+          "DEC-MODEL",
+          "DEC-SUPPORT-EVALUATION",
+          "DEC-MODEL-DATA-USE"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/generateReplyInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/replies/{replyId}:prepare-delivery": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "replyId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "prepareReplyDelivery",
+        "summary": "多模态回复支持",
+        "description": "按实际渠道能力生成/发送/回读文本图片语音；不支持时说明回退，不能假装已发送。\n发送前再次验证会话版本、处理权、接收人和内容审核。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-049"
+        ],
+        "x-design-question-refs": [
+          "DEC-SUPPORT-MULTIMODAL",
+          "DEC-SUPPORT-AUTH"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/prepareReplyDeliveryInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/reply-feedback": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "recordReplyFeedback",
+        "summary": "回复效果评估",
+        "description": "反馈记录不可因重试重复；相关性、满意度等汇总需可追溯分母。\n消费者反馈与人工复核分别记录，不能相互冒充。\n反馈身份与来源由当前身份或已验证事件建立，不接收客户端自报平台证据。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "command",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "support.schemas.json#/$defs/recordReplyFeedbackResult"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-050"
+        ],
+        "x-design-question-refs": [
+          "DEC-SUPPORT-EVALUATION"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/recordReplyFeedbackInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/recommendations": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "recommendProducts",
+        "summary": "内容匹配推荐",
+        "description": "偏好与内容特征、候选排除、推荐理由和模型版本均保留。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-051"
+        ],
+        "x-design-question-refs": [
+          "DEC-MODEL",
+          "DEC-RECOMMENDATION-EVALUATION"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/recommendProductsInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/recommendations/updates:evaluate": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "evaluateRecommendationUpdate",
+        "summary": "推荐效果优化",
+        "description": "按确认样本比较新旧版本；训练或策略更新须符合数据用途，评测通过不自动发布。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-052"
+        ],
+        "x-design-question-refs": [
+          "DEC-RECOMMENDATION-EVALUATION",
+          "DEC-MODEL-DATA-USE"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/evaluateRecommendationUpdateInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/handoffs/complexity:detect": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "detectComplexIssue",
+        "summary": "复杂问题识别",
+        "description": "复杂、紧急、负面和顾客明确要求分别记录原因；不能用单个置信分数掩盖触发事实。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-053"
+        ],
+        "x-design-question-refs": [
+          "DEC-SUPPORT-EVALUATION"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/detectComplexIssueInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/handoffs/purchase-intent:detect": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "detectPurchaseIntent",
+        "summary": "高意向客户识别",
+        "description": "跟进优先级引用实际购买意向信号；不将画像缺失当低意向。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-054"
+        ],
+        "x-design-question-refs": [
+          "DEC-SUPPORT-EVALUATION"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/detectPurchaseIntentInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/handoffs/timing:decide": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "decideHandoffTiming",
+        "summary": "转接时机判断",
+        "description": "保留过早/过晚反例及触发依据；旧会话版本不能直接驱动当前转接。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-055"
+        ],
+        "x-design-question-refs": [
+          "DEC-SUPPORT-EVALUATION"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/decideHandoffTimingInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/conversations/{conversationId}/handoffs": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "conversationId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "requestHandoff",
+        "summary": "智能转接执行",
+        "description": "请求即冻结机器人，失败后保持冻结；实际人工拥有处理权须有渠道回执。\n接续包保留消息、实体、主题、历史草稿与原因；Support分派不等同Messaging控制权转移。\n本机自有fixture路径仅接受同一当前会话now判断；接续包保存完整来源、模型实体候选/未知和历史草稿。\n本机接收人必须已有当前经营空间身份；确认/拒绝生成第一方API回执，只证明本机处理权，未声明Zendesk或Messaging。\n新消息后明确刷新接续包再确认；拒绝保持冻结，显式重试不解除冻结；未知结果先核对原操作标识。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "command",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "support.schemas.json#/$defs/requestHandoffResult"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-056"
+        ],
+        "x-design-question-refs": [
+          "DEC-SUPPORT-HANDOFF",
+          "DEC-SUPPORT-RETENTION"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/requestHandoffInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/metrics/collaboration:query": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "queryCollaborationMetrics",
+        "summary": "协同效果评估",
+        "description": "转接准确率、解决率、满意度和效率需按确认分母对账；无样本不显示有效0。\n明确本机evaluation/analytics，固定会话、转接及独立声明标注，缺失标注准确率未知；关闭不推定解决、草稿或未知送达不算公开响应。\n同步保存完整分子、分母、未知、逐会话原始记录和账本，真实消费者效果与模型质量/性能未核验。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "query",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "support.schemas.json#/$defs/queryCollaborationMetricsResult"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-057"
+        ],
+        "x-design-question-refs": [
+          "DEC-METRICS",
+          "DEC-SUPPORT-RETENTION"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/queryCollaborationMetricsInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/quick-replies:suggest": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "suggestQuickReplies",
+        "summary": "快捷回复功能",
+        "description": "上下文变化更新选项；点击只进入对应业务服务，受该服务权限/审核约束，不直接执行退款等动作。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "query",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "support.schemas.json#/$defs/suggestQuickRepliesResult"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-058"
+        ],
+        "x-design-question-refs": [
+          "DEC-BUSINESS-RULES"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/suggestQuickRepliesInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/conversation-history:search": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "searchConversationHistory",
+        "summary": "历史记录查看",
+        "description": "按时间、关键词和分页检索；每页重验所属空间与来源使用策略。\n游标绑定原过滤条件及快照；跨空间和更换条件不能继续使用旧游标。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "query",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "support.schemas.json#/$defs/searchConversationHistoryResult"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-059"
+        ],
+        "x-design-question-refs": [
+          "DEC-SUPPORT-RETENTION"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/searchConversationHistoryInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/metrics/conversations:query": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "queryConversationMetrics",
+        "summary": "对话数据统计",
+        "description": "对话量、解决率、响应时间、满意度与原始记录可对账；机器人与人工指标分开。\n本机明确evaluation/analytics，固定原041会话与指标口径后同步批量统计；原始来源缺送达/解决/满意度依据时保持未知，声明型测试观测逐消息绑定且不证明真实消费者效果。",
+        "tags": [
+          "support"
+        ],
+        "x-contract-mode": "query",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "support.schemas.json#/$defs/queryConversationMetricsResult"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-060"
+        ],
+        "x-design-question-refs": [
+          "DEC-METRICS",
+          "DEC-SUPPORT-RETENTION"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "support.schemas.json#/$defs/queryConversationMetricsInput"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

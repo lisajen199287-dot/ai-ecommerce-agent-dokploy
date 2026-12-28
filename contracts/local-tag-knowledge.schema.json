@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Write": {
+      "type": "object",
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "maxLength": 200},
+        "description": {"type": "string", "maxLength": 2000},
+        "snapshot_version": {"$ref": "common.schema.json#/$defs/VersionRef"},
+        "expected_version": {"anyOf": [{"$ref": "common.schema.json#/$defs/VersionRef"}, {"type": "null"}]},
+        "calculation_mode": {"const": "evaluation"},
+        "purpose": {"const": "analytics"},
+        "confirmed_public_or_fictional": {"const": true}
+      },
+      "required": ["name", "description", "snapshot_version", "expected_version", "calculation_mode", "purpose", "confirmed_public_or_fictional"],
+      "additionalProperties": false
+    },
+    "Maintain": {
+      "type": "object",
+      "properties": {
+        "expected_head": {"$ref": "common.schema.json#/$defs/VersionRef"},
+        "archived": {"type": "boolean"}
+      },
+      "required": ["expected_head", "archived"],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "getJobResult": {
+      "$ref": "common.schema.json#/$defs/Job"
+    },
+    "cancelJobInput": {
+      "type": "object",
+      "properties": {
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "expected_revision"
+      ],
+      "additionalProperties": false
+    },
+    "cancelJobResult": {
+      "type": "object",
+      "properties": {
+        "job_id": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "workspace_id": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "request_state": {
+          "type": "string",
+          "enum": [
+            "requested",
+            "already_terminal"
+          ]
+        },
+        "observed_state": {
+          "type": "string",
+          "enum": [
+            "queued",
+            "running",
+            "awaiting_review",
+            "succeeded",
+            "partially_succeeded",
+            "failed",
+            "cancelled"
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "job_id",
+        "workspace_id",
+        "request_state",
+        "observed_state",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "retryJobInput": {
+      "type": "object",
+      "properties": {
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "expected_revision"
+      ],
+      "additionalProperties": false
+    },
+    "retryJobResult": {
+      "$ref": "common.schema.json#/$defs/Job"
+    },
+    "getArtifactResult": {
+      "$ref": "common.schema.json#/$defs/ArtifactRef"
+    },
+    "uploadArtifactInput": {
+      "type": "object",
+      "properties": {
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "seed",
+            "image",
+            "template",
+            "ugc",
+            "attachment",
+            "source_data"
+          ]
+        },
+        "file": {
+          "type": "string",
+          "format": "binary"
+        }
+      },
+      "required": [
+        "purpose",
+        "file"
+      ],
+      "additionalProperties": false
+    },
+    "uploadArtifactResult": {
+      "$ref": "common.schema.json#/$defs/ArtifactRef"
+    },
+    "saveAudienceInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "rules": {
+          "$ref": "common.schema.json#/$defs/RuleSet"
+        },
+        "profile_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "expected_version": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ]
+        },
+        "purpose": {
+          "$ref": "resources.schema.json#/$defs/Purpose"
+        }
+      },
+      "required": [
+        "name",
+        "rules",
+        "profile_version",
+        "expected_version",
+        "calculation_mode",
+        "purpose"
+      ],
+      "additionalProperties": false
+    },
+    "saveAudienceResult": {
+      "type": "object",
+      "properties": {
+        "audience_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        }
+      },
+      "required": [
+        "audience_version"
+      ],
+      "additionalProperties": false
+    },
+    "listTemplatesResult": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/TemplateVersion"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "page": {
+          "$ref": "common.schema.json#/$defs/PageInfo"
+        }
+      },
+      "required": [
+        "items",
+        "page"
+      ],
+      "additionalProperties": false
+    },
+    "testConnectionInput": {
+      "type": "object",
+      "properties": {
+        "expected_connection_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "required_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "expected_connection_revision",
+        "required_capabilities"
+      ],
+      "additionalProperties": false
+    },
+    "testConnectionResult": {
+      "type": "object",
+      "properties": {
+        "connection": {
+          "$ref": "common.schema.json#/$defs/Connection"
+        }
+      },
+      "required": [
+        "connection"
+      ],
+      "additionalProperties": false
+    },
+    "getActionProposalResult": {
+      "$ref": "common.schema.json#/$defs/ActionProposal"
+    },
+    "reviewActionInput": {
+      "type": "object",
+      "properties": {
+        "proposal_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "approved",
+            "rejected"
+          ]
+        }
+      },
+      "required": [
+        "proposal_version",
+        "payload_sha256",
+        "decision"
+      ],
+      "additionalProperties": false
+    },
+    "reviewActionResult": {
+      "$ref": "common.schema.json#/$defs/ActionReview"
+    },
+    "executeActionInput": {
+      "type": "object",
+      "properties": {
+        "proposal_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "review_id": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "proposal_version",
+        "review_id",
+        "payload_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "executeActionResult": {
+      "$ref": "common.schema.json#/$defs/ActionExecution"
+    },
+    "getExecutionResult": {
+      "$ref": "common.schema.json#/$defs/ActionExecution"
+    },
+    "reconcileExecutionInput": {
+      "type": "object",
+      "properties": {
+        "expected_state": {
+          "type": "string",
+          "enum": [
+            "submitting",
+            "reconciling",
+            "partial"
+          ]
+        }
+      },
+      "required": [
+        "expected_state"
+      ],
+      "additionalProperties": false
+    },
+    "reconcileExecutionResult": {
+      "$ref": "common.schema.json#/$defs/ActionExecution"
+    },
+    "getConversationResult": {
+      "$ref": "common.schema.json#/$defs/Conversation"
+    },
+    "listConversationTransitionsResult": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/ConversationTransition"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "page": {
+          "$ref": "common.schema.json#/$defs/PageInfo"
+        }
+      },
+      "required": [
+        "items",
+        "page"
+      ],
+      "additionalProperties": false
+    },
+    "getRiskEventResult": {
+      "$ref": "common.schema.json#/$defs/RiskEvent"
+    },
+    "listRiskEventChangesResult": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/RiskEventChange"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "page": {
+          "$ref": "common.schema.json#/$defs/PageInfo"
+        }
+      },
+      "required": [
+        "items",
+        "page"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

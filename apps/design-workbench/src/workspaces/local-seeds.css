@@ -1,0 +1,33 @@
+.local-seed-runtime{min-width:0;container-type:inline-size}
+.local-seed-runtime .seed-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.local-seed-runtime .seed-panel{min-width:0;padding:24px;border:1px solid var(--border,#e4e8ee);border-radius:12px;background:var(--surface,#fff)}
+.local-seed-runtime .seed-panel>p,.local-seed-runtime .seed-basis,.local-seed-runtime code{overflow-wrap:anywhere}
+.local-seed-runtime .form-field{display:grid;gap:8px;margin:18px 0}
+.local-seed-runtime input:not([type=checkbox]),.local-seed-runtime select,.local-seed-runtime textarea{width:100%;min-width:0;max-width:100%;min-height:44px}
+.local-seed-runtime textarea{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;line-height:1.7}
+.local-seed-runtime input[type=file]{height:auto;padding:10px;background:#f7f9fc;border:1px solid #dfe5ed;border-radius:8px}
+.local-seed-runtime input[type=file]::file-selector-button{min-height:36px;margin-right:12px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#26364c}
+.local-seed-runtime .seed-column{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.local-seed-runtime .seed-column .form-field{margin:10px 0}
+.local-seed-runtime .seed-column>button{grid-column:1/-1;justify-self:start}
+.local-seed-runtime .seed-config{padding:16px 0;border-top:1px solid #e3e9f1;margin-top:18px}
+.local-seed-runtime .seed-config summary,.local-seed-runtime .seed-ledger summary{cursor:pointer;min-height:44px;line-height:1.6;padding:10px 0;font-weight:600}
+.local-seed-runtime .seed-basis{padding:16px;background:#f3f7fc;border-left:3px solid #2e6cbd;border-radius:6px;margin:16px 0;color:#24364e}
+.local-seed-runtime .seed-basis p{margin:8px 0;line-height:1.7}
+.local-seed-runtime .seed-note{font-size:13px;color:#536178;line-height:1.7}
+.local-seed-runtime .seed-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.local-seed-runtime .seed-metrics>div{display:grid;gap:8px;padding:16px;background:#f5f7fa;border-radius:8px;min-width:0}
+.local-seed-runtime .seed-metrics span{color:#526179;font-size:13px}
+.local-seed-runtime .seed-metrics strong{font-size:26px;line-height:1.2;color:#172b46}
+.local-seed-runtime .seed-ledger details{padding:12px 0;border-top:1px solid #e2e7ef}
+.local-seed-runtime .seed-ledger summary span{font-weight:400;color:#45566c;margin-left:16px;overflow-wrap:anywhere}
+.local-seed-runtime .seed-identity{display:grid;grid-template-columns:minmax(80px,.5fr) minmax(0,1fr);gap:8px 20px;padding:10px 0;border-bottom:1px dashed #e0e6ef}
+.local-seed-runtime .seed-identity>span:last-child{grid-column:2;font-size:13px;color:#526179}
+.local-seed-runtime .seed-identity code{white-space:pre-wrap}
+.local-seed-runtime .seed-history article{padding:16px 0;border-top:1px solid #e2e7ef}
+.local-seed-runtime .seed-history article p{margin:8px 0;color:#4e5e74;overflow-wrap:anywhere;line-height:1.6}
+.local-seed-runtime .seed-error{padding:20px;border-left:4px solid #b13a34}
+.local-seed-runtime .seed-error h2:focus,.local-seed-runtime h2[tabindex]:focus{outline:3px solid #346cb0;outline-offset:5px}
+.local-seed-runtime .seed-error a{text-decoration:underline;text-underline-offset:3px}
+@container(max-width:1000px){.local-seed-runtime .seed-layout{grid-template-columns:minmax(0,1fr)}}
+@container(max-width:600px){.local-seed-runtime .seed-panel{padding:18px}.local-seed-runtime .seed-column{grid-template-columns:minmax(0,1fr)}.local-seed-runtime .seed-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.local-seed-runtime input,.local-seed-runtime select,.local-seed-runtime textarea,.local-seed-runtime label{font-size:16px}.local-seed-runtime .button{min-height:44px}.local-seed-runtime .local-tag-actions{align-items:stretch}.local-seed-runtime .local-tag-actions>.button{flex:1;min-width:120px}.local-seed-runtime .seed-identity{grid-template-columns:minmax(0,1fr)}.local-seed-runtime .seed-identity>span:last-child{grid-column:1}.local-seed-runtime .seed-ledger summary span{display:block;margin-left:0;margin-top:6px}}

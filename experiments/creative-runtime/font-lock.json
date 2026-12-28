@@ -1,0 +1,57 @@
+{
+  "format": "aiec-creative-fonts-v1",
+  "fonts": [
+    {
+      "id": "cjk",
+      "filename": "NotoSansCJK-Regular.ttc",
+      "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+      "bytes": 19484784,
+      "source_package": "fonts-noto-cjk",
+      "source_package_version": "1:20240730+repack1-1build1",
+      "source_relative": "fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+      "license_file": "COPYRIGHT-cjk.txt",
+      "license_sha256": "849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b",
+      "license_source_relative": "doc/fonts-noto-cjk/copyright",
+      "face_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "bitmap_size": null
+    },
+    {
+      "id": "emoji",
+      "filename": "NotoColorEmoji.ttf",
+      "sha256": "9fd0a3d0ce84d77e3185dfbae77bd1abf3926aa49a032e354d076c4f17151f10",
+      "bytes": 11020136,
+      "source_package": "fonts-noto-color-emoji",
+      "source_package_version": "2.051-1build1",
+      "source_relative": "fonts/truetype/noto/NotoColorEmoji.ttf",
+      "license_file": "COPYRIGHT-emoji.txt",
+      "license_sha256": "3720722d2046accb40e1696f096b57c658b0b47d74031b3d114cf7545b840b3c",
+      "license_source_relative": "doc/fonts-noto-color-emoji/copyright",
+      "face_indices": [
+        0
+      ],
+      "bitmap_size": 109
+    }
+  ],
+  "source_kind": "unmodified installed public distribution font files with associated copyright",
+  "source_root": "/usr/share",
+  "runtime_versions": {
+    "Pillow": "12.3.0",
+    "fonttools": "4.68.0",
+    "regex": "2026.9.29"
+  },
+  "linked_versions": {
+    "freetype2": "2.14.3",
+    "raqm": "0.10.5",
+    "harfbuzz": "14.2.1",
+    "fribidi": "1.0.16"
+  },
+  "operator_resource": true,
+  "network_loading": false,
+  "training": false
+}

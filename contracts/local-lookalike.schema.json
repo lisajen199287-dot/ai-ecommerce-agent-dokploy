@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "FeatureCreate": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "seed_profile_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "candidate_pool": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "weight": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "range_min": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 256
+              },
+              "range_max": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "field_id",
+              "weight",
+              "range_min",
+              "range_max"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "name",
+        "seed_profile_version",
+        "candidate_pool",
+        "features"
+      ],
+      "additionalProperties": false
+    },
+    "AlgorithmCreate": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "minimum_similarity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "minimum_coverage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "processing_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        }
+      },
+      "required": [
+        "name",
+        "minimum_similarity",
+        "minimum_coverage",
+        "processing_version"
+      ],
+      "additionalProperties": false
+    },
+    "Evaluation": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "definition_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "value": {
+          "$ref": "common.schema.json#/$defs/ObservedNumber"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "count",
+            "ratio",
+            "seconds",
+            "currency",
+            "score"
+          ]
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 3,
+              "pattern": "^[A-Z]{3}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerator": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "denominator": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "window": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/Window"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "unknown"
+                },
+                "value": {
+                  "type": "null"
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "state",
+                "value",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/SourceRef"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "key",
+        "definition_version",
+        "value",
+        "unit",
+        "currency",
+        "numerator",
+        "denominator",
+        "window",
+        "sources"
+      ],
+      "additionalProperties": false,
+      "description": "未知与不适用必须为null并说明原因；分母0时比率不能记为有效0。"
+    }
+  }
+}

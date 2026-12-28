@@ -1,0 +1,497 @@
+{
+  "status": "draft_not_implemented_not_approved",
+  "operations": [
+    {
+      "operation_id": "registerDataset",
+      "path": "/datasets",
+      "method": "post",
+      "mode": "async",
+      "input": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "dataset_kind": {
+            "$ref": "resources.schema.json#/$defs/RawDatasetKind"
+          },
+          "source": {
+            "$ref": "resources.schema.json#/$defs/DatasetSource"
+          },
+          "mapping_version": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "purpose": {
+            "$ref": "resources.schema.json#/$defs/Purpose"
+          },
+          "maximum_records": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "name",
+          "dataset_kind",
+          "source",
+          "mapping_version",
+          "purpose",
+          "maximum_records"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "snapshot": {
+            "$ref": "resources.schema.json#/$defs/DatasetSnapshot"
+          },
+          "availability": {
+            "$ref": "resources.schema.json#/$defs/DatasetAvailability"
+          }
+        },
+        "required": [
+          "snapshot"
+        ],
+        "additionalProperties": false
+      },
+      "summary": "从已获准文件或连接登记不可变原始数据快照；解析/采集经Job返回结果。",
+      "semantics": [
+        "从已获准文件或连接登记不可变原始数据快照；解析/采集经Job返回结果。",
+        "客户端不提交verified/provenance/credential/SQL/抓取URL；来源、映射、权限、用途、连接修订、真实字节和记录限额由服务端核验。",
+        "字段映射必须为当前空间、对应原始数据类型的获准版本；原始未知不填0，标准化与填补另由standardizeDataset产生有派生标记的新版本。",
+        "派生快照由具备相应权限的内部任务登记，普通注册请求不能把上传数据自称画像/预测/已验证平台事实。",
+        "purpose仅声明请求用途，不授予权限；来源版本/字段分类/可用种类均由服务端按当前身份、空间和真实来源政策核验，元数据与旧版本同样受约束。",
+        "不可变快照保留evaluation_only/created_for；当前availability单独计算，不改写历史哈希。试算产物不得在规则启用后被追认为正式，需按获准规则重跑。eligible仅对当前声明用途，仍不证明数据是真实成交或平台观测。"
+      ]
+    },
+    {
+      "operation_id": "listDatasets",
+      "path": "/datasets",
+      "method": "get",
+      "mode": "query",
+      "input": null,
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "resources.schema.json#/$defs/DatasetSummary"
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "page": {
+            "$ref": "common.schema.json#/$defs/PageInfo"
+          }
+        },
+        "required": [
+          "items",
+          "page"
+        ],
+        "additionalProperties": false
+      },
+      "summary": "按当前访问/用途范围分页选择数据快照。",
+      "semantics": [
+        "按当前访问/用途范围分页选择数据快照。",
+        "禁止越权计数或返回未经许可的旧快照元数据；游标绑定空间、身份、用途、过滤、访问修订及固定快照集合。",
+        "purpose仅声明请求用途，不授予权限；来源版本/字段分类/可用种类均由服务端按当前身份、空间和真实来源政策核验，元数据与旧版本同样受约束。",
+        "不可变快照保留evaluation_only/created_for；当前availability单独计算，不改写历史哈希。试算产物不得在规则启用后被追认为正式，需按获准规则重跑。eligible仅对当前声明用途，仍不证明数据是真实成交或平台观测。"
+      ],
+      "query_parameters": [
+        {
+          "name": "purpose",
+          "required": true,
+          "type": "string",
+          "enum": [
+            "advertising",
+            "customer_service",
+            "personalization",
+            "analytics",
+            "model_training"
+          ]
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "enum": [
+            "consumer",
+            "product",
+            "order",
+            "ad_performance",
+            "click",
+            "conversion",
+            "ugc",
+            "competitor_review",
+            "competitor_ad",
+            "creator_collaboration",
+            "traffic",
+            "supply_chain_news",
+            "behavior",
+            "feedback",
+            "case_study",
+            "source_document",
+            "standardized",
+            "tagged_consumer",
+            "profile",
+            "audience",
+            "seed",
+            "lookalike",
+            "forecast",
+            "metric"
+          ]
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "maxLength": 2000
+        }
+      ]
+    },
+    {
+      "operation_id": "getDatasetSnapshot",
+      "path": "/datasets/{datasetId}",
+      "method": "get",
+      "mode": "query",
+      "input": null,
+      "output": {
+        "$ref": "resources.schema.json#/$defs/DatasetRead"
+      },
+      "summary": "读取当前或指定版本的数据结构、质量和来源。",
+      "semantics": [
+        "读取当前或指定版本的数据结构、质量和来源。",
+        "历史版本仍核验当前用途与保留策略；quarantined数据不能直接作为业务任务输入，未知计数保持未知。",
+        "purpose仅声明请求用途，不授予权限；来源版本/字段分类/可用种类均由服务端按当前身份、空间和真实来源政策核验，元数据与旧版本同样受约束。",
+        "不可变快照保留evaluation_only/created_for；当前availability单独计算，不改写历史哈希。试算产物不得在规则启用后被追认为正式，需按获准规则重跑。eligible仅对当前声明用途，仍不证明数据是真实成交或平台观测。"
+      ],
+      "query_parameters": [
+        {
+          "name": "purpose",
+          "required": true,
+          "type": "string",
+          "enum": [
+            "advertising",
+            "customer_service",
+            "personalization",
+            "analytics",
+            "model_training"
+          ]
+        },
+        {
+          "name": "version",
+          "type": "integer",
+          "minimum": 1
+        }
+      ]
+    },
+    {
+      "operation_id": "listDatasetRecords",
+      "path": "/datasets/{datasetId}/records",
+      "method": "get",
+      "mode": "query",
+      "input": null,
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "resources.schema.json#/$defs/DatasetRecord"
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "page": {
+            "$ref": "common.schema.json#/$defs/PageInfo"
+          },
+          "availability": {
+            "$ref": "resources.schema.json#/$defs/DatasetAvailability"
+          }
+        },
+        "required": [
+          "items",
+          "page",
+          "availability"
+        ],
+        "additionalProperties": false
+      },
+      "summary": "按固定数据版本分页读取带类型/未知/派生标记的记录。",
+      "semantics": [
+        "按固定数据版本分页读取带类型/未知/派生标记的记录。",
+        "首响应PageInfo.snapshot_version固定数据版本，后续游标不得混用版本/用途/身份；撤回访问立即拒绝，不泄露条数。",
+        "field_id唯一且存在于快照结构，类型、原始标识和字段访问范围由服务端逐项校验；字段敏感级别不能由上传方降低，非授权字段不能靠隐藏UI保护。",
+        "purpose仅声明请求用途，不授予权限；来源版本/字段分类/可用种类均由服务端按当前身份、空间和真实来源政策核验，元数据与旧版本同样受约束。",
+        "不可变快照保留evaluation_only/created_for；当前availability单独计算，不改写历史哈希。试算产物不得在规则启用后被追认为正式，需按获准规则重跑。eligible仅对当前声明用途，仍不证明数据是真实成交或平台观测。"
+      ],
+      "query_parameters": [
+        {
+          "name": "purpose",
+          "required": true,
+          "type": "string",
+          "enum": [
+            "advertising",
+            "customer_service",
+            "personalization",
+            "analytics",
+            "model_training"
+          ]
+        },
+        {
+          "name": "version",
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "maxLength": 2000
+        }
+      ]
+    },
+    {
+      "operation_id": "createBusinessPolicy",
+      "path": "/business-policies",
+      "method": "post",
+      "mode": "configuration",
+      "input": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "definition": {
+            "$ref": "resources.schema.json#/$defs/BusinessPolicyDefinition"
+          },
+          "purpose": {
+            "$ref": "resources.schema.json#/$defs/Purpose"
+          }
+        },
+        "required": [
+          "name",
+          "definition",
+          "purpose"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "$ref": "resources.schema.json#/$defs/BusinessPolicyRead"
+      },
+      "summary": "创建业务规则的不可变草稿版本；不自动启用或赋予数据权限。",
+      "semantics": [
+        "创建业务规则的不可变草稿版本；不自动启用或赋予数据权限。",
+        "服务端生成ID/版本/actor/来源；9种已类型化definition以外的模型/协议/权限策略明确拒绝，不开放任意JSON或自报approved。",
+        "purpose仅声明请求用途，不授予权限；来源版本/字段分类/可用种类均由服务端按当前身份、空间和真实来源政策核验，元数据与旧版本同样受约束。"
+      ]
+    },
+    {
+      "operation_id": "reviseBusinessPolicy",
+      "path": "/business-policies/{policyId}/versions",
+      "method": "post",
+      "mode": "configuration",
+      "input": {
+        "type": "object",
+        "properties": {
+          "expected_version": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "definition": {
+            "$ref": "resources.schema.json#/$defs/BusinessPolicyDefinition"
+          },
+          "purpose": {
+            "$ref": "resources.schema.json#/$defs/Purpose"
+          }
+        },
+        "required": [
+          "expected_version",
+          "name",
+          "definition",
+          "purpose"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "$ref": "resources.schema.json#/$defs/BusinessPolicyRead"
+      },
+      "summary": "从期望的最新定义版本另存业务规则草稿，旧定义及当前启用指针保留。",
+      "semantics": [
+        "从期望的最新定义版本另存业务规则草稿，旧定义及当前启用指针保留。",
+        "同policyId的kind不变；并发编辑仅一个版本胜出，同幂等键改载荷冲突；引用仍需当前空间/用途校验。",
+        "purpose仅声明请求用途，不授予权限；来源版本/字段分类/可用种类均由服务端按当前身份、空间和真实来源政策核验，元数据与旧版本同样受约束。"
+      ]
+    },
+    {
+      "operation_id": "getBusinessPolicy",
+      "path": "/business-policies/{policyId}",
+      "method": "get",
+      "mode": "query",
+      "input": null,
+      "output": {
+        "$ref": "resources.schema.json#/$defs/BusinessPolicyRead"
+      },
+      "summary": "读取指定定义及当前控制头，区分最新草稿和实际启用版本。",
+      "semantics": [
+        "读取指定定义及当前控制头，区分最新草稿和实际启用版本。",
+        "控制头和不可变定义分开；旧定义读取不绕过当前权限，source/retention策略不由普通业务规则body授予。",
+        "purpose仅声明请求用途，不授予权限；来源版本/字段分类/可用种类均由服务端按当前身份、空间和真实来源政策核验，元数据与旧版本同样受约束。"
+      ],
+      "query_parameters": [
+        {
+          "name": "purpose",
+          "required": true,
+          "type": "string",
+          "enum": [
+            "advertising",
+            "customer_service",
+            "personalization",
+            "analytics",
+            "model_training"
+          ]
+        },
+        {
+          "name": "version",
+          "type": "integer",
+          "minimum": 1
+        }
+      ]
+    },
+    {
+      "operation_id": "listBusinessPolicies",
+      "path": "/business-policies",
+      "method": "get",
+      "mode": "query",
+      "input": null,
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "resources.schema.json#/$defs/BusinessPolicySummary"
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "page": {
+            "$ref": "common.schema.json#/$defs/PageInfo"
+          }
+        },
+        "required": [
+          "items",
+          "page"
+        ],
+        "additionalProperties": false
+      },
+      "summary": "按业务规则种类分页选择定义及实际启用头。",
+      "semantics": [
+        "按业务规则种类分页选择定义及实际启用头。",
+        "kind/空间/访问范围及快照集合固定在游标中，不将最新草稿展示成已启用。",
+        "purpose仅声明请求用途，不授予权限；来源版本/字段分类/可用种类均由服务端按当前身份、空间和真实来源政策核验，元数据与旧版本同样受约束。"
+      ],
+      "query_parameters": [
+        {
+          "name": "purpose",
+          "required": true,
+          "type": "string",
+          "enum": [
+            "advertising",
+            "customer_service",
+            "personalization",
+            "analytics",
+            "model_training"
+          ]
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "enum": [
+            "field_mapping",
+            "standardization",
+            "tagging",
+            "scoring",
+            "review_dictionary",
+            "risk_monitor",
+            "alert_rule",
+            "reply_knowledge",
+            "risk_rule"
+          ]
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "maxLength": 2000
+        }
+      ]
+    },
+    {
+      "operation_id": "prepareBusinessPolicyActivation",
+      "path": "/business-policies/{policyId}:prepare-activation",
+      "method": "post",
+      "mode": "command",
+      "input": {
+        "type": "object",
+        "properties": {
+          "candidate_version": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "expected_head_version": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "purpose": {
+            "$ref": "resources.schema.json#/$defs/Purpose"
+          }
+        },
+        "required": [
+          "candidate_version",
+          "expected_head_version",
+          "reason",
+          "purpose"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "$ref": "common.schema.json#/$defs/ActionProposal"
+      },
+      "summary": "为明确候选定义及控制头形成内部启用提案；不直接切换规则。",
+      "semantics": [
+        "为明确候选定义及控制头形成内部启用提案；不直接切换规则。",
+        "ActionProposal.before_version绑定控制头，PolicyActivationPayload.previous_version绑定旧启用定义，candidate_version绑定拟启用定义；同时核对头版本与哈希，防止ABA和审核后改据。",
+        "提案由服务端绑定first_party目标及内部连接，不借用Shopify/Google Ads/Zendesk凭据；后续沿用reviewAction/executeAction的具体载荷及权限核验。",
+        "用户/空间权限、业务样本和用途政策按真实上下文核对；执行与控制头更新须持久原子，失败不假装已启用。",
+        "purpose仅声明请求用途，不授予权限；来源版本/字段分类/可用种类均由服务端按当前身份、空间和真实来源政策核验，元数据与旧版本同样受约束。"
+      ]
+    }
+  ]
+}

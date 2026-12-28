@@ -1,0 +1,134 @@
+{
+  "examples": [
+    {
+      "name": "recommendation-update-original-five-fixed-inputs",
+      "schema": "support.schemas.json#/$defs/evaluateRecommendationUpdateInput",
+      "value": {
+        "baseline_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "candidate_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "feedback_snapshot": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "behavior_snapshot": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evaluation_policy_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "valid": true
+    },
+    {
+      "name": "recommendation-update-explicit-operator-evaluation",
+      "schema": "support.schemas.json#/$defs/evaluateRecommendationUpdateInput",
+      "value": {
+        "baseline_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "candidate_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "feedback_snapshot": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "behavior_snapshot": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evaluation_policy_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "calculation_mode": "evaluation",
+        "purpose": "analytics"
+      },
+      "valid": true
+    },
+    {
+      "name": "recommendation-update-no-client-automatic-activation",
+      "schema": "support.schemas.json#/$defs/evaluateRecommendationUpdateInput",
+      "value": {
+        "baseline_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "candidate_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "feedback_snapshot": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "behavior_snapshot": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evaluation_policy_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "calculation_mode": "evaluation",
+        "purpose": "analytics",
+        "automatically_activate": true
+      },
+      "valid": false
+    },
+    {
+      "name": "recommendation-update-feedback-snapshot-required",
+      "schema": "support.schemas.json#/$defs/evaluateRecommendationUpdateInput",
+      "value": {
+        "baseline_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "candidate_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "behavior_snapshot": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evaluation_policy_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "calculation_mode": "evaluation",
+        "purpose": "analytics"
+      },
+      "valid": false
+    }
+  ]
+}

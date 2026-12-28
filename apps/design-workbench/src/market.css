@@ -1,0 +1,453 @@
+.mi.mp {
+  max-width: 1320px;
+  margin-inline: auto;
+  container: market/inline-size;
+  --mi-ink: #14293e;
+  --mi-sea: #067d73;
+  --mi-rule: #dbe4ed;
+}
+.mi .page-header {
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.mi .page-header h1 {
+  letter-spacing: 0.02em;
+}
+.mi .page-header .page-actions {
+  min-width: 0;
+}
+.mi .page-header select {
+  max-width: 176px;
+}
+.mi .mi-tabs,
+.mi .mi-tools,
+.mi-row,
+.mi-end,
+.mi-record,
+.mi-saved,
+.mi-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mi .mi-tabs {
+  gap: 0 26px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #d3dfea;
+}
+.mi .mi-tabs button {
+  background: none;
+  color: #52657b;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 10px 0 12px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 550;
+  margin-bottom: -1px;
+  white-space: nowrap;
+}
+.mi .mi-tabs button[aria-current],
+.mi .mi-tabs button:hover {
+  color: var(--mi-sea);
+  border-bottom-color: currentColor;
+}
+.mi-tabs b {
+  border-radius: 9px;
+  margin-left: 5px;
+  padding: 0 5px;
+  color: white;
+  background: #c95627;
+  font-size: 11px;
+}
+.mi .mi-work {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: block;
+}
+.mi .mi-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: stretch;
+}
+.mi .mp-panel {
+  padding: 22px 24px;
+  margin-bottom: 16px;
+}
+.mi .mp-panel h2 {
+  font-size: 17px;
+}
+.mi .mi-tools {
+  gap: 8px 16px;
+}
+.mi .mi-tools button,
+.mi-row button {
+  white-space: nowrap;
+}
+.mi .mi-row,
+.mi-record {
+  justify-content: space-between;
+  gap: 12px;
+}
+.mi-row > div:first-child,
+.mi-record > div:first-child {
+  flex: 1 1 205px;
+  min-width: 0;
+}
+.mi-row > div:only-child {
+  flex-basis: auto;
+}
+.mi .mi-end {
+  justify-content: flex-end;
+}
+.mi .mi-input {
+  display: flex;
+  gap: 6px;
+  flex-flow: column;
+  min-width: 0;
+  font-size: 13px;
+  color: #33485e;
+  font-weight: 550;
+}
+.mi .mi-input :is(input, select) {
+  font-weight: 400;
+  width: 100%;
+  min-height: 40px;
+}
+.mi .mi-check {
+  gap: 7px;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 38px;
+  cursor: pointer;
+}
+.mi .mi-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 14px 18px;
+  align-items: end;
+}
+.mi .mi-fields:empty {
+  display: none;
+}
+.mi .mi-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+  align-items: start;
+}
+.mi .mi-record {
+  border-top: 1px solid var(--mi-rule);
+  padding-top: 14px;
+  gap: 14px;
+}
+.mi .mi-red {
+  color: #b0422e !important;
+}
+.mi .mi-record h3 {
+  font-size: 15px;
+}
+.mi small,
+.mi-api,
+.mi .mp-panel p {
+  color: #526880;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.mi .mi-note,
+.mi .mi-saved {
+  background: #e2f4f0;
+  color: #07635d;
+  margin: 0 0 14px;
+  border-radius: 9px;
+  line-height: 1.55;
+  font-size: 13px;
+  padding: 10px 15px;
+}
+.mi .mi-note {
+  background: #fff5e1;
+  color: #875116;
+}
+.mi .mi-empty {
+  padding: 26px 16px;
+  background: #f5f8fb;
+  border-radius: 8px;
+  margin-top: 14px;
+  color: #53657a;
+  text-align: center;
+  font-size: 14px;
+}
+.mi .mi-table {
+  overflow-x: auto;
+  max-width: 100%;
+  border: 1px solid var(--mi-rule);
+  border-radius: 9px;
+  background: white;
+  margin-top: 14px;
+}
+.mi .mi-stack > .mi-table {
+  margin: 0;
+}
+.mi .mi-table table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 0;
+  table-layout: auto;
+  text-align: left;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+}
+.mi .mi-table :is(td, th) {
+  text-align: left;
+  padding: 11px 14px;
+  white-space: normal;
+  border-bottom: 1px solid #e7edf2;
+  line-height: 1.55;
+  vertical-align: middle;
+  min-width: 64px;
+  max-width: 460px;
+  overflow-wrap: anywhere;
+}
+.mi .mi-table tr:last-child td {
+  border-bottom: none;
+}
+.mi .mi-table th {
+  font-weight: 600;
+  color: #4b5f77;
+  background: #f5f8fb;
+  white-space: nowrap;
+}
+.mi .mi-edit table {
+  table-layout: fixed;
+}
+.mi .mi-edit :is(td, th) {
+  padding: 7px 8px;
+  min-width: 0;
+}
+.mi .mi-edit th {
+  padding: 10px 13px;
+}
+.mi .mi-edit :is(th, td):last-child {
+  width: 45px;
+  text-align: center;
+  padding: 4px;
+}
+.mi .mi-edit tr:has(th:nth-child(6)) {
+  min-width: 560px;
+}
+.mi .mi-edit table:has(th:nth-child(6)) {
+  min-width: 565px;
+}
+.mi .mi-edit table:has(th:nth-child(7)) {
+  min-width: 650px;
+}
+.mi .mi-edit th:first-child {
+  width: 29%;
+}
+.mi .mi-edit table:has(th:nth-child(6)) th:first-child {
+  width: 23%;
+}
+.mi .mi-edit input:not([type='checkbox']) {
+  min-height: 35px;
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+  border-color: #d1dce6;
+  padding: 7px 9px;
+  font-weight: 400;
+}
+.mi .mi-edit input[type='date'] {
+  min-width: 148px;
+}
+.mi .mi-edit table:has(input[type='date']) th:first-child {
+  width: 170px;
+}
+.mi .mi-edit .text-button {
+  color: #74869b;
+  width: 30px;
+  justify-content: center;
+}
+.mi .mi-edit .text-button:hover {
+  color: #b3463b;
+}
+.mi .mi-output > p {
+  margin-top: 10px;
+  color: #314961;
+}
+.mi .mi-output .mi-note {
+  margin-top: 12px;
+}
+.mi-bars {
+  display: grid;
+  gap: 13px;
+  margin-block: 18px 6px;
+  font-variant-numeric: tabular-nums;
+}
+.mi-bars > div {
+  display: grid;
+  grid-template-columns: minmax(76px, 23%) 1fr minmax(76px, auto);
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+.mi-bars > div > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mi-bars > div > b {
+  text-align: right;
+  font-weight: 600;
+}
+.mi-bars > div > div {
+  background: #edf3f6;
+  border-radius: 4px;
+}
+.mi-bars i {
+  display: block;
+  height: 10px;
+  border-radius: 4px;
+  background: #24978b;
+}
+.mi .mi-line {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  max-height: 245px;
+  margin-top: 14px;
+  font-size: 11px;
+  fill: #51657b;
+}
+.mi .mi-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #e1f4ee;
+  color: #046c60;
+  font-size: 12px;
+  font-weight: 550;
+  border-radius: 5px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.mi .mi-badge.warm {
+  color: #a3581c;
+  background: #fff0df;
+}
+.mi .mi-stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #e9f6f2;
+  padding: 14px;
+  border-radius: 8px;
+}
+.mi-stats span {
+  flex: 1 1 84px;
+  color: #496267;
+  font-size: 13px;
+}
+.mi-stats b {
+  display: block;
+  color: #086f66;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+.mi-api {
+  padding: 12px 16px;
+  background: white;
+  border: 1px solid var(--mi-rule);
+  border-radius: 9px;
+}
+.mi-api summary {
+  cursor: pointer;
+  color: var(--mi-sea);
+}
+.mi-api pre {
+  padding: 12px;
+  background: #f1f5f8;
+  white-space: pre-wrap;
+  overflow: auto;
+}
+.mi [hidden] {
+  display: none !important;
+}
+.mi button:disabled {
+  cursor: default;
+}
+@container market (max-width:920px) {
+  .mi .mi-pair {
+    grid-template-columns: 1fr;
+  }
+  .mi .page-header {
+    flex-wrap: wrap;
+  }
+  .mi .mp-panel {
+    padding: 18px;
+  }
+  .mi .mi-tabs {
+    gap: 0 19px;
+  }
+}
+@container market (max-width:620px) {
+  .mi .mi-tabs {
+    gap: 0 14px;
+  }
+  .mi .mi-tabs button {
+    font-size: 13px;
+  }
+  .mi .mp-panel {
+    padding: 15px;
+  }
+  .mi .mi-edit table {
+    min-width: 410px;
+  }
+  .mi .mi-row {
+    align-items: flex-start;
+  }
+  .mi .mi-table :is(td, th) {
+    padding: 8px;
+  }
+  .mi .mi-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mi .page-header select {
+    max-width: 160px;
+  }
+  .mi .mi-tools {
+    gap: 8px 12px;
+  }
+}
+@container market (max-width:400px) {
+  .mi .mi-fields {
+    grid-template-columns: 1fr;
+  }
+  .mi .mi-stats b {
+    font-size: 16px;
+  }
+  .mi .mi-edit table {
+    min-width: 360px;
+  }
+}
+.mi-margin {
+  position: relative;
+  min-width: 74px;
+  text-align: right;
+  padding: 4px 6px;
+}
+.mi-margin span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 4px;
+  background: currentColor;
+  opacity: 0.13;
+}
+.mi-margin b {
+  position: relative;
+}

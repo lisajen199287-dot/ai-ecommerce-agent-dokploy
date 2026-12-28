@@ -1,0 +1,441 @@
+{
+  "status": "fictional_schema_examples_not_vendor_evidence",
+  "examples": [
+    {
+      "name": "资源记录保留前导0及超JS精度标识",
+      "schema": "resources.schema.json#/$defs/Cell",
+      "valid": true,
+      "value": {
+        "type": "identifier",
+        "value": "0009007199254740993123",
+        "state": "known",
+        "derivation": "observed",
+        "rule_version": null,
+        "model_version": null
+      }
+    },
+    {
+      "name": "资源整数以精确字符串保留",
+      "schema": "resources.schema.json#/$defs/Cell",
+      "valid": true,
+      "value": {
+        "type": "integer",
+        "value": "9007199254740993123",
+        "state": "known",
+        "derivation": "observed",
+        "rule_version": null,
+        "model_version": null
+      }
+    },
+    {
+      "name": "资源货币保留币种和十进制金额",
+      "schema": "resources.schema.json#/$defs/Cell",
+      "valid": true,
+      "value": {
+        "type": "money",
+        "value": {
+          "amount": "0.00",
+          "currency": "USD"
+        },
+        "state": "known",
+        "derivation": "observed",
+        "rule_version": null,
+        "model_version": null
+      }
+    },
+    {
+      "name": "填补值显式标派生规则而非观测",
+      "schema": "resources.schema.json#/$defs/Cell",
+      "valid": true,
+      "value": {
+        "type": "decimal",
+        "value": "12.50",
+        "state": "known",
+        "derivation": "imputed",
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "model_version": null
+      }
+    },
+    {
+      "name": "计算标签保留计算规则",
+      "schema": "resources.schema.json#/$defs/Cell",
+      "valid": true,
+      "value": {
+        "type": "string_list",
+        "value": [
+          "interest:outdoor"
+        ],
+        "state": "known",
+        "derivation": "calculated",
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "model_version": null
+      }
+    },
+    {
+      "name": "模型结果保留真实模型版本位置",
+      "schema": "resources.schema.json#/$defs/Cell",
+      "valid": true,
+      "value": {
+        "type": "text",
+        "value": "consultation",
+        "state": "known",
+        "derivation": "model_output",
+        "rule_version": null,
+        "model_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "name": "未知单元有独立原因且保持null",
+      "schema": "resources.schema.json#/$defs/Cell",
+      "valid": true,
+      "value": {
+        "type": "decimal",
+        "state": "unknown",
+        "value": null,
+        "reason": "来源缺失"
+      }
+    },
+    {
+      "name": "标识不能变浮点数字",
+      "schema": "resources.schema.json#/$defs/Cell",
+      "valid": false,
+      "value": {
+        "type": "identifier",
+        "value": 123,
+        "state": "known",
+        "derivation": "observed",
+        "rule_version": null,
+        "model_version": null
+      }
+    },
+    {
+      "name": "货币金额不能用浮点字段",
+      "schema": "resources.schema.json#/$defs/Cell",
+      "valid": false,
+      "value": {
+        "type": "money",
+        "value": {
+          "amount": 12.5,
+          "currency": "USD"
+        },
+        "state": "known",
+        "derivation": "observed",
+        "rule_version": null,
+        "model_version": null
+      }
+    },
+    {
+      "name": "填补值不能缺规则",
+      "schema": "resources.schema.json#/$defs/Cell",
+      "valid": false,
+      "value": {
+        "type": "decimal",
+        "value": "12.50",
+        "state": "known",
+        "derivation": "imputed",
+        "rule_version": null,
+        "model_version": null
+      }
+    },
+    {
+      "name": "观测值不能夹带模型来源",
+      "schema": "resources.schema.json#/$defs/Cell",
+      "valid": false,
+      "value": {
+        "type": "text",
+        "value": "x",
+        "state": "known",
+        "derivation": "observed",
+        "rule_version": null,
+        "model_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "name": "模型来源不能缺模型",
+      "schema": "resources.schema.json#/$defs/Cell",
+      "valid": false,
+      "value": {
+        "type": "text",
+        "value": "x",
+        "state": "known",
+        "derivation": "model_output",
+        "rule_version": null,
+        "model_version": null
+      }
+    },
+    {
+      "name": "整数不能写小数字符串",
+      "schema": "resources.schema.json#/$defs/Cell",
+      "valid": false,
+      "value": {
+        "type": "integer",
+        "value": "1.5",
+        "state": "known",
+        "derivation": "observed",
+        "rule_version": null,
+        "model_version": null
+      }
+    },
+    {
+      "name": "未知不能悄悄填成0",
+      "schema": "resources.schema.json#/$defs/Cell",
+      "valid": false,
+      "value": {
+        "type": "decimal",
+        "state": "unknown",
+        "value": 0,
+        "reason": "缺失"
+      }
+    },
+    {
+      "name": "资源时间不接受裸HHmm",
+      "schema": "resources.schema.json#/$defs/Cell",
+      "valid": false,
+      "value": {
+        "type": "timestamp",
+        "value": "08:30",
+        "state": "known",
+        "derivation": "observed",
+        "rule_version": null,
+        "model_version": null
+      }
+    },
+    {
+      "name": "类型化业务规则_field_mapping",
+      "schema": "resources.schema.json#/$defs/BusinessPolicyDefinition",
+      "valid": true,
+      "value": {
+        "kind": "field_mapping",
+        "dataset_kind": "consumer",
+        "fields": [
+          {
+            "source_field": "customer_id",
+            "target": {
+              "id": "consumer_id",
+              "label": "消费者标识",
+              "type": "identifier",
+              "required": true
+            }
+          }
+        ],
+        "identity_fields": [
+          "consumer_id"
+        ]
+      }
+    },
+    {
+      "name": "类型化业务规则_standardization",
+      "schema": "resources.schema.json#/$defs/BusinessPolicyDefinition",
+      "valid": true,
+      "value": {
+        "kind": "standardization",
+        "duplicate_keys": [
+          "consumer_id"
+        ],
+        "duplicate_mode": "merge_exact",
+        "transformations": [
+          {
+            "field_id": "consumer_id",
+            "operation": "trim"
+          }
+        ],
+        "imputations": [
+          {
+            "method": "constant",
+            "field_id": "region",
+            "value": {
+              "type": "text",
+              "value": "unverified-demo"
+            }
+          }
+        ],
+        "unresolved_missing": "retain_unknown"
+      }
+    },
+    {
+      "name": "类型化业务规则_tagging",
+      "schema": "resources.schema.json#/$defs/BusinessPolicyDefinition",
+      "valid": true,
+      "value": {
+        "kind": "tagging",
+        "tags": [
+          {
+            "key": "outdoor",
+            "label": "户外兴趣",
+            "conditions": {
+              "combine": "and",
+              "groups": [
+                {
+                  "combine": "and",
+                  "conditions": [
+                    {
+                      "field": "interests",
+                      "operator": "contains",
+                      "value": "outdoor",
+                      "negated": false
+                    }
+                  ]
+                }
+              ],
+              "missing": "unknown"
+            }
+          }
+        ],
+        "unknown_behavior": "retain_unknown"
+      }
+    },
+    {
+      "name": "类型化业务规则_scoring",
+      "schema": "resources.schema.json#/$defs/BusinessPolicyDefinition",
+      "valid": true,
+      "value": {
+        "kind": "scoring",
+        "dimensions": [
+          {
+            "key": "trend",
+            "weight": "0.25"
+          },
+          {
+            "key": "competitor",
+            "weight": "0.25"
+          },
+          {
+            "key": "supply_chain",
+            "weight": "0.25"
+          },
+          {
+            "key": "profit",
+            "weight": "0.25"
+          }
+        ],
+        "missing_behavior": "withhold_score"
+      }
+    },
+    {
+      "name": "类型化业务规则_review_dictionary",
+      "schema": "resources.schema.json#/$defs/BusinessPolicyDefinition",
+      "valid": true,
+      "value": {
+        "kind": "review_dictionary",
+        "entries": [
+          {
+            "term": "guaranteed",
+            "language": "en",
+            "level": "caution",
+            "case_sensitive": false,
+            "reason": "待结合真实政策核对"
+          }
+        ]
+      }
+    },
+    {
+      "name": "类型化业务规则_risk_monitor",
+      "schema": "resources.schema.json#/$defs/BusinessPolicyDefinition",
+      "valid": true,
+      "value": {
+        "kind": "risk_monitor",
+        "destination": "US",
+        "route": "demo route",
+        "window": {
+          "start": "2026-10-29T00:00:00Z",
+          "end": "2026-10-30T00:00:00Z",
+          "time_zone": "Asia/Shanghai",
+          "market": "US"
+        },
+        "schedule": {
+          "frequency": "daily",
+          "time_zone": "Asia/Shanghai"
+        },
+        "source_policy_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "name": "类型化业务规则_risk_rule",
+      "schema": "resources.schema.json#/$defs/BusinessPolicyDefinition",
+      "valid": true,
+      "value": {
+        "kind": "risk_rule",
+        "risk_types": [
+          "port"
+        ],
+        "minimum_severity": "medium",
+        "unknown_condition": "retain_existing",
+        "clearance": "explicit_source_only"
+      }
+    },
+    {
+      "name": "类型化业务规则_alert_rule",
+      "schema": "resources.schema.json#/$defs/BusinessPolicyDefinition",
+      "valid": true,
+      "value": {
+        "kind": "alert_rule",
+        "metric_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "condition": {
+          "combine": "and",
+          "groups": [
+            {
+              "combine": "and",
+              "conditions": [
+                {
+                  "field": "interests",
+                  "operator": "contains",
+                  "value": "outdoor",
+                  "negated": false
+                }
+              ]
+            }
+          ],
+          "missing": "unknown"
+        },
+        "resolve_condition": {
+          "combine": "and",
+          "groups": [
+            {
+              "combine": "and",
+              "conditions": [
+                {
+                  "field": "interests",
+                  "operator": "contains",
+                  "value": "outdoor",
+                  "negated": false
+                }
+              ]
+            }
+          ],
+          "missing": "unknown"
+        },
+        "dedup_policy_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    }
+  ]
+}

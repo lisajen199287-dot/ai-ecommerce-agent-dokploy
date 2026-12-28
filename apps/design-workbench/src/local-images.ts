@@ -1,0 +1,21 @@
+import type {Version,Job} from './local-api.ts';
+import {sameDefinition} from './local-versioned.ts';
+export type Artifact={version:Version;media_type:string;byte_length:number;download_state:string;expires_at:string|null;source_versions:Version[]};
+export type ImageSetup={enabled:boolean;model_version:Version;quality_policy_version:Version;model_name:string;limits:{bytes:number;pixels:number;output_bytes:number};gaps:string[];samples:{id:string;name:string;creator:string;license:string;license_url:string;derivation:string}[]};
+export type ImageSource={version:Version;artifact:Artifact;preview:Artifact;name:string;dimensions:{width:number;height:number};oriented:boolean;created_at:string;source_classification:string;processing_authorization?:{version:{id:string};active:boolean}|null;sample:ImageSetup['samples'][number]|null};
+export type ImageResult={version:Version;source_image:Artifact;source_name:string;preview:Artifact;mask:Artifact;diagnostic:Artifact;warnings:string[];created_at:string;result:{data:{transparent_image:Artifact;dimensions:{width:number;height:number};quality:{key:string;value:{state:string;value:number|null;reason?:string};unit:string}[];review_required:boolean;provenance:{model_version:Version;rule_version:Version;gaps:string[]}}}};
+export type ImageJob=Job&{output_version:Version|null;input_versions:Version[]};
+export const imageInput=(source:ImageSource,setup:ImageSetup)=>({source_image:source.artifact,model_version:setup.model_version,quality_policy_version:setup.quality_policy_version,calculation_mode:'evaluation',purpose:'analytics'});
+export const imageResultCurrent=(source:ImageSource|null,setup:ImageSetup|null,result:ImageResult|null)=>!!(source&&setup&&result&&sameDefinition(source.artifact.version,result.source_image.version)&&sameDefinition(setup.model_version,result.result.data.provenance.model_version)&&sameDefinition(setup.quality_policy_version,result.result.data.provenance.rule_version));
+export function restoreImageSelection(raw:string|null):{sourceId:string;resultId:string;jobId:string;background:'checker'|'white'|'dark';view:'original'|'result'}{const empty={sourceId:'',resultId:'',jobId:'',background:'checker' as const,view:'result' as const};try{const v=JSON.parse(raw||'null');if(!v||typeof v!=='object')return empty;const id=(x:unknown)=>typeof x==='string'&&x.length<=200?x:'';return {sourceId:id(v.sourceId),resultId:id(v.resultId),jobId:id(v.jobId),background:['checker','white','dark'].includes(v.background)?v.background:'checker',view:v.view==='original'?'original':'result'};}catch{return empty;}}
+export async function verifiedArtifactBytes(workspace:string,token:string,artifact:Artifact,resource:'artifact'|'creative_subject'='artifact'):Promise<Uint8Array<ArrayBuffer>>{
+  if(artifact.download_state!=='ready'||!Number.isSafeInteger(artifact.byte_length)||artifact.byte_length<0||artifact.byte_length>128_000_000)throw new Error('此固定附件尚不可读取，或超过本地128MB上限。');
+  const path=resource==='creative_subject'?'/local/workspaces/'+encodeURIComponent(workspace)+'/creative/images/':'/v1/workspaces/'+encodeURIComponent(workspace)+'/artifacts/';
+  const response=await fetch('./__aiec'+path+encodeURIComponent(artifact.version.id)+'/content',{headers:{'X-AIEC-Local':'1',Authorization:'Bearer '+token}});
+  if(!response.ok){let detail='当前附件不可访问，请核对经营空间与本地连接。';try{const problem=await response.json();if(typeof problem.detail==='string')detail=problem.detail;}catch{}throw Object.assign(new Error(detail),{status:response.status});}
+  const reader=response.body?.getReader();if(!reader)throw new Error('浏览器没有返回可读取的附件内容。');const parts:Uint8Array[]=[];let size=0;
+  try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>artifact.byte_length)throw new Error('附件实际字节超过固定记录，未显示或下载。');parts.push(value);}}catch(e){await reader.cancel();throw e;}
+  if(size!==artifact.byte_length)throw new Error('附件字节不完整，请保留原输入后重试。');
+  const content=new Uint8Array(size);let offset=0;for(const part of parts){content.set(part,offset);offset+=part.length;}
+  const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',content))).map(v=>v.toString(16).padStart(2,'0')).join('');if(actual!==artifact.version.sha256)throw new Error('附件摘要与固定版本不同，未显示或下载。');return content;
+}

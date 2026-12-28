@@ -1,24 +1,22 @@
-AI 电商智能体  |  仓山 1.94 灰度环境单点登录切换
+AI 电商智能体 · 仓山 1.94 灰度环境
 
-请在 Dokploy 更新现有 AI 电商智能体，直接切换到仓山单点登录。平台已登记应用、回调和测试账号，无需重新开通。切换后共享密码停用，旧演示数据保留在原卷，不会自动分给个人或企业。
+1. 备份原应用的镜像、运行时变量、路由和 /data 持久卷。单副本运行，切换时避免新旧实例同时写入同一卷。
 
-一、更新前
-• 备份现有 /data 卷，保留上一版镜像、运行时配置和路由。切换时先停旧副本，再启动新副本，避免同时写同一个卷。
-• 另行安全接收 .env.sso，在现有应用 Environment 中合并这 8 项运行时变量，保留 AI 网关等其他变量。确认 AIEC_AUTH_MODE=sso，AIEC_SSO_ADMINS={}。不要将密钥放进 ZIP、构建参数、前端、截图或群聊。公开版不含预设共享密码。只上传 ZIP 而不配置环境变量不会启用单点登录。
+2. 在 Dokploy 选择 Git，填入仓库地址
+   https://github.com/lisajen199287-dot/ai-ecommerce-agent-dokploy.git
+   分支 main，构建路径 /，构建类型 Dockerfile，文件 Dockerfile，上下文 .，端口 8080。沿用原 /data 卷，确保容器用户 10001 可写。
 
-二、部署
-• 使用 Dokploy 的 Drop 上传同目录下的 ai-ecommerce-agent-dokploy.zip。Build Path 为 /，Build Type 为 Dockerfile，文件为 Dockerfile，Context 为 .，容器端口 8080。沿用 /data 持久卷。
-• 对外 HTTPS 路径为 /dokpoly/aiec/。代理保留 Host、Origin、回调查询串和 Set-Cookie。可完整转发路径或完整剥离 /dokpoly/aiec 前缀。勿重复拼接前缀。关闭回调查询串日志与登录、业务缓存。
-• 在应用容器内用默认 HTTPS 证书校验访问 https://ai.u4027967.nyat.app:51260/identity/connect/api/platform/v1/config ，应返回 HTTP 200。确认出站端口 51260 可用，否则用户在浏览器中完成认证后，电商后端仍无法换取令牌。
+3. 在运行时环境中合并私下提供的 .env.sso，保留 AI 网关等业务变量。确认 AIEC_AUTH_MODE=sso，实例 ID 和服务密钥已填。切换后旧共享密码停用，旧演示数据保留在原卷。容器需要能通过 HTTPS 访问认证服务的 51260 端口。
 
-三、上线验收
-1. https://portalgray.cii-group.com/dokpoly/aiec/healthz 应返回 HTTP 200 且 ok 为 true。
-2. 从下面的登录入口测试，确认跳转至仓山认证页。使用已授权的测试账号，确认返回个人工作台、地址栏不保留 code 和 state、个人账号无企业成员管理权限、退出后不能再进入受限页面。
+4. 代理对外路径为 /dokpoly/aiec/。原样转发路径或完整剥离 /dokpoly/aiec 前缀一次。保留 Host、Origin、回调查询参数和 Set-Cookie。关闭回调查询参数日志、登录页面缓存和业务接口缓存。
+
+5. 部署后检查健康地址，预期 HTTP 200，ok 为 true。
+   https://portalgray.cii-group.com/dokpoly/aiec/healthz
+
+   从登录入口测试，登录后应回到个人工作台。确认地址栏已清除授权码，退出后无法继续访问个人数据。验收通过后，门户菜单和评审列表都使用这个入口。
    https://portalgray.cii-group.com/dokpoly/aiec/auth/cangshan/login
-3. 已登记的回调如下，仅供配置核对，不要把它作为菜单链接或直接打开验收。
-   https://portalgray.cii-group.com/dokpoly/aiec/auth/cangshan/callback
-4. 验证通过后，请将原评审列表里的 HTTP 电商入口及相应门户菜单更新为第 2 项 HTTPS 登录入口，移除过期的共享密码提示。用已登录的门户账号确认是否还需输入密码，分别反馈登录、回跳、退出结果。请勿发送带授权码的 URL。
-5. 如切换失败，回退至上一版镜像、原环境变量和路由，必要时配合相应卷备份恢复。请反馈出错步骤、时间和 HTTP 状态码。
 
-部署 ZIP 的 SHA-256
-888193550898c2322cb036d3144f9047bc93860625ef1d17935006654168b3ce
+   已登记的回调地址仅供门户自动跳转，勿用作菜单入口。
+   https://portalgray.cii-group.com/dokpoly/aiec/auth/cangshan/callback
+
+如需回退，恢复原镜像、环境变量和路由，必要时恢复持久卷备份。

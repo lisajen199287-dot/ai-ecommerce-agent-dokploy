@@ -1,0 +1,1499 @@
+{
+  "status": "fictional_schema_examples_not_vendor_evidence",
+  "examples": [
+    {
+      "name": "类型化业务规则_reply_knowledge",
+      "schema": "resources.schema.json#/$defs/BusinessPolicyDefinition",
+      "valid": true,
+      "value": {
+        "kind": "reply_knowledge",
+        "entries": [
+          {
+            "title": "规格核对",
+            "question": "Which color?",
+            "answer": "Please confirm the exact option.",
+            "source_versions": [
+              {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "业务规则不接受任意kind",
+      "schema": "resources.schema.json#/$defs/BusinessPolicyDefinition",
+      "valid": false,
+      "value": {
+        "kind": "arbitrary_code",
+        "script": "print(secret)"
+      }
+    },
+    {
+      "name": "标准化不能省略未解决缺失策略",
+      "schema": "resources.schema.json#/$defs/BusinessPolicyDefinition",
+      "valid": false,
+      "value": {
+        "kind": "standardization",
+        "duplicate_keys": [
+          "consumer_id"
+        ],
+        "duplicate_mode": "merge_exact",
+        "transformations": [
+          {
+            "field_id": "consumer_id",
+            "operation": "trim"
+          }
+        ],
+        "imputations": [
+          {
+            "method": "constant",
+            "field_id": "region",
+            "value": {
+              "type": "text",
+              "value": "unverified-demo"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "映射不能自行降低来源字段敏感等级",
+      "schema": "resources.schema.json#/$defs/BusinessPolicyDefinition",
+      "valid": false,
+      "value": {
+        "kind": "field_mapping",
+        "dataset_kind": "consumer",
+        "fields": [
+          {
+            "source_field": "customer_id",
+            "target": {
+              "id": "consumer_id",
+              "label": "消费者标识",
+              "type": "identifier",
+              "required": true,
+              "sensitivity": "ordinary"
+            }
+          }
+        ],
+        "identity_fields": [
+          "consumer_id"
+        ]
+      }
+    },
+    {
+      "name": "权重不得超过1",
+      "schema": "resources.schema.json#/$defs/BusinessPolicyDefinition",
+      "valid": false,
+      "value": {
+        "kind": "scoring",
+        "dimensions": [
+          {
+            "key": "trend",
+            "weight": "1.5"
+          },
+          {
+            "key": "trend",
+            "weight": "1.5"
+          },
+          {
+            "key": "trend",
+            "weight": "1.5"
+          },
+          {
+            "key": "trend",
+            "weight": "1.5"
+          }
+        ],
+        "missing_behavior": "withhold_score"
+      }
+    },
+    {
+      "name": "风险未知不能配置为解除",
+      "schema": "resources.schema.json#/$defs/BusinessPolicyDefinition",
+      "valid": false,
+      "value": {
+        "kind": "risk_rule",
+        "risk_types": [
+          "port"
+        ],
+        "minimum_severity": "medium",
+        "unknown_condition": "clear",
+        "clearance": "explicit_source_only"
+      }
+    },
+    {
+      "name": "知识规则不能自报来源可信度",
+      "schema": "resources.schema.json#/$defs/BusinessPolicyDefinition",
+      "valid": false,
+      "value": {
+        "kind": "reply_knowledge",
+        "entries": [
+          {
+            "title": "x",
+            "question": "x",
+            "answer": "x",
+            "sources": [
+              {
+                "id": "00000000-0000-4000-8000-000000000002",
+                "version": {
+                  "id": "00000000-0000-4000-8000-000000000001",
+                  "revision": 1,
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                },
+                "origin": "fictional",
+                "evidence_type": "fixture",
+                "external": null,
+                "observed_at": "2026-10-29T12:00:00Z",
+                "retention": "ephemeral_only",
+                "policy_ref": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "快照登记只引用现有获准文件",
+      "schema": "resources.schemas.json#/$defs/registerDatasetInput",
+      "valid": true,
+      "value": {
+        "name": "独立虚构消费者CSV",
+        "dataset_kind": "consumer",
+        "source": {
+          "mode": "artifact",
+          "artifact_version": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "mapping_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "purpose": "analytics",
+        "maximum_records": 100
+      }
+    },
+    {
+      "name": "派生画像不可由普通上传自报",
+      "schema": "resources.schemas.json#/$defs/registerDatasetInput",
+      "valid": false,
+      "value": {
+        "name": "独立虚构消费者CSV",
+        "dataset_kind": "profile",
+        "source": {
+          "mode": "artifact",
+          "artifact_version": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "mapping_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "purpose": "analytics",
+        "maximum_records": 100
+      }
+    },
+    {
+      "name": "登记不能自报来源已验证",
+      "schema": "resources.schemas.json#/$defs/registerDatasetInput",
+      "valid": false,
+      "value": {
+        "name": "独立虚构消费者CSV",
+        "dataset_kind": "consumer",
+        "source": {
+          "mode": "artifact",
+          "artifact_version": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "mapping_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "purpose": "analytics",
+        "maximum_records": 100,
+        "provenance": {
+          "inputs": [
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "fictional",
+              "evidence_type": "fixture",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            }
+          ],
+          "as_of": "2026-10-29T12:00:00Z",
+          "rule_version": null,
+          "model_version": null,
+          "gaps": []
+        }
+      }
+    },
+    {
+      "name": "登记不接收任意SQL",
+      "schema": "resources.schemas.json#/$defs/registerDatasetInput",
+      "valid": false,
+      "value": {
+        "name": "独立虚构消费者CSV",
+        "dataset_kind": "consumer",
+        "source": {
+          "mode": "connection",
+          "connection_id": "00000000-0000-4000-8000-000000000001",
+          "expected_connection_revision": 1,
+          "resource_key": "customers",
+          "window": null,
+          "sql": "SELECT secret"
+        },
+        "mapping_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "purpose": "analytics",
+        "maximum_records": 100
+      }
+    },
+    {
+      "name": "连接登记保留修订和逻辑资源名",
+      "schema": "resources.schemas.json#/$defs/registerDatasetInput",
+      "valid": true,
+      "value": {
+        "name": "独立虚构消费者CSV",
+        "dataset_kind": "consumer",
+        "source": {
+          "mode": "connection",
+          "connection_id": "00000000-0000-4000-8000-000000000001",
+          "expected_connection_revision": 1,
+          "resource_key": "customers",
+          "window": null
+        },
+        "mapping_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "purpose": "analytics",
+        "maximum_records": 100
+      }
+    },
+    {
+      "name": "快照保留原类型及质量来源",
+      "schema": "resources.schema.json#/$defs/DatasetSnapshot",
+      "valid": true,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "workspace_id": "00000000-0000-4000-8000-000000000004",
+        "name": "消费者样例",
+        "kind": "standardized",
+        "base_kind": "consumer",
+        "state": "ready",
+        "mapping_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "fields": [
+          {
+            "id": "consumer_id",
+            "label": "消费者标识",
+            "type": "identifier",
+            "required": true,
+            "sensitivity": "personal"
+          }
+        ],
+        "input_count": {
+          "state": "known",
+          "value": 1
+        },
+        "accepted_count": {
+          "state": "known",
+          "value": 1
+        },
+        "rejected_count": {
+          "state": "known",
+          "value": 0
+        },
+        "quality_artifact": null,
+        "input_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "provenance": {
+          "inputs": [
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "fictional",
+              "evidence_type": "fixture",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            }
+          ],
+          "as_of": "2026-10-29T12:00:00Z",
+          "rule_version": null,
+          "model_version": null,
+          "gaps": []
+        },
+        "created_for": "analytics",
+        "evaluation_only": false
+      }
+    },
+    {
+      "name": "派生快照不能丢失原数据类型",
+      "schema": "resources.schema.json#/$defs/DatasetSnapshot",
+      "valid": false,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "workspace_id": "00000000-0000-4000-8000-000000000004",
+        "name": "消费者样例",
+        "kind": "standardized",
+        "state": "ready",
+        "mapping_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "fields": [
+          {
+            "id": "consumer_id",
+            "label": "消费者标识",
+            "type": "identifier",
+            "required": true,
+            "sensitivity": "personal"
+          }
+        ],
+        "input_count": {
+          "state": "known",
+          "value": 1
+        },
+        "accepted_count": {
+          "state": "known",
+          "value": 1
+        },
+        "rejected_count": {
+          "state": "known",
+          "value": 0
+        },
+        "quality_artifact": null,
+        "input_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "provenance": {
+          "inputs": [
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "fictional",
+              "evidence_type": "fixture",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            }
+          ],
+          "as_of": "2026-10-29T12:00:00Z",
+          "rule_version": null,
+          "model_version": null,
+          "gaps": []
+        },
+        "created_for": "analytics",
+        "evaluation_only": false
+      }
+    },
+    {
+      "name": "分页记录保留源位置及字段类型",
+      "schema": "resources.schema.json#/$defs/DatasetRecord",
+      "valid": true,
+      "value": {
+        "record_id": "row:00001",
+        "external": null,
+        "source_position": "csv:line:2",
+        "cells": [
+          {
+            "field_id": "consumer_id",
+            "cell": {
+              "type": "identifier",
+              "value": "00001",
+              "state": "known",
+              "derivation": "observed",
+              "rule_version": null,
+              "model_version": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "创建业务规则不等于启用",
+      "schema": "resources.schemas.json#/$defs/createBusinessPolicyInput",
+      "valid": true,
+      "value": {
+        "name": "初始映射草稿",
+        "definition": {
+          "kind": "field_mapping",
+          "dataset_kind": "consumer",
+          "fields": [
+            {
+              "source_field": "customer_id",
+              "target": {
+                "id": "consumer_id",
+                "label": "消费者标识",
+                "type": "identifier",
+                "required": true
+              }
+            }
+          ],
+          "identity_fields": [
+            "consumer_id"
+          ]
+        },
+        "purpose": "analytics"
+      }
+    },
+    {
+      "name": "规则创建不能自授active",
+      "schema": "resources.schemas.json#/$defs/createBusinessPolicyInput",
+      "valid": false,
+      "value": {
+        "name": "初始映射草稿",
+        "definition": {
+          "kind": "field_mapping",
+          "dataset_kind": "consumer",
+          "fields": [
+            {
+              "source_field": "customer_id",
+              "target": {
+                "id": "consumer_id",
+                "label": "消费者标识",
+                "type": "identifier",
+                "required": true
+              }
+            }
+          ],
+          "identity_fields": [
+            "consumer_id"
+          ]
+        },
+        "purpose": "analytics",
+        "active": true
+      }
+    },
+    {
+      "name": "规则创建不能自报actor",
+      "schema": "resources.schemas.json#/$defs/createBusinessPolicyInput",
+      "valid": false,
+      "value": {
+        "name": "初始映射草稿",
+        "definition": {
+          "kind": "field_mapping",
+          "dataset_kind": "consumer",
+          "fields": [
+            {
+              "source_field": "customer_id",
+              "target": {
+                "id": "consumer_id",
+                "label": "消费者标识",
+                "type": "identifier",
+                "required": true
+              }
+            }
+          ],
+          "identity_fields": [
+            "consumer_id"
+          ]
+        },
+        "purpose": "analytics",
+        "created_by": "admin"
+      }
+    },
+    {
+      "name": "规则修订必须核对旧版本",
+      "schema": "resources.schemas.json#/$defs/reviseBusinessPolicyInput",
+      "valid": false,
+      "value": {
+        "name": "初始映射草稿",
+        "definition": {
+          "kind": "field_mapping",
+          "dataset_kind": "consumer",
+          "fields": [
+            {
+              "source_field": "customer_id",
+              "target": {
+                "id": "consumer_id",
+                "label": "消费者标识",
+                "type": "identifier",
+                "required": true
+              }
+            }
+          ],
+          "identity_fields": [
+            "consumer_id"
+          ]
+        },
+        "purpose": "analytics"
+      }
+    },
+    {
+      "name": "规则修订另存定义",
+      "schema": "resources.schemas.json#/$defs/reviseBusinessPolicyInput",
+      "valid": true,
+      "value": {
+        "name": "初始映射草稿",
+        "definition": {
+          "kind": "field_mapping",
+          "dataset_kind": "consumer",
+          "fields": [
+            {
+              "source_field": "customer_id",
+              "target": {
+                "id": "consumer_id",
+                "label": "消费者标识",
+                "type": "identifier",
+                "required": true
+              }
+            }
+          ],
+          "identity_fields": [
+            "consumer_id"
+          ]
+        },
+        "purpose": "analytics",
+        "expected_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "name": "启用准备绑定候选和控制头",
+      "schema": "resources.schemas.json#/$defs/prepareBusinessPolicyActivationInput",
+      "valid": true,
+      "value": {
+        "candidate_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 2,
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "expected_head_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "reason": "核对独立样例后准备启用",
+        "purpose": "analytics"
+      }
+    },
+    {
+      "name": "启用准备不能仅传旧定义充当头",
+      "schema": "resources.schemas.json#/$defs/prepareBusinessPolicyActivationInput",
+      "valid": false,
+      "value": {
+        "candidate_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 2,
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "reason": "核对独立样例后准备启用",
+        "purpose": "analytics"
+      }
+    },
+    {
+      "name": "最新草稿和仍启用旧版同时可见",
+      "schema": "resources.schema.json#/$defs/BusinessPolicyRead",
+      "valid": true,
+      "value": {
+        "definition": {
+          "version": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 2,
+            "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "workspace_id": "00000000-0000-4000-8000-000000000004",
+          "name": "映射第二版草稿",
+          "definition": {
+            "kind": "field_mapping",
+            "dataset_kind": "consumer",
+            "fields": [
+              {
+                "source_field": "customer_id",
+                "target": {
+                  "id": "consumer_id",
+                  "label": "消费者标识",
+                  "type": "identifier",
+                  "required": true
+                }
+              }
+            ],
+            "identity_fields": [
+              "consumer_id"
+            ]
+          },
+          "created_at": "2026-10-30T00:00:00Z",
+          "created_by": "demo-operator",
+          "provenance": {
+            "inputs": [
+              {
+                "id": "00000000-0000-4000-8000-000000000002",
+                "version": {
+                  "id": "00000000-0000-4000-8000-000000000001",
+                  "revision": 1,
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                },
+                "origin": "fictional",
+                "evidence_type": "fixture",
+                "external": null,
+                "observed_at": "2026-10-29T12:00:00Z",
+                "retention": "ephemeral_only",
+                "policy_ref": null
+              }
+            ],
+            "as_of": "2026-10-29T12:00:00Z",
+            "rule_version": null,
+            "model_version": null,
+            "gaps": []
+          }
+        },
+        "head": {
+          "version": {
+            "id": "00000000-0000-4000-8000-000000000004",
+            "revision": 3,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "policy_id": "00000000-0000-4000-8000-000000000001",
+          "kind": "field_mapping",
+          "latest_definition_version": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 2,
+            "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "active_definition_version": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "last_activation_execution_id": null
+        }
+      }
+    },
+    {
+      "name": "标准化明确请求试算模式",
+      "schema": "marketing.schemas.json#/$defs/standardizeDatasetInput",
+      "valid": true,
+      "value": {
+        "source_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "calculation_mode": "evaluation",
+        "purpose": "analytics"
+      }
+    },
+    {
+      "name": "标准化必须声明试算或正式模式",
+      "schema": "marketing.schemas.json#/$defs/standardizeDatasetInput",
+      "valid": false,
+      "value": {
+        "source_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "purpose": "analytics"
+      }
+    },
+    {
+      "name": "标准化不接受自报已批准模式",
+      "schema": "marketing.schemas.json#/$defs/standardizeDatasetInput",
+      "valid": false,
+      "value": {
+        "source_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "calculation_mode": "approved",
+        "purpose": "analytics"
+      }
+    },
+    {
+      "name": "calculateTags显式用途仅为请求意图",
+      "schema": "marketing.schemas.json#/$defs/calculateTagsInput",
+      "valid": true,
+      "value": {
+        "profile_input_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "calculation_mode": "evaluation",
+        "purpose": "advertising",
+        "tag_rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "name": "calculateTags缺少用途拒绝",
+      "schema": "marketing.schemas.json#/$defs/calculateTagsInput",
+      "valid": false,
+      "value": {
+        "profile_input_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "calculation_mode": "evaluation",
+        "tag_rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "name": "refreshProfiles显式用途仅为请求意图",
+      "schema": "marketing.schemas.json#/$defs/refreshProfilesInput",
+      "valid": true,
+      "value": {
+        "tag_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "calculation_mode": "evaluation",
+        "purpose": "advertising",
+        "behavior_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "schedule": {
+          "frequency": "manual",
+          "time_zone": "UTC"
+        },
+        "profile_rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "name": "refreshProfiles缺少用途拒绝",
+      "schema": "marketing.schemas.json#/$defs/refreshProfilesInput",
+      "valid": false,
+      "value": {
+        "tag_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "calculation_mode": "evaluation",
+        "behavior_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "schedule": {
+          "frequency": "manual",
+          "time_zone": "UTC"
+        },
+        "profile_rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "name": "标准化缺少明确用途",
+      "schema": "marketing.schemas.json#/$defs/standardizeDatasetInput",
+      "valid": false,
+      "value": {
+        "source_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "calculation_mode": "evaluation"
+      }
+    },
+    {
+      "name": "标准化未知用途",
+      "schema": "marketing.schemas.json#/$defs/standardizeDatasetInput",
+      "valid": false,
+      "value": {
+        "source_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "calculation_mode": "evaluation",
+        "purpose": "all_data"
+      }
+    },
+    {
+      "name": "停止请求只返回控制收据而不是完整任务",
+      "schema": "auxiliary.schemas.json#/$defs/cancelJobResult",
+      "valid": true,
+      "value": {
+        "job_id": "10000000-0000-4000-8000-000000000001",
+        "workspace_id": "10000000-0000-4000-8000-000000000002",
+        "request_state": "requested",
+        "observed_state": "running",
+        "revision": 2
+      }
+    },
+    {
+      "name": "停止收据不含来源或历史错误",
+      "schema": "auxiliary.schemas.json#/$defs/cancelJobResult",
+      "valid": false,
+      "value": {
+        "job_id": "10000000-0000-4000-8000-000000000001",
+        "workspace_id": "10000000-0000-4000-8000-000000000002",
+        "request_state": "requested",
+        "observed_state": "running",
+        "revision": 2,
+        "input_versions": []
+      }
+    },
+    {
+      "name": "停止收据不把未知状态当停止成功",
+      "schema": "auxiliary.schemas.json#/$defs/cancelJobResult",
+      "valid": false,
+      "value": {
+        "job_id": "10000000-0000-4000-8000-000000000001",
+        "workspace_id": "10000000-0000-4000-8000-000000000002",
+        "request_state": "requested",
+        "observed_state": "stopped",
+        "revision": 2
+      }
+    },
+    {
+      "name": "画像规则_明确字段与覆盖",
+      "schema": "resources.schema.json#/$defs/BusinessPolicyDefinition",
+      "valid": true,
+      "value": {
+        "kind": "profile",
+        "consumer_namespace": "fictional-consumers",
+        "event_namespace": "fictional-events",
+        "tag_fields": [
+          {
+            "id": "consumer_id",
+            "label": "consumer_id",
+            "type": "identifier",
+            "required": false,
+            "sensitivity": "ordinary"
+          },
+          {
+            "id": "tag:repeat",
+            "label": "tag:repeat",
+            "type": "boolean",
+            "required": false,
+            "sensitivity": "ordinary"
+          }
+        ],
+        "tag_identity_fields": [
+          "consumer_id"
+        ],
+        "behavior_fields": [
+          {
+            "id": "event_id",
+            "label": "event_id",
+            "type": "identifier",
+            "required": false,
+            "sensitivity": "ordinary"
+          },
+          {
+            "id": "consumer_id",
+            "label": "consumer_id",
+            "type": "identifier",
+            "required": false,
+            "sensitivity": "ordinary"
+          },
+          {
+            "id": "event_type",
+            "label": "event_type",
+            "type": "text",
+            "required": false,
+            "sensitivity": "ordinary"
+          },
+          {
+            "id": "at",
+            "label": "at",
+            "type": "timestamp",
+            "required": false,
+            "sensitivity": "ordinary"
+          }
+        ],
+        "behavior_identity_fields": [
+          "event_id"
+        ],
+        "behavior_consumer_fields": [
+          "consumer_id"
+        ],
+        "event_type_field": "event_type",
+        "event_time_field": "at",
+        "event_category_field": null,
+        "window": {
+          "start": "2026-10-01T00:00:00Z",
+          "end": "2026-10-30T00:00:00Z"
+        },
+        "data_as_of": "2026-10-30T00:00:00Z",
+        "coverage": {
+          "state": "partial",
+          "start": "2026-10-01T00:00:00Z",
+          "end": "2026-10-30T00:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "画像规则_缺少身份关联",
+      "schema": "resources.schema.json#/$defs/BusinessPolicyDefinition",
+      "valid": false,
+      "value": {
+        "kind": "profile",
+        "consumer_namespace": "fictional-consumers",
+        "event_namespace": "fictional-events",
+        "tag_fields": [
+          {
+            "id": "consumer_id",
+            "label": "consumer_id",
+            "type": "identifier",
+            "required": false,
+            "sensitivity": "ordinary"
+          },
+          {
+            "id": "tag:repeat",
+            "label": "tag:repeat",
+            "type": "boolean",
+            "required": false,
+            "sensitivity": "ordinary"
+          }
+        ],
+        "tag_identity_fields": [
+          "consumer_id"
+        ],
+        "behavior_fields": [
+          {
+            "id": "event_id",
+            "label": "event_id",
+            "type": "identifier",
+            "required": false,
+            "sensitivity": "ordinary"
+          },
+          {
+            "id": "consumer_id",
+            "label": "consumer_id",
+            "type": "identifier",
+            "required": false,
+            "sensitivity": "ordinary"
+          },
+          {
+            "id": "event_type",
+            "label": "event_type",
+            "type": "text",
+            "required": false,
+            "sensitivity": "ordinary"
+          },
+          {
+            "id": "at",
+            "label": "at",
+            "type": "timestamp",
+            "required": false,
+            "sensitivity": "ordinary"
+          }
+        ],
+        "behavior_identity_fields": [
+          "event_id"
+        ],
+        "behavior_consumer_fields": [],
+        "event_type_field": "event_type",
+        "event_time_field": "at",
+        "event_category_field": null,
+        "window": {
+          "start": "2026-10-01T00:00:00Z",
+          "end": "2026-10-30T00:00:00Z"
+        },
+        "data_as_of": "2026-10-30T00:00:00Z",
+        "coverage": {
+          "state": "partial",
+          "start": "2026-10-01T00:00:00Z",
+          "end": "2026-10-30T00:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "画像刷新_未固定关联规则",
+      "schema": "marketing.schemas.json#/$defs/refreshProfilesInput",
+      "valid": false,
+      "value": {
+        "tag_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "behavior_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "schedule": {
+          "frequency": "manual",
+          "time_zone": "UTC"
+        },
+        "calculation_mode": "evaluation",
+        "purpose": "analytics"
+      }
+    },
+    {
+      "name": "受众显式分析试算引用固定规则",
+      "schema": "marketing.schemas.json#/$defs/previewAudienceInput",
+      "valid": true,
+      "value": {
+        "audience_version": {
+          "id": "00000000-0000-4000-8000-000000000089",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "calculation_mode": "evaluation",
+        "purpose": "analytics"
+      }
+    },
+    {
+      "name": "受众预览缺少固定规则版本",
+      "schema": "marketing.schemas.json#/$defs/previewAudienceInput",
+      "valid": false,
+      "value": {
+        "calculation_mode": "evaluation",
+        "purpose": "analytics"
+      }
+    },
+    {
+      "name": "受众拒绝旧内联规则代替固定版本",
+      "schema": "marketing.schemas.json#/$defs/previewAudienceInput",
+      "valid": false,
+      "value": {
+        "name": "legacy",
+        "rules": {},
+        "profile_version": {
+          "id": "00000000-0000-4000-8000-000000000089",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "name": "受众分析规则固定保存输入",
+      "schema": "auxiliary.schemas.json#/$defs/saveAudienceInput",
+      "valid": true,
+      "value": {
+        "name": "虚构圈选定义",
+        "rules": {
+          "combine": "and",
+          "groups": [
+            {
+              "combine": "and",
+              "conditions": [
+                {
+                  "field": "tag:repeat",
+                  "operator": "eq",
+                  "value": true,
+                  "negated": false
+                }
+              ]
+            }
+          ],
+          "missing": "unknown"
+        },
+        "profile_version": {
+          "id": "00000000-0000-4000-8000-000000000089",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "expected_version": null,
+        "calculation_mode": "evaluation",
+        "purpose": "analytics"
+      }
+    },
+    {
+      "name": "受众保存不得省略显式工作流",
+      "schema": "auxiliary.schemas.json#/$defs/saveAudienceInput",
+      "valid": false,
+      "value": {
+        "name": "虚构圈选定义",
+        "rules": {
+          "combine": "and",
+          "groups": [
+            {
+              "combine": "and",
+              "conditions": [
+                {
+                  "field": "tag:repeat",
+                  "operator": "eq",
+                  "value": true,
+                  "negated": false
+                }
+              ]
+            }
+          ],
+          "missing": "unknown"
+        },
+        "profile_version": {
+          "id": "00000000-0000-4000-8000-000000000089",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "expected_version": null,
+        "purpose": "analytics"
+      }
+    },
+    {
+      "name": "受众不可变分析定义",
+      "schema": "resources.schema.json#/$defs/AudienceDefinition",
+      "valid": true,
+      "value": {
+        "audience_id": "00000000-0000-4000-8000-000000000090",
+        "sequence": 1,
+        "previous_version": null,
+        "name": "虚构圈选定义",
+        "rules": {
+          "combine": "and",
+          "groups": [
+            {
+              "combine": "and",
+              "conditions": [
+                {
+                  "field": "tag:repeat",
+                  "operator": "eq",
+                  "value": true,
+                  "negated": false
+                }
+              ]
+            }
+          ],
+          "missing": "unknown"
+        },
+        "profile_version": {
+          "id": "00000000-0000-4000-8000-000000000089",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "fields": [
+          {
+            "id": "consumer_id",
+            "label": "消费者标识",
+            "type": "identifier",
+            "required": false,
+            "sensitivity": "ordinary"
+          },
+          {
+            "id": "tag:repeat",
+            "label": "明确标签",
+            "type": "boolean",
+            "required": false,
+            "sensitivity": "ordinary"
+          }
+        ],
+        "identity_fields": [
+          "consumer_id"
+        ],
+        "consumer_namespace": "explicit-fictional-consumers",
+        "calculation_mode": "evaluation",
+        "purpose": "analytics",
+        "evaluation_only": true,
+        "created_at": "2026-10-30T00:00:00Z",
+        "created_by": "00000000-0000-4000-8000-000000000091",
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000089",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "name": "受众分析定义不得伪装正式用途",
+      "schema": "resources.schema.json#/$defs/AudienceDefinition",
+      "valid": false,
+      "value": {
+        "audience_id": "00000000-0000-4000-8000-000000000090",
+        "sequence": 1,
+        "previous_version": null,
+        "name": "虚构圈选定义",
+        "rules": {
+          "combine": "and",
+          "groups": [
+            {
+              "combine": "and",
+              "conditions": [
+                {
+                  "field": "tag:repeat",
+                  "operator": "eq",
+                  "value": true,
+                  "negated": false
+                }
+              ]
+            }
+          ],
+          "missing": "unknown"
+        },
+        "profile_version": {
+          "id": "00000000-0000-4000-8000-000000000089",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "fields": [
+          {
+            "id": "consumer_id",
+            "label": "消费者标识",
+            "type": "identifier",
+            "required": false,
+            "sensitivity": "ordinary"
+          },
+          {
+            "id": "tag:repeat",
+            "label": "明确标签",
+            "type": "boolean",
+            "required": false,
+            "sensitivity": "ordinary"
+          }
+        ],
+        "identity_fields": [
+          "consumer_id"
+        ],
+        "consumer_namespace": "explicit-fictional-consumers",
+        "calculation_mode": "evaluation",
+        "purpose": "analytics",
+        "evaluation_only": false,
+        "created_at": "2026-10-30T00:00:00Z",
+        "created_by": "00000000-0000-4000-8000-000000000091",
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000089",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "name": "本地图片试算须明确上下文",
+      "schema": "marketing.schemas.json#/$defs/removeImageBackgroundInput",
+      "valid": true,
+      "value": {
+        "source_image": {
+          "version": {
+            "id": "00000000-0000-4000-8000-000000000090",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "media_type": "image/png",
+          "byte_length": 100,
+          "download_state": "ready",
+          "expires_at": null,
+          "source_versions": []
+        },
+        "model_version": {
+          "id": "00000000-0000-4000-8000-000000000090",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "quality_policy_version": {
+          "id": "00000000-0000-4000-8000-000000000090",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "calculation_mode": "evaluation",
+        "purpose": "analytics"
+      }
+    },
+    {
+      "name": "图片试算不能省略模式",
+      "schema": "marketing.schemas.json#/$defs/removeImageBackgroundInput",
+      "valid": false,
+      "value": {
+        "source_image": {
+          "version": {
+            "id": "00000000-0000-4000-8000-000000000090",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "media_type": "image/png",
+          "byte_length": 100,
+          "download_state": "ready",
+          "expires_at": null,
+          "source_versions": []
+        },
+        "model_version": {
+          "id": "00000000-0000-4000-8000-000000000090",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "quality_policy_version": {
+          "id": "00000000-0000-4000-8000-000000000090",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "purpose": "analytics"
+      }
+    },
+    {
+      "name": "模板本地试算明确用途",
+      "schema": "marketing.schemas.json#/$defs/saveTemplateInput",
+      "valid": true,
+      "value": {
+        "name": "本地模板",
+        "dimensions": {
+          "width": 1080,
+          "height": 1080
+        },
+        "style_tags": [
+          "简洁"
+        ],
+        "layout_artifact": {
+          "version": {
+            "id": "00000000-0000-4000-8000-000000000019",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "media_type": "application/vnd.aiec.template+json",
+          "byte_length": 352,
+          "download_state": "ready",
+          "expires_at": null,
+          "source_versions": []
+        },
+        "expected_version": null,
+        "calculation_mode": "evaluation",
+        "purpose": "analytics"
+      }
+    },
+    {
+      "name": "模板试算不得省略模式",
+      "schema": "marketing.schemas.json#/$defs/saveTemplateInput",
+      "valid": false,
+      "value": {
+        "name": "本地模板",
+        "dimensions": {
+          "width": 1080,
+          "height": 1080
+        },
+        "style_tags": [
+          "简洁"
+        ],
+        "layout_artifact": {
+          "version": {
+            "id": "00000000-0000-4000-8000-000000000019",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "media_type": "application/vnd.aiec.template+json",
+          "byte_length": 352,
+          "download_state": "ready",
+          "expires_at": null,
+          "source_versions": []
+        },
+        "expected_version": null,
+        "purpose": "analytics"
+      }
+    }
+  ]
+}

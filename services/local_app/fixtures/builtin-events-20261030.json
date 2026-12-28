@@ -1,0 +1,11 @@
+{
+  "checked_on": "2026-10-30",
+  "scope": "Public calendar dates for local model evaluation; not business forecasts or transaction timestamps",
+  "entries": [
+    {"key":"us-thanksgiving-2026","name":"美国感恩节假期 2026","start":"2026-11-26T00:00:00-05:00","end":"2026-11-27T00:00:00-05:00","time_zone":"America/New_York","market":"US","source":{"url":"https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/","label":"美国 OPM 2026 节假日表","note":"联邦假日观察日；不是所有商家的停业承诺。"}},
+    {"key":"us-christmas-2026","name":"美国圣诞节假期 2026","start":"2026-12-25T00:00:00-05:00","end":"2026-12-26T00:00:00-05:00","time_zone":"America/New_York","market":"US","source":{"url":"https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/","label":"美国 OPM 2026 节假日表","note":"联邦假日观察日；不推断店铺物流或销量。"}},
+    {"key":"us-thanksgiving-2027","name":"美国感恩节假期 2027","start":"2027-11-25T00:00:00-05:00","end":"2027-11-26T00:00:00-05:00","time_zone":"America/New_York","market":"US","source":{"url":"https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/","label":"美国 OPM 2027 节假日表","note":"年度事件分别固定为版本，之后年度可另行维护。"}},
+    {"key":"us-christmas-observed-2027","name":"美国圣诞节观察假期 2027","start":"2027-12-24T00:00:00-05:00","end":"2027-12-25T00:00:00-05:00","time_zone":"America/New_York","market":"US","source":{"url":"https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/","label":"美国 OPM 2027 节假日表","note":"自然节日在12月25日；此条记录官方提前到12月24日的观察假期。"}},
+    {"key":"fifa-world-cup-2026","name":"世界杯 2026 赛期日历范围","start":"2026-06-11T00:00:00+00:00","end":"2026-07-20T00:00:00+00:00","time_zone":"UTC","market":"GLOBAL","source":{"url":"https://inside.fifa.com/tournament-organisation/international-match-calendars","label":"FIFA 国际比赛日历","note":"6月11日至7月19日，含末日；以UTC编码日期范围，不是开球时刻。"}}
+  ]
+}

@@ -1,0 +1,1933 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ingestConversationMessagesInput": {
+      "type": "object",
+      "properties": {
+        "connection_id": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/InboundMessage"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "expected_version": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "connection_id",
+        "messages",
+        "expected_version"
+      ],
+      "additionalProperties": false
+    },
+    "ingestConversationMessagesResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-040"
+        },
+        "operation_id": {
+          "const": "ingestConversationMessages"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "conversation": {
+              "$ref": "common.schema.json#/$defs/Conversation"
+            },
+            "accepted": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "duplicates": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "conversation",
+            "accepted",
+            "duplicates"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "transitionConversationInput": {
+      "type": "object",
+      "properties": {
+        "expected_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "command": {
+          "type": "string",
+          "enum": [
+            "start",
+            "update_topic",
+            "resolve",
+            "close",
+            "reopen"
+          ]
+        },
+        "trigger_message_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "rule_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "intent_update": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "const": "use_classification"
+                },
+                "classification_version": {
+                  "$ref": "common.schema.json#/$defs/VersionRef"
+                }
+              },
+              "required": [
+                "mode",
+                "classification_version"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "const": "operator_review"
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "query",
+                      "consultation",
+                      "purchase",
+                      "complaint",
+                      "suggestion",
+                      "unknown"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 6,
+                  "uniqueItems": true,
+                  "allOf": [
+                    {
+                      "if": {
+                        "contains": {
+                          "const": "unknown"
+                        }
+                      },
+                      "then": {
+                        "maxItems": 1
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "mode",
+                "labels"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "expected_version",
+        "command",
+        "trigger_message_ids",
+        "rule_version",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "update_topic"
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "topic"
+                ]
+              },
+              {
+                "required": [
+                  "intent_update"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "enum": [
+                  "resolve",
+                  "close"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "topic"
+                  ]
+                },
+                {
+                  "required": [
+                    "intent_update"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "transitionConversationResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-041"
+        },
+        "operation_id": {
+          "const": "transitionConversation"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "conversation": {
+              "$ref": "common.schema.json#/$defs/Conversation"
+            },
+            "previous_version": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            "transition": {
+              "$ref": "common.schema.json#/$defs/ConversationTransition"
+            }
+          },
+          "required": [
+            "conversation",
+            "previous_version",
+            "transition"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "archiveConversationInput": {
+      "type": "object",
+      "properties": {
+        "conversation_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "retention_policy_ref": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "access_policy_ref": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        }
+      },
+      "required": [
+        "conversation_version",
+        "retention_policy_ref",
+        "access_policy_ref"
+      ],
+      "additionalProperties": false
+    },
+    "archiveConversationResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-042"
+        },
+        "operation_id": {
+          "const": "archiveConversation"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "archive_version": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "archive_version",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "classifyIntentInput": {
+      "type": "object",
+      "properties": {
+        "conversation_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "model_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "evaluation_policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "analytics",
+            "customer_service"
+          ]
+        }
+      },
+      "required": [
+        "conversation_version",
+        "model_version",
+        "evaluation_policy_version"
+      ],
+      "additionalProperties": false
+    },
+    "classifyIntentResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-043"
+        },
+        "operation_id": {
+          "const": "classifyIntent"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "intents": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/Classification"
+              },
+              "minItems": 1,
+              "maxItems": 20
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "intents",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "extractEntitiesInput": {
+      "type": "object",
+      "properties": {
+        "conversation_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "model_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "evaluation_policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "analytics",
+            "customer_service"
+          ]
+        }
+      },
+      "required": [
+        "conversation_version",
+        "model_version",
+        "evaluation_policy_version"
+      ],
+      "additionalProperties": false
+    },
+    "extractEntitiesResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-044"
+        },
+        "operation_id": {
+          "const": "extractEntities"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "entities": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/Entity"
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "entities",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "resolveConversationMeaningInput": {
+      "type": "object",
+      "properties": {
+        "conversation_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "intent_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "entity_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "model_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ],
+          "default": "business"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "customer_service",
+            "analytics"
+          ],
+          "default": "customer_service"
+        }
+      },
+      "required": [
+        "conversation_version",
+        "intent_version",
+        "entity_version",
+        "model_version"
+      ],
+      "additionalProperties": false
+    },
+    "resolveConversationMeaningResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-045"
+        },
+        "operation_id": {
+          "const": "resolveConversationMeaning"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "resolved_conditions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            },
+            "unresolved_slots": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/TextEvidence"
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "resolved_conditions",
+            "unresolved_slots",
+            "evidence",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "detectEmotionInput": {
+      "type": "object",
+      "properties": {
+        "conversation_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "model_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "evaluation_policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ],
+          "default": "business"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "customer_service",
+            "analytics"
+          ],
+          "default": "customer_service"
+        }
+      },
+      "required": [
+        "conversation_version",
+        "model_version",
+        "evaluation_policy_version"
+      ],
+      "additionalProperties": false
+    },
+    "detectEmotionResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-046"
+        },
+        "operation_id": {
+          "const": "detectEmotion"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "emotion": {
+              "$ref": "common.schema.json#/$defs/Classification"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "emotion",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "trackEmotionChangeInput": {
+      "type": "object",
+      "properties": {
+        "conversation_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "emotion_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ],
+          "default": "business"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "customer_service",
+            "analytics"
+          ],
+          "default": "customer_service"
+        }
+      },
+      "required": [
+        "conversation_version",
+        "emotion_versions",
+        "policy_version"
+      ],
+      "additionalProperties": false
+    },
+    "trackEmotionChangeResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-047"
+        },
+        "operation_id": {
+          "const": "trackEmotionChange"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "trajectory": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "message_id": {
+                    "$ref": "common.schema.json#/$defs/Id"
+                  },
+                  "emotion": {
+                    "$ref": "common.schema.json#/$defs/Classification"
+                  },
+                  "at": {
+                    "$ref": "common.schema.json#/$defs/ObservedTimestamp"
+                  }
+                },
+                "required": [
+                  "message_id",
+                  "emotion",
+                  "at"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 1000
+            },
+            "strategy_adjustments": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "trajectory",
+            "strategy_adjustments",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "generateReplyInput": {
+      "type": "object",
+      "properties": {
+        "conversation_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "profile_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "knowledge_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "product_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "emotion_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "model_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "data_policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ],
+          "default": "business"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "customer_service",
+            "analytics"
+          ],
+          "default": "customer_service"
+        }
+      },
+      "required": [
+        "conversation_version",
+        "profile_version",
+        "knowledge_versions",
+        "product_versions",
+        "emotion_version",
+        "model_version",
+        "data_policy_version"
+      ],
+      "additionalProperties": false
+    },
+    "generateReplyResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-048"
+        },
+        "operation_id": {
+          "const": "generateReply"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "reply": {
+              "$ref": "common.schema.json#/$defs/ReplyDraft"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "reply",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "prepareReplyDeliveryInput": {
+      "type": "object",
+      "properties": {
+        "reply_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "connection_id": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "requested_formats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "text",
+              "image",
+              "voice"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "fallback_policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "render_model_version": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ],
+          "default": "business"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "customer_service",
+            "analytics"
+          ],
+          "default": "customer_service"
+        }
+      },
+      "required": [
+        "reply_version",
+        "connection_id",
+        "requested_formats",
+        "fallback_policy_version",
+        "render_model_version"
+      ],
+      "additionalProperties": false
+    },
+    "prepareReplyDeliveryResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-049"
+        },
+        "operation_id": {
+          "const": "prepareReplyDelivery"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "proposal": {
+              "$ref": "common.schema.json#/$defs/ActionProposal"
+            },
+            "selected_formats": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "image",
+                  "voice"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 3
+            },
+            "fallback_reasons": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            },
+            "rendered_assets": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/ArtifactRef"
+              },
+              "maxItems": 100
+            }
+          },
+          "required": [
+            "proposal",
+            "selected_formats",
+            "fallback_reasons",
+            "rendered_assets"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "recordReplyFeedbackInput": {
+      "type": "object",
+      "properties": {
+        "reply_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "rating": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "negative",
+            "unrated"
+          ]
+        },
+        "comment": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 4000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "context_message_id": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "reply_version",
+        "rating",
+        "comment",
+        "context_message_id"
+      ],
+      "additionalProperties": false
+    },
+    "recordReplyFeedbackResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-050"
+        },
+        "operation_id": {
+          "const": "recordReplyFeedback"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "feedback": {
+              "$ref": "common.schema.json#/$defs/Feedback"
+            }
+          },
+          "required": [
+            "feedback"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "recommendProductsInput": {
+      "type": "object",
+      "properties": {
+        "profile_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "product_snapshot": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "feature_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "model_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "maximum_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "customer_service",
+            "analytics"
+          ]
+        }
+      },
+      "required": [
+        "profile_version",
+        "product_snapshot",
+        "feature_version",
+        "model_version",
+        "maximum_count"
+      ],
+      "additionalProperties": false
+    },
+    "recommendProductsResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-051"
+        },
+        "operation_id": {
+          "const": "recommendProducts"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "recommendation_version": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/ScoredItem"
+              },
+              "minItems": 0,
+              "maxItems": 100
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "recommendation_version",
+            "items",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "evaluateRecommendationUpdateInput": {
+      "type": "object",
+      "properties": {
+        "baseline_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "candidate_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "feedback_snapshot": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "behavior_snapshot": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "evaluation_policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ]
+        },
+        "purpose": {
+          "$ref": "resources.schema.json#/$defs/Purpose"
+        }
+      },
+      "required": [
+        "baseline_version",
+        "candidate_version",
+        "feedback_snapshot",
+        "behavior_snapshot",
+        "evaluation_policy_version"
+      ],
+      "additionalProperties": false
+    },
+    "evaluateRecommendationUpdateResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-052"
+        },
+        "operation_id": {
+          "const": "evaluateRecommendationUpdate"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "baseline_metrics": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/Metric"
+              },
+              "minItems": 1,
+              "maxItems": 30
+            },
+            "candidate_metrics": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/Metric"
+              },
+              "minItems": 1,
+              "maxItems": 30
+            },
+            "activation_proposal": {
+              "anyOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/ActionProposal"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "baseline_metrics",
+            "candidate_metrics",
+            "activation_proposal",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "detectComplexIssueInput": {
+      "type": "object",
+      "properties": {
+        "conversation_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "meaning_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "emotion_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ],
+          "default": "business"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "customer_service",
+            "analytics"
+          ],
+          "default": "customer_service"
+        }
+      },
+      "required": [
+        "conversation_version",
+        "meaning_version",
+        "emotion_version",
+        "policy_version"
+      ],
+      "additionalProperties": false
+    },
+    "detectComplexIssueResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-053"
+        },
+        "operation_id": {
+          "const": "detectComplexIssue"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "recommendation": {
+              "$ref": "common.schema.json#/$defs/Classification"
+            },
+            "reasons": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "minItems": 1,
+              "maxItems": 50
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "recommendation",
+            "reasons",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "detectPurchaseIntentInput": {
+      "type": "object",
+      "properties": {
+        "conversation_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "meaning_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "profile_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ],
+          "default": "business"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "customer_service",
+            "analytics"
+          ],
+          "default": "customer_service"
+        }
+      },
+      "required": [
+        "conversation_version",
+        "meaning_version",
+        "profile_version",
+        "policy_version"
+      ],
+      "additionalProperties": false
+    },
+    "detectPurchaseIntentResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-054"
+        },
+        "operation_id": {
+          "const": "detectPurchaseIntent"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "intent": {
+              "$ref": "common.schema.json#/$defs/Classification"
+            },
+            "follow_up_subject": {
+              "anyOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/Id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "intent",
+            "follow_up_subject",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "decideHandoffTimingInput": {
+      "type": "object",
+      "properties": {
+        "conversation_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "complexity_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "purchase_intent_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "emotion_trajectory_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ],
+          "default": "business"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "customer_service",
+            "analytics"
+          ],
+          "default": "customer_service"
+        }
+      },
+      "required": [
+        "conversation_version",
+        "complexity_version",
+        "purchase_intent_version",
+        "emotion_trajectory_version",
+        "policy_version"
+      ],
+      "additionalProperties": false
+    },
+    "decideHandoffTimingResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-055"
+        },
+        "operation_id": {
+          "const": "decideHandoffTiming"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "now",
+                "later",
+                "not_required",
+                "unknown"
+              ]
+            },
+            "reasons": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "minItems": 1,
+              "maxItems": 50
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "decision",
+            "reasons",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "requestHandoffInput": {
+      "type": "object",
+      "properties": {
+        "expected_conversation_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "decision_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "recipient_ref": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "expected_conversation_version",
+        "decision_version",
+        "recipient_ref",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "requestHandoffResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-056"
+        },
+        "operation_id": {
+          "const": "requestHandoff"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "handoff": {
+              "$ref": "common.schema.json#/$defs/Handoff"
+            },
+            "transfer_proposal": {
+              "anyOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/ActionProposal"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "handoff",
+            "transfer_proposal"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "queryCollaborationMetricsInput": {
+      "type": "object",
+      "properties": {
+        "window": {
+          "$ref": "common.schema.json#/$defs/Window"
+        },
+        "connection_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "definition_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ],
+          "default": "business"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "customer_service",
+            "analytics"
+          ],
+          "default": "customer_service"
+        }
+      },
+      "required": [
+        "window",
+        "connection_ids",
+        "definition_version"
+      ],
+      "additionalProperties": false
+    },
+    "queryCollaborationMetricsResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-057"
+        },
+        "operation_id": {
+          "const": "queryCollaborationMetrics"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "metrics": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/Metric"
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "source_versions": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/VersionRef"
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "report_version": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            "ledger_artifact": {
+              "$ref": "common.schema.json#/$defs/ArtifactRef"
+            }
+          },
+          "required": [
+            "metrics",
+            "source_versions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "suggestQuickRepliesInput": {
+      "type": "object",
+      "properties": {
+        "conversation_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "meaning_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "rule_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "knowledge_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ],
+          "default": "business"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "customer_service",
+            "analytics"
+          ],
+          "default": "customer_service"
+        }
+      },
+      "required": [
+        "conversation_version",
+        "meaning_version",
+        "rule_version",
+        "knowledge_versions"
+      ],
+      "additionalProperties": false
+    },
+    "suggestQuickRepliesResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-058"
+        },
+        "operation_id": {
+          "const": "suggestQuickReplies"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "common.schema.json#/$defs/Id"
+                  },
+                  "label": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "minLength": 1
+                  },
+                  "draft_text": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "registered_workflow_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "input_versions": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/VersionRef"
+                    },
+                    "minItems": 1,
+                    "maxItems": 100
+                  }
+                },
+                "required": [
+                  "id",
+                  "label",
+                  "draft_text",
+                  "registered_workflow_id",
+                  "input_versions"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 30
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "options",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "searchConversationHistoryInput": {
+      "type": "object",
+      "properties": {
+        "connection_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "window": {
+          "$ref": "common.schema.json#/$defs/Window"
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "page": {
+          "$ref": "common.schema.json#/$defs/PageRequest"
+        },
+        "retention_policy_ref": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        }
+      },
+      "required": [
+        "connection_ids",
+        "window",
+        "keywords",
+        "page",
+        "retention_policy_ref"
+      ],
+      "additionalProperties": false
+    },
+    "searchConversationHistoryResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-059"
+        },
+        "operation_id": {
+          "const": "searchConversationHistory"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/Conversation"
+              },
+              "minItems": 0,
+              "maxItems": 100
+            },
+            "page": {
+              "$ref": "common.schema.json#/$defs/PageInfo"
+            }
+          },
+          "required": [
+            "items",
+            "page"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "queryConversationMetricsInput": {
+      "type": "object",
+      "properties": {
+        "window": {
+          "$ref": "common.schema.json#/$defs/Window"
+        },
+        "connection_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "definition_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ],
+          "default": "business"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "customer_service",
+            "analytics"
+          ],
+          "default": "customer_service"
+        }
+      },
+      "required": [
+        "window",
+        "connection_ids",
+        "definition_version"
+      ],
+      "additionalProperties": false
+    },
+    "queryConversationMetricsResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-060"
+        },
+        "operation_id": {
+          "const": "queryConversationMetrics"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "metrics": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/Metric"
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "source_versions": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/VersionRef"
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "report_version": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            "ledger_artifact": {
+              "$ref": "common.schema.json#/$defs/ArtifactRef"
+            }
+          },
+          "required": [
+            "metrics",
+            "source_versions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

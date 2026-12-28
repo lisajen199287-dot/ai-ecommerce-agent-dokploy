@@ -1,0 +1,6 @@
+import type {Version} from './local-api';
+export type DifferentiationDraft={product:string;pain:string;cases:string;job:string;record:string};
+export function restoreDifferentiation(raw:string|null):DifferentiationDraft{const initial={product:'',pain:'',cases:'',job:'',record:''};try{const v=JSON.parse(raw||'null');if(v&&typeof v==='object')return {...initial,...Object.fromEntries(Object.keys(initial).filter(k=>typeof v[k]==='string'&&v[k].length<=100).map(k=>[k,v[k]]))};}catch{}return initial;}
+export function differentiationPayload(d:DifferentiationDraft,product:Version|undefined,pain:Version|undefined,cases:Version|undefined,model:Version|undefined){if(!product||!pain||!cases||!model||product.id!==d.product||pain.id!==d.pain||cases.id!==d.cases)throw new Error('请选择同一经营空间的完整固定商品、痛点和案例版本。');return {product_version:product,pain_point_version:pain,case_snapshot:cases,model_version:model,calculation_mode:'evaluation',purpose:'analytics',confirmed_public_or_fictional:true};}
+export const differentiationJobNames:Record<string,string>={queued:'等待处理',running:'正在结合痛点与案例',succeeded:'结果已保存',failed:'生成未完成',cancelled:'已停止'};
+export function differentiationSourceLink(value:string):string|undefined{try{const url=new URL(value);return ['http:','https:'].includes(url.protocol)&&!url.username&&!url.password?value:undefined;}catch{return undefined;}}

@@ -1,0 +1,2698 @@
+{
+  "paths": {
+    "/v1/workspaces/{workspaceId}/connections/{connectionId}": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "connectionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "put": {
+        "operationId": "configureConnection",
+        "summary": "数据源连接器配置",
+        "description": "配置、授权和连通性测试分别记录；不在业务对象中接收或返回密码/令牌。\nMySQL/API/CSV三类保留；字段映射错误须给出逐字段说明。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "configuration",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "marketing.schemas.json#/$defs/configureConnectionResult"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-001"
+        ],
+        "x-design-question-refs": [
+          "DEC-CHANNEL-AUTH",
+          "DEC-DEPLOYMENT"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/configureConnectionInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/datasets:standardize": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "standardizeDataset",
+        "summary": "数据标准化",
+        "description": "产生新数据版本，保留处理前数据；去重、补全和格式转换须能追溯规则。\n输入=保留+合并/拒绝的核对口径须单列，缺失不能自动填成有效0。\ncalculation_mode=evaluation允许核对兼容草稿，派生快照evaluation_only=true；business须核验当前启用规则及来源用途、拒绝试算输入。不因后续启用规则将旧试算追认为正式。\ndataset_version登记为DatasetSnapshot(kind=standardized,base_kind保留)，getDatasetSnapshot/listDatasetRecords可读取结构、质量与逐值observed/normalized/imputed来源；缺失填补不得覆盖原始快照。\npurpose为本次处理的明确用途，不授予来源权限；全部原始/派生来源及当前保留政策须按此用途重新核验。实际训练/微调还需model_training授权，不因evaluation/business或模型版本字段获得。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-002"
+        ],
+        "x-design-question-refs": [
+          "DEC-DATA-USE"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/standardizeDatasetInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/profiles/tags:calculate": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "calculateTags",
+        "summary": "标签计算",
+        "description": "逐人输出标签依据和未知原因；没有适用事实不能计算出确定标签。\ncalculation_mode=evaluation允许核对兼容草稿，派生快照evaluation_only=true；business须核验当前启用规则及来源用途、拒绝试算输入。不因后续启用规则将旧试算追认为正式。\ntag_snapshot登记为DatasetSnapshot(kind=tagged_consumer,base_kind=consumer)，由版本化数据读取接口复核；真实模型/规则版本须保留。\npurpose为本次处理的明确用途，不授予来源权限；全部原始/派生来源及当前保留政策须按此用途重新核验。实际训练/微调还需model_training授权，不因evaluation/business或模型版本字段获得。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-003"
+        ],
+        "x-design-question-refs": [
+          "DEC-BUSINESS-RULES"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/calculateTagsInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/profiles:refresh": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "refreshProfiles",
+        "summary": "画像生成",
+        "description": "计划与运行分开；失败不覆盖最近成功版本，记录输入和更新时间。\ncalculation_mode=evaluation允许核对兼容草稿，派生快照evaluation_only=true；business须核验当前启用规则及来源用途、拒绝试算输入。不因后续启用规则将旧试算追认为正式。\nprofile_snapshot登记为DatasetSnapshot(kind=profile,base_kind=consumer)，读取接口保留计算来源、时间与原始未知；定时调度仍需真实后台实现。\npurpose为本次处理的明确用途，不授予来源权限；全部原始/派生来源及当前保留政策须按此用途重新核验。实际训练/微调还需model_training授权，不因evaluation/business或模型版本字段获得。\nprofile_rule_version固定消费者/事件关联字段、各自命名空间、明确字段Schema、行为统计窗口/资料截至和覆盖声明；不猜测身份或将标签范围等同于行为窗口。\ntag_knowledge_version可显式引用当前标签知识库固定版本；tag_versions须等于该版导入的标签快照。知识维护、归档或上游撤回后，原排队/计划不自动迁移到新知识；生成结果保留该知识版本来源。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-004"
+        ],
+        "x-design-question-refs": [
+          "DEC-DATA-USE"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/refreshProfilesInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/audiences:preview": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "previewAudience",
+        "summary": "受众圈选界面",
+        "description": "与/或/排除采用三值逻辑；命中条件与用途许可分开核验。\n保存及输出引用同一规则版本与人群快照；条件变化后旧预览标记过期。\n预览引用saveAudience保存的不可变规则和画像版本；修改或加载历史草稿须生成新规则版本。\nbusiness固定advertising并核对真实来源与消费者用途；显式evaluation固定analytics，仅核对条件，eligible与consent_excluded保留未知，不授予广告用途。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "query",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "marketing.schemas.json#/$defs/previewAudienceResult"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-005"
+        ],
+        "x-design-question-refs": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/previewAudienceInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/audience-packages": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "prepareAudiencePackage",
+        "summary": "定向包输出",
+        "description": "用途许可为否或未知的对象不进入广告包；输出必须带条数与版本。\n下载和下游API读取分别鉴权；平台特定标识及哈希格式待实际渠道确认。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-006"
+        ],
+        "x-design-question-refs": [
+          "DEC-AUDIENCE-CHANNEL",
+          "DEC-DATA-USE"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/prepareAudiencePackageInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/seed-imports": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "importSeeds",
+        "summary": "种子用户上传",
+        "description": "记录有效、重复和错误行；保留种子版本，不从上传动作推定后续广告许可。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-007"
+        ],
+        "x-design-question-refs": [
+          "DEC-DATA-USE"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/importSeedsInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/lookalikes:expand": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "expandLookalike",
+        "summary": "相似人群扩展",
+        "description": "候选池授权、特征和算法必须固定；明确排除种子与否。\n输出扩展包不代表平台已匹配或已获广告许可。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-008"
+        ],
+        "x-design-question-refs": [
+          "DEC-LOOKALIKE-EVALUATION",
+          "DEC-DATA-USE"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/expandLookalikeInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/scenarios:evaluate": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "evaluateScenario",
+        "summary": "场景广告",
+        "description": "时间、空间和情境均有来源；缺失情境不能伪造匹配。\n匹配后走独立渠道执行与回执；单有建议不能满足下游送达验收。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-009"
+        ],
+        "x-design-question-refs": [
+          "DEC-SCENARIO-CHANNEL"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/evaluateScenarioInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/strategies/launch": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "planLaunch",
+        "summary": "新品引爆策略",
+        "description": "方案保留商品、人群、观察窗口、依据与缺口；不自动触发投放。\n复购/召回规则、优惠券适用性及渠道许可由对应政策版本核验。\n仅本机evaluation/analytics，固定候选模型选择与独立人工修订；真实消费者/渠道/费用仍需独立许可。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-010"
+        ],
+        "x-design-question-refs": [
+          "DEC-STRATEGY-EVALUATION",
+          "DEC-BUSINESS-RULES"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/planLaunchInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/strategies/harvest": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "planHarvest",
+        "summary": "爆款收割策略",
+        "description": "方案保留商品、人群、观察窗口、依据与缺口；不自动触发投放。\n复购/召回规则、优惠券适用性及渠道许可由对应政策版本核验。\n本机evaluation/analytics，原021表现诊断与014虚构身份观察分别保留，四类固定候选建议和独立人工版本不产生真实调价、预算或消费者广告许可。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-011"
+        ],
+        "x-design-question-refs": [
+          "DEC-STRATEGY-EVALUATION",
+          "DEC-BUSINESS-RULES"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/planHarvestInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/strategies/repurchase": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "planRepurchase",
+        "summary": "会员复购策略",
+        "description": "方案保留商品、人群、观察窗口、依据与缺口；不自动触发投放。\n复购/召回规则、优惠券适用性及渠道许可由对应政策版本核验。\n本机evaluation/analytics，固定订单行与明确虚构身份/商品映射；历史间隔、样本共购和优惠政策仅为待复核建议，原方案与人工三类修订分开，未提醒/发券/执行营销。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-012"
+        ],
+        "x-design-question-refs": [
+          "DEC-STRATEGY-EVALUATION",
+          "DEC-BUSINESS-RULES"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/planRepurchaseInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/strategies/winback": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "planWinback",
+        "summary": "流失召回策略",
+        "description": "方案保留商品、人群、观察窗口、依据与缺口；不自动触发投放。\n复购/召回规则、优惠券适用性及渠道许可由对应政策版本核验。\n本机evaluation/analytics；固定截点前行为、明确虚构身份和独立留出标签，规则分层及有限模型优先建议保持未知效果。标签不进入特征/模型；营销许可未知或渠道未就绪不执行，未联系/发券。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-013"
+        ],
+        "x-design-question-refs": [
+          "DEC-STRATEGY-EVALUATION",
+          "DEC-BUSINESS-RULES"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/planWinbackInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/attribution:compare": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "compareAttribution",
+        "summary": "多模型归因分析",
+        "description": "同一数据和窗口比较模型；转化去重、不归因原因及贡献总额须能对账。\n测试账户无真实曝光/转化时保留未知，不制造效果。\n本机仅显式evaluation/analytics声明虚构资料；五种规则复用冻结WorkBuddy内核并限制输入域，DDA未接入，不是因果或真实广告效果。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-014"
+        ],
+        "x-design-question-refs": [
+          "DEC-ATTRIBUTION-MODELS",
+          "DEC-ADS-REPORTS"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/compareAttributionInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/products/selling-points:extract": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "extractSellingPoints",
+        "summary": "卖点提取",
+        "description": "链接抓取须受来源/网络访问政策约束；不能将待核验材质、防水等写成已确认事实。\n输出写入新商品详情版本，逐条保留原文证据。\n省略mode/purpose仍为原advertising业务请求，不会因缺许可降级为分析。显式calculation_mode=evaluation且purpose=analytics是独立的本机公开/虚构资料试算，须核对服务端有限授权，不能赋予广告用途。\nproduct_version为一个真实持久单商品版本，不是整批CSV；model_version绑定固定文本模型/分词/提示与解码。详情附件或已绑定的商品链接须提供可追溯文本，未知链接不任意抓取。\n模型输出的卖点以精确原文引句和UTF16位置核对，来源事实未确认保持unconfirmed；失败/取消/过时产品头不写入商品。任务成功时产物与商品新版本原子持久发布。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-015"
+        ],
+        "x-design-question-refs": [
+          "DEC-MODEL",
+          "DEC-DATA-USE"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/extractSellingPointsInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/copy:generate": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "generateCopy",
+        "summary": "多风格文案生成",
+        "description": "同一卖点生成指定风格/语言的多个版本；失败重试不覆盖已保存内容。\n仅显式evaluation/analytics且有当前服务端本机授权可试算；旧请求默认business/advertising未核验仍拒绝。\n固定卖点、模型及全部语言×风格组合输入，逐次真实模型调用并保留原始响应；成功整组原子保存不可变CopyVersion，失败/取消不发布半组或改写原商品。\n生成文案保持待复核，结构正确不代表事实/风格/语言质量通过；来源、原始响应和质量缺口保留，不自动发布广告。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-016"
+        ],
+        "x-design-question-refs": [
+          "DEC-MODEL",
+          "DEC-COPY-EVALUATION"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/generateCopyInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/copy:review": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "reviewCopy",
+        "summary": "广告违禁词检测",
+        "description": "命中位置按UTF-16半开区间表示；修改文案/词库后旧检查失效。\n无命中只是指定词库检查结果，不宣称平台或法律审核通过。\n省略calculation_mode/purpose为business/advertising，不降级；仅显式evaluation/analytics可核对本机公开或虚构文案及词库。\n使用文字子串匹配，支持重叠；不敏感时Unicode casefold且只接受完整原字符边界。语言标签完全一致（忽略标签大小写）或词条*；无地区推断、Unicode规范化或语义匹配。\n命中最多1000处，超限原子失败不截断；固定输入及无命中结果持久保存，旧结果只适用于对应版本，后续编辑/词库修订标为历史。\n持久化检查需1至200字符Idempotency-Key；同一身份/空间/载荷重放同一结果，当前来源、成员权限和检查记录在回放前重新核对。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "query",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "marketing.schemas.json#/$defs/reviewCopyResult"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-017"
+        ],
+        "x-design-question-refs": [
+          "DEC-REVIEW-DICTIONARY"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/reviewCopyInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/images:remove-background": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "removeImageBackground",
+        "summary": "商品智能抠图",
+        "description": "必须实际识别主体并输出透明底图；原图加载或透明示例不能代替抠图。\n按确认样本验证主体完整性，保留失败和人工复核。\n业务advertising绑定保留；显式evaluation/analytics仅供本地图片处理技术试算，不授予广告素材使用或model_training许可。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-018"
+        ],
+        "x-design-question-refs": [
+          "DEC-IMAGE-MODEL",
+          "DEC-IMAGE-EVALUATION"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/removeImageBackgroundInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/templates/{templateId}/versions": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "templateId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "put": {
+        "operationId": "saveTemplate",
+        "summary": "创意模板",
+        "description": "上传、编辑维护和尺寸/风格检索保留独立调用；布局不执行任意脚本或HTML。\n错误文件返回字段/格式说明，原版本保留。\n固定business/advertising用途保留；明确evaluation/analytics仅为本机排版测试，来源上传不授予广告用途。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "configuration",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "marketing.schemas.json#/$defs/saveTemplateResult"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-019"
+        ],
+        "x-design-question-refs": [
+          "DEC-ARTIFACT-STORAGE"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/saveTemplateInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/creatives:compose": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "composeCreative",
+        "summary": "图文一键合成",
+        "description": "图像、模板、文案和词库检查均固定版本；文字溢出或输入过期时不能静默导出。\n预览与下载来自同一输出，保留全部输入关系。\n省略用途为business/advertising，本机仅支持显式evaluation/analytics及公开或虚构图片确认，不自动降级或授予广告许可。\n排版实现及字体资源由服务端冻结；主体图等比居中，文字按Unicode字素换行，缺字形或区域溢出明确失败，不缩字删字；行动文字可选，非空内容来自固定copy.cta；未提供时对应区域留空并披露，不自动编造。\n文案/词库或模板出现修订、归档后，旧产物保持历史；预览及下载须重新核对当前来源与输入版本，不能静默导出过期输入。",
+        "tags": [
+          "marketing"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "x-requirement-ids": [
+          "REQ-020"
+        ],
+        "x-design-question-refs": [
+          "DEC-ARTIFACT-STORAGE"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "marketing.schemas.json#/$defs/composeCreativeInput"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

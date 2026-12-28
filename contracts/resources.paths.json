@@ -1,0 +1,1340 @@
+{
+  "paths": {
+    "/v1/workspaces/{workspaceId}/datasets": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "registerDataset",
+        "summary": "从已获准文件或连接登记不可变原始数据快照；解析/采集经Job返回结果。",
+        "description": "从已获准文件或连接登记不可变原始数据快照；解析/采集经Job返回结果。\n客户端不提交verified/provenance/credential/SQL/抓取URL；来源、映射、权限、用途、连接修订、真实字节和记录限额由服务端核验。\n字段映射必须为当前空间、对应原始数据类型的获准版本；原始未知不填0，标准化与填补另由standardizeDataset产生有派生标记的新版本。\n派生快照由具备相应权限的内部任务登记，普通注册请求不能把上传数据自称画像/预测/已验证平台事实。\npurpose仅声明请求用途，不授予权限；来源版本/字段分类/可用种类均由服务端按当前身份、空间和真实来源政策核验，元数据与旧版本同样受约束。\n不可变快照保留evaluation_only/created_for；当前availability单独计算，不改写历史哈希。试算产物不得在规则启用后被追认为正式，需按获准规则重跑。eligible仅对当前声明用途，仍不证明数据是真实成交或平台观测。",
+        "tags": [
+          "resources"
+        ],
+        "x-contract-mode": "async",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "202": {
+            "description": "任务已接收；通过任务结果接口另取业务结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/Job"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "resources.schemas.json#/$defs/registerDatasetInput"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listDatasets",
+        "summary": "按当前访问/用途范围分页选择数据快照。",
+        "description": "按当前访问/用途范围分页选择数据快照。\n禁止越权计数或返回未经许可的旧快照元数据；游标绑定空间、身份、用途、过滤、访问修订及固定快照集合。\npurpose仅声明请求用途，不授予权限；来源版本/字段分类/可用种类均由服务端按当前身份、空间和真实来源政策核验，元数据与旧版本同样受约束。\n不可变快照保留evaluation_only/created_for；当前availability单独计算，不改写历史哈希。试算产物不得在规则启用后被追认为正式，需按获准规则重跑。eligible仅对当前声明用途，仍不证明数据是真实成交或平台观测。",
+        "tags": [
+          "resources"
+        ],
+        "x-contract-mode": "query",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "resources.schema.json#/$defs/DatasetSummary"
+                          },
+                          "minItems": 0,
+                          "maxItems": 100
+                        },
+                        "page": {
+                          "$ref": "common.schema.json#/$defs/PageInfo"
+                        }
+                      },
+                      "required": [
+                        "items",
+                        "page"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "purpose",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "advertising",
+                "customer_service",
+                "personalization",
+                "analytics",
+                "model_training"
+              ]
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "consumer",
+                "product",
+                "order",
+                "ad_performance",
+                "click",
+                "conversion",
+                "ugc",
+                "competitor_review",
+                "competitor_ad",
+                "creator_collaboration",
+                "traffic",
+                "supply_chain_news",
+                "behavior",
+                "feedback",
+                "case_study",
+                "source_document",
+                "standardized",
+                "tagged_consumer",
+                "profile",
+                "audience",
+                "seed",
+                "lookalike",
+                "forecast",
+                "metric"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 2000
+            }
+          }
+        ]
+      }
+    },
+    "/v1/workspaces/{workspaceId}/datasets/{datasetId}": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "datasetId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getDatasetSnapshot",
+        "summary": "读取当前或指定版本的数据结构、质量和来源。",
+        "description": "读取当前或指定版本的数据结构、质量和来源。\n历史版本仍核验当前用途与保留策略；quarantined数据不能直接作为业务任务输入，未知计数保持未知。\npurpose仅声明请求用途，不授予权限；来源版本/字段分类/可用种类均由服务端按当前身份、空间和真实来源政策核验，元数据与旧版本同样受约束。\n不可变快照保留evaluation_only/created_for；当前availability单独计算，不改写历史哈希。试算产物不得在规则启用后被追认为正式，需按获准规则重跑。eligible仅对当前声明用途，仍不证明数据是真实成交或平台观测。",
+        "tags": [
+          "resources"
+        ],
+        "x-contract-mode": "query",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "resources.schema.json#/$defs/DatasetRead"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "purpose",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "advertising",
+                "customer_service",
+                "personalization",
+                "analytics",
+                "model_training"
+              ]
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/v1/workspaces/{workspaceId}/datasets/{datasetId}/records": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "datasetId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listDatasetRecords",
+        "summary": "按固定数据版本分页读取带类型/未知/派生标记的记录。",
+        "description": "按固定数据版本分页读取带类型/未知/派生标记的记录。\n首响应PageInfo.snapshot_version固定数据版本，后续游标不得混用版本/用途/身份；撤回访问立即拒绝，不泄露条数。\nfield_id唯一且存在于快照结构，类型、原始标识和字段访问范围由服务端逐项校验；字段敏感级别不能由上传方降低，非授权字段不能靠隐藏UI保护。\npurpose仅声明请求用途，不授予权限；来源版本/字段分类/可用种类均由服务端按当前身份、空间和真实来源政策核验，元数据与旧版本同样受约束。\n不可变快照保留evaluation_only/created_for；当前availability单独计算，不改写历史哈希。试算产物不得在规则启用后被追认为正式，需按获准规则重跑。eligible仅对当前声明用途，仍不证明数据是真实成交或平台观测。",
+        "tags": [
+          "resources"
+        ],
+        "x-contract-mode": "query",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "resources.schema.json#/$defs/DatasetRecord"
+                          },
+                          "minItems": 0,
+                          "maxItems": 100
+                        },
+                        "page": {
+                          "$ref": "common.schema.json#/$defs/PageInfo"
+                        },
+                        "availability": {
+                          "$ref": "resources.schema.json#/$defs/DatasetAvailability"
+                        }
+                      },
+                      "required": [
+                        "items",
+                        "page",
+                        "availability"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "purpose",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "advertising",
+                "customer_service",
+                "personalization",
+                "analytics",
+                "model_training"
+              ]
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 2000
+            }
+          }
+        ]
+      }
+    },
+    "/v1/workspaces/{workspaceId}/business-policies": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "createBusinessPolicy",
+        "summary": "创建业务规则的不可变草稿版本；不自动启用或赋予数据权限。",
+        "description": "创建业务规则的不可变草稿版本；不自动启用或赋予数据权限。\n服务端生成ID/版本/actor/来源；9种已类型化definition以外的模型/协议/权限策略明确拒绝，不开放任意JSON或自报approved。\npurpose仅声明请求用途，不授予权限；来源版本/字段分类/可用种类均由服务端按当前身份、空间和真实来源政策核验，元数据与旧版本同样受约束。",
+        "tags": [
+          "resources"
+        ],
+        "x-contract-mode": "configuration",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "resources.schema.json#/$defs/BusinessPolicyRead"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "resources.schemas.json#/$defs/createBusinessPolicyInput"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listBusinessPolicies",
+        "summary": "按业务规则种类分页选择定义及实际启用头。",
+        "description": "按业务规则种类分页选择定义及实际启用头。\nkind/空间/访问范围及快照集合固定在游标中，不将最新草稿展示成已启用。\npurpose仅声明请求用途，不授予权限；来源版本/字段分类/可用种类均由服务端按当前身份、空间和真实来源政策核验，元数据与旧版本同样受约束。",
+        "tags": [
+          "resources"
+        ],
+        "x-contract-mode": "query",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "resources.schema.json#/$defs/BusinessPolicySummary"
+                          },
+                          "minItems": 0,
+                          "maxItems": 100
+                        },
+                        "page": {
+                          "$ref": "common.schema.json#/$defs/PageInfo"
+                        }
+                      },
+                      "required": [
+                        "items",
+                        "page"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "purpose",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "advertising",
+                "customer_service",
+                "personalization",
+                "analytics",
+                "model_training"
+              ]
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "field_mapping",
+                "standardization",
+                "tagging",
+                "scoring",
+                "review_dictionary",
+                "risk_monitor",
+                "alert_rule",
+                "reply_knowledge",
+                "risk_rule"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 2000
+            }
+          }
+        ]
+      }
+    },
+    "/v1/workspaces/{workspaceId}/business-policies/{policyId}/versions": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "policyId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "reviseBusinessPolicy",
+        "summary": "从期望的最新定义版本另存业务规则草稿，旧定义及当前启用指针保留。",
+        "description": "从期望的最新定义版本另存业务规则草稿，旧定义及当前启用指针保留。\n同policyId的kind不变；并发编辑仅一个版本胜出，同幂等键改载荷冲突；引用仍需当前空间/用途校验。\npurpose仅声明请求用途，不授予权限；来源版本/字段分类/可用种类均由服务端按当前身份、空间和真实来源政策核验，元数据与旧版本同样受约束。",
+        "tags": [
+          "resources"
+        ],
+        "x-contract-mode": "configuration",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "resources.schema.json#/$defs/BusinessPolicyRead"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "resources.schemas.json#/$defs/reviseBusinessPolicyInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/business-policies/{policyId}": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "policyId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getBusinessPolicy",
+        "summary": "读取指定定义及当前控制头，区分最新草稿和实际启用版本。",
+        "description": "读取指定定义及当前控制头，区分最新草稿和实际启用版本。\n控制头和不可变定义分开；旧定义读取不绕过当前权限，source/retention策略不由普通业务规则body授予。\npurpose仅声明请求用途，不授予权限；来源版本/字段分类/可用种类均由服务端按当前身份、空间和真实来源政策核验，元数据与旧版本同样受约束。",
+        "tags": [
+          "resources"
+        ],
+        "x-contract-mode": "query",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "resources.schema.json#/$defs/BusinessPolicyRead"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "purpose",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "advertising",
+                "customer_service",
+                "personalization",
+                "analytics",
+                "model_training"
+              ]
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/v1/workspaces/{workspaceId}/business-policies/{policyId}:prepare-activation": {
+      "parameters": [
+        {
+          "name": "workspaceId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "policyId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "prepareBusinessPolicyActivation",
+        "summary": "为明确候选定义及控制头形成内部启用提案；不直接切换规则。",
+        "description": "为明确候选定义及控制头形成内部启用提案；不直接切换规则。\nActionProposal.before_version绑定控制头，PolicyActivationPayload.previous_version绑定旧启用定义，candidate_version绑定拟启用定义；同时核对头版本与哈希，防止ABA和审核后改据。\n提案由服务端绑定first_party目标及内部连接，不借用Shopify/Google Ads/Zendesk凭据；后续沿用reviewAction/executeAction的具体载荷及权限核验。\n用户/空间权限、业务样本和用途政策按真实上下文核对；执行与控制头更新须持久原子，失败不假装已启用。\npurpose仅声明请求用途，不授予权限；来源版本/字段分类/可用种类均由服务端按当前身份、空间和真实来源政策核验，元数据与旧版本同样受约束。",
+        "tags": [
+          "resources"
+        ],
+        "x-contract-mode": "command",
+        "x-implementation": "not_implemented",
+        "responses": {
+          "200": {
+            "description": "类型化结果；未表示渠道动作已完成。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "common.schema.json#/$defs/ActionProposal"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "workspace_id": {
+                          "$ref": "common.schema.json#/$defs/Id"
+                        },
+                        "served_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "request_id",
+                        "workspace_id",
+                        "served_at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "responses.json#/Problem"
+          },
+          "401": {
+            "$ref": "responses.json#/Problem"
+          },
+          "403": {
+            "$ref": "responses.json#/Problem"
+          },
+          "404": {
+            "$ref": "responses.json#/Problem"
+          },
+          "409": {
+            "$ref": "responses.json#/Problem"
+          },
+          "412": {
+            "$ref": "responses.json#/Problem"
+          },
+          "413": {
+            "$ref": "responses.json#/Problem"
+          },
+          "415": {
+            "$ref": "responses.json#/Problem"
+          },
+          "422": {
+            "$ref": "responses.json#/Problem"
+          },
+          "429": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "502": {
+            "$ref": "responses.json#/Problem"
+          },
+          "503": {
+            "$ref": "responses.json#/RetryableProblem"
+          },
+          "504": {
+            "$ref": "responses.json#/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "绑定空间、当前身份、操作和规范化载荷；相同key不同载荷返回409。",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "resources.schemas.json#/$defs/prepareBusinessPolicyActivationInput"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

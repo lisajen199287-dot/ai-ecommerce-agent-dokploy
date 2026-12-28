@@ -1,0 +1,47 @@
+{
+  "at": "2026-11-01T18:43:36.587207+00:00",
+  "repo": "Horizon-Labs/multilingual-sentiment-base",
+  "revision": "fede3aec59df484af8f39535558e582c72039b63",
+  "license": "apache-2.0",
+  "files": [
+    {
+      "file": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "file": "README.md",
+      "bytes": 9886,
+      "sha256": "bf17ecc6bc4e9d54d4c7e11454717e64326659aed3889dca5e623c925c668b2a"
+    },
+    {
+      "file": "config.json",
+      "bytes": 2076,
+      "sha256": "ba605d60a7e1b2036c12ed44acf8e865cbf346f5717905ff4fc906a454eaeb07"
+    },
+    {
+      "file": "model.safetensors",
+      "bytes": 1230144500,
+      "sha256": "fa9b7002c7b4f100569c2ed44124383389702035545693944c1036900b6dc160"
+    },
+    {
+      "file": "special_tokens_map.json",
+      "bytes": 636,
+      "sha256": "baec30ea10906f16adb8c18af7a34023002c1746542612b8b41c9f09e1351351"
+    },
+    {
+      "file": "tokenizer.json",
+      "bytes": 34363286,
+      "sha256": "f34b44a6dc8a0eef651bfa10e8325057530152606a69d9c3b6ae02efb1558f0a"
+    },
+    {
+      "file": "tokenizer_config.json",
+      "bytes": 46440,
+      "sha256": "1d2f82c1341a79748e00efe82e67690f99d00b3c2a894f2b23128fd9d3519da3"
+    }
+  ],
+  "bytes": 1264578182,
+  "remote_code": false,
+  "local_cpu_only": true,
+  "external_inference_calls": 0
+}

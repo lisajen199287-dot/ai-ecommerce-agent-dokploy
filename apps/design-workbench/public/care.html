@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>在线客服 · AI 电商智能体</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f1f5f8;
+        color: #182d41;
+        font:
+          15px/1.55 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 740px;
+        height: 100vh;
+        height: 100dvh;
+        background: #f7f9fb;
+        margin: auto;
+        display: grid;
+        grid-template-rows: auto auto 1fr auto;
+        box-shadow: 0 0 40px #142d4212;
+      }
+      header,
+      form {
+        background: white;
+        padding: 16px 20px;
+        border-bottom: 1px solid #dae3eb;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header strong {
+        font-size: 18px;
+      }
+      header span {
+        border-radius: 16px;
+        background: #e1f6f1;
+        color: #007268;
+        padding: 3px 10px;
+        font-size: 12px;
+      }
+      header small {
+        margin-left: auto;
+        color: #62748b;
+      }
+      #notice {
+        color: #a53627;
+        background: #fff2ec;
+        overflow-wrap: anywhere;
+      }
+      #notice:not(:empty) {
+        padding: 10px 18px;
+      }
+      section {
+        min-height: 0;
+        overflow: auto;
+        padding: 18px;
+      }
+      article {
+        max-width: min(86%, 510px);
+        margin: 0 0 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      small {
+        font-size: 12px;
+        color: #64798a;
+      }
+      article p,
+      article div {
+        background: white;
+        margin: 0;
+        border: 1px solid #e1e8ed;
+        padding: 10px 14px;
+        border-radius: 3px 15px 15px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      article.me {
+        margin-left: auto;
+        align-items: flex-end;
+      }
+      article.me p {
+        background: #00776e;
+        color: white;
+        border-radius: 15px 3px 15px 15px;
+      }
+      article img,
+      article audio {
+        display: block;
+        max-width: 100%;
+        max-height: 260px;
+        border-radius: 9px;
+        margin-top: 8px;
+      }
+      button,
+      textarea,
+      select {
+        font: inherit;
+        border: 1px solid #cad7e0;
+        background: white;
+        color: #075e5b;
+        border-radius: 8px;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      button.active,
+      form button {
+        background: #00776e;
+        color: white;
+        border-color: #00776e;
+      }
+      form {
+        border-top: 1px solid #dae3eb;
+        padding-bottom: max(14px, env(safe-area-inset-bottom));
+      }
+      textarea {
+        flex: 1;
+        resize: none;
+        min-width: 0;
+        cursor: text;
+        color: #14283e;
+      }
+      article div {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      article div b {
+        width: 100%;
+      }
+      article div button,
+      article div select,
+      article > button,
+      section > button {
+        font-size: 13px;
+        padding: 5px 9px;
+      }
+      section > button {
+        display: block;
+        margin: 0 auto 16px;
+      }
+      section > small {
+        display: block;
+        text-align: center;
+        margin: 10px auto 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><strong>在线客服</strong><span id="state">正在连接</span><small id="demo"></small></header>
+      <aside id="notice" role="alert"></aside>
+      <section aria-label="聊天记录" id="posts" aria-live="polite"></section>
+      <form>
+        <textarea
+          rows="2"
+          maxlength="1200"
+          required
+          aria-label="输入消息"
+          placeholder="请描述您遇到的问题"
+        ></textarea
+        ><button disabled>发送</button>
+      </form>
+    </main>
+    <script>
+      const token = location.hash.slice(1),
+        log = document.querySelector('section'),
+        form = document.querySelector('form'),
+        box = form.querySelector('textarea'),
+        send = form.querySelector('button'),
+        notice = document.getElementById('notice');
+      let page = 0,
+        rev = -1,
+        busy = false,
+        closed = true,
+        failed = false;
+      function el(parent, tag, value, cls) {
+        const node = document.createElement(tag);
+        if (value !== undefined) node.textContent = value;
+        if (cls) node.className = cls;
+        parent.append(node);
+        return node;
+      }
+      function button(parent, title, action, active) {
+        const b = el(parent, 'button', title, active ? 'active' : '');
+        b.type = 'button';
+        b.onclick = action;
+        return b;
+      }
+      async function call(data, key) {
+        const response = await fetch('./__aiec/local/care/visit', {
+          method: 'POST',
+          credentials: 'omit',
+          headers: {
+            'X-AIEC-Local': '1',
+            'Content-Type': 'application/json',
+            Authorization: 'Bearer ' + token,
+            ...(key ? { 'Idempotency-Key': key } : {}),
+          },
+          body: JSON.stringify(data),
+        });
+        const out = await response.json();
+        if (!response.ok) {
+          if (response.status === 403) {
+            failed = true;
+            closed = true;
+            document.getElementById('state').textContent = '链接不可用';
+          }
+          throw Error(out.detail || '未能提交，请重试。');
+        }
+        return out;
+      }
+      function attach(parent, id, voice) {
+        const node = el(parent, voice ? 'audio' : 'img');
+        if (voice) node.controls = true;
+        else node.alt = '客服发送的图片';
+        call({ action: 'media', id })
+          .then((x) => (node.src = x.src))
+          .catch(() => {
+            node.replaceWith('附件暂时无法读取');
+          });
+      }
+      function rating(parent, m) {
+        const area = el(parent, 'div');
+        function choose(name, values, initial) {
+          const s = el(area, 'select');
+          s.setAttribute('aria-label', name);
+          values.forEach((label, i) => {
+            const opt = el(s, 'option', label);
+            opt.value = i;
+          });
+          s.selectedIndex = initial;
+          return s;
+        }
+        const helpful = choose(
+          '是否有帮助',
+          ['是否有帮助', '有帮助', '没帮助'],
+          m.rating ? (m.helpful ? 1 : 2) : 0,
+        );
+        const relevant = choose(
+          '回答是否相关',
+          ['是否答题', '答对问题', '答非所问'],
+          m.rating ? (m.relevant ? 1 : 2) : 0,
+        );
+        const stars = choose('满意度', ['满意度', '1 星', '2 星', '3 星', '4 星', '5 星'], m.rating || 0);
+        button(area, '提交评价', () => {
+          if (!+helpful.value || !+relevant.value || !+stars.value) {
+            notice.textContent = '请选完三个评价项。';
+            return;
+          }
+          update({
+            action: 'feedback',
+            message: m.id,
+            rating: +stars.value,
+            helpful: +helpful.value === 1,
+            relevant: +relevant.value === 1,
+          });
+        });
+      }
+      function render(data, bottom) {
+        const pos = log.scrollTop;
+        log.replaceChildren();
+        closed = data.closed;
+        rev = data.rev;
+        document.getElementById('state').textContent = closed ? '会话已结束' : '会话中';
+        document.getElementById('demo').textContent = data.demo ? '示例对话' : '专属会话，请勿转发链接';
+        if (data.more) button(log, '查看更早的消息', () => update({ action: 'read', page: page + 1 }));
+        if (!data.posts.length) el(log, 'small', '您好，请发消息告诉我们您需要什么帮助。');
+        for (const m of data.posts) {
+          if (m.role === 'event') {
+            el(log, 'small', m.text);
+            continue;
+          }
+          const mine = m.role === 'customer',
+            row = el(log, 'article', undefined, mine ? 'me' : '');
+          el(row, 'small', (mine ? '我' : '客服') + ' · ' + new Date(m.at * 1000).toLocaleString('zh-CN'));
+          const bubble = el(row, 'p', m.text);
+          if (m.media) attach(bubble, m.media, m.kind === 'voice');
+          if (m.product) {
+            let card = el(row, 'div');
+            const p = m.product;
+            el(card, 'b', p.name + '  ¥' + p.price);
+            if (p.image) attach(card, p.image, false);
+            if (m.viewed) el(card, 'b', p.features);
+            for (const v of ['查看', '喜欢', '不感兴趣']) {
+              if (v === '查看' && m.viewed) continue;
+              button(
+                card,
+                v === '查看' ? '查看详情' : v,
+                () => update({ action: 'feedback', vote: v, message: m.id }),
+                m.vote === v,
+              );
+            }
+          }
+          if (!mine)
+            button(row, m.rating ? '已评 ' + m.rating + ' 星 · 修改评价' : '评价这条回复', (e) => {
+              e.target.remove();
+              rating(row, m);
+              row.scrollIntoView({ block: 'nearest' });
+            });
+        }
+        if (page) button(log, '返回最新消息', () => update({ action: 'read', page: 0 }));
+        log.scrollTop = bottom ? log.scrollHeight : pos;
+      }
+      let pending = null,
+        sequence = 0;
+      async function update(input, quiet = false) {
+        if (failed || (busy && (quiet || busy === 'write'))) return;
+        // A background refresh must never swallow a message or an evaluation.
+        const ticket = ++sequence;
+        busy = input.action === 'read' ? 'read' : 'write';
+        try {
+          const write = input.action !== 'read';
+          if (write) {
+            send.disabled = true;
+            if (!pending || pending.payload !== JSON.stringify(input))
+              pending = { key: crypto.randomUUID(), payload: JSON.stringify(input) };
+          }
+          const data = await call(
+            { ...input, page: input.page ?? (input.action === 'customer' ? 0 : page) },
+            write ? pending.key : null,
+          );
+          if (ticket !== sequence) return;
+          if (write) pending = null;
+          if (!quiet || notice.dataset.offline) {
+            notice.textContent = '';
+            delete notice.dataset.offline;
+          }
+          if (data.unchanged) return;
+          if (input.action === 'customer' && box.value.trim() === input.text) box.value = '';
+          page = input.page ?? (input.action === 'customer' ? 0 : page);
+          render(
+            data,
+            input.action !== 'feedback' && (!quiet || log.scrollHeight - log.scrollTop - log.clientHeight < 120),
+          );
+        } catch (e) {
+          if (ticket !== sequence) return;
+          notice.textContent = e.message || '网络中断，请重试。';
+          if (quiet) notice.dataset.offline = '1';
+        } finally {
+          if (ticket === sequence) {
+            busy = false;
+            send.disabled = closed;
+            box.disabled = closed;
+          }
+        }
+      }
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        if (box.value.trim()) update({ action: 'customer', text: box.value.trim() });
+      };
+      box.onkeydown = (e) => {
+        if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+          e.preventDefault();
+          form.requestSubmit();
+        }
+      };
+      window.addEventListener('hashchange', () => location.reload());
+      if (!/^[A-Za-z0-9_-]{43}$/.test(token)) {
+        notice.textContent = '请使用店铺提供的完整聊天链接。';
+        document.getElementById('state').textContent = '链接不可用';
+        box.disabled = true;
+      } else {
+        update({ action: 'read' });
+        setInterval(() => {
+          if (!page && !document.hidden && !log.querySelector('select')) update({ action: 'read', rev }, true);
+        }, 3500);
+      }
+    </script>
+  </body>
+</html>

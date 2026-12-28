@@ -1,0 +1,8 @@
+.local-audience-runtime input:not([type=checkbox]),.local-audience-runtime select,.local-audience-runtime textarea { font-size:14px; border:1px solid var(--line,#d4dddc); border-radius:5px; padding:10px; color:inherit; background:#fff; }
+.audience-use-note { border-left:3px solid #9b651e; padding:12px 16px; margin:18px 0; background:#fbf7ef; }
+.audience-use-note p { margin-bottom:0; }
+.audience-history { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
+.audience-history-row { border-top:1px solid var(--line,#d4dddc); padding:14px 0; }
+.audience-version { display:block; width:100%; text-align:left; white-space:normal; }
+.profit-runtime-mode button { min-height:44px; }
+@container (max-width:700px) { .audience-history { grid-template-columns:minmax(0,1fr); } .local-audience-runtime input:not([type=checkbox]),.local-audience-runtime select,.local-audience-runtime textarea { font-size:16px; } }

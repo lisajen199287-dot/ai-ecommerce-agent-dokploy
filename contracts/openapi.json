@@ -1,0 +1,295 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "AIEC full-scope contract draft",
+    "version": "0.1.0-draft",
+    "description": "独立设计准备；没有生产实现或已批准接口基线。60项范围保留，REQ-022协议接入未定。"
+  },
+  "servers": [
+    {
+      "url": "https://api.aiec.invalid",
+      "description": "保留的文档地址，未部署"
+    }
+  ],
+  "security": [
+    {
+      "workspaceSession": []
+    }
+  ],
+  "paths": {
+    "/v1/workspaces/{workspaceId}/connections/{connectionId}": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1connections~1%7BconnectionId%7D"
+    },
+    "/v1/workspaces/{workspaceId}/datasets:standardize": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1datasets:standardize"
+    },
+    "/v1/workspaces/{workspaceId}/profiles/tags:calculate": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1profiles~1tags:calculate"
+    },
+    "/v1/workspaces/{workspaceId}/profiles:refresh": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1profiles:refresh"
+    },
+    "/v1/workspaces/{workspaceId}/audiences:preview": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1audiences:preview"
+    },
+    "/v1/workspaces/{workspaceId}/audience-packages": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1audience-packages"
+    },
+    "/v1/workspaces/{workspaceId}/seed-imports": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1seed-imports"
+    },
+    "/v1/workspaces/{workspaceId}/lookalikes:expand": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1lookalikes:expand"
+    },
+    "/v1/workspaces/{workspaceId}/scenarios:evaluate": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1scenarios:evaluate"
+    },
+    "/v1/workspaces/{workspaceId}/strategies/launch": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1strategies~1launch"
+    },
+    "/v1/workspaces/{workspaceId}/strategies/harvest": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1strategies~1harvest"
+    },
+    "/v1/workspaces/{workspaceId}/strategies/repurchase": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1strategies~1repurchase"
+    },
+    "/v1/workspaces/{workspaceId}/strategies/winback": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1strategies~1winback"
+    },
+    "/v1/workspaces/{workspaceId}/attribution:compare": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1attribution:compare"
+    },
+    "/v1/workspaces/{workspaceId}/products/selling-points:extract": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1products~1selling-points:extract"
+    },
+    "/v1/workspaces/{workspaceId}/copy:generate": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1copy:generate"
+    },
+    "/v1/workspaces/{workspaceId}/copy:review": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1copy:review"
+    },
+    "/v1/workspaces/{workspaceId}/images:remove-background": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1images:remove-background"
+    },
+    "/v1/workspaces/{workspaceId}/templates/{templateId}/versions": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1templates~1%7BtemplateId%7D~1versions"
+    },
+    "/v1/workspaces/{workspaceId}/creatives:compose": {
+      "$ref": "marketing.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1creatives:compose"
+    },
+    "/v1/workspaces/{workspaceId}/budgets:allocate": {
+      "$ref": "intelligence.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1budgets:allocate"
+    },
+    "/v1/workspaces/{workspaceId}/forecasts": {
+      "$ref": "intelligence.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1forecasts"
+    },
+    "/v1/workspaces/{workspaceId}/concepts:mine": {
+      "$ref": "intelligence.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1concepts:mine"
+    },
+    "/v1/workspaces/{workspaceId}/events/{eventId}/versions": {
+      "$ref": "intelligence.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1events~1%7BeventId%7D~1versions"
+    },
+    "/v1/workspaces/{workspaceId}/competitor-monitors/{monitorId}": {
+      "$ref": "intelligence.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1competitor-monitors~1%7BmonitorId%7D"
+    },
+    "/v1/workspaces/{workspaceId}/competitor-collections": {
+      "$ref": "intelligence.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1competitor-collections"
+    },
+    "/v1/workspaces/{workspaceId}/competitor-reviews:analyze": {
+      "$ref": "intelligence.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1competitor-reviews:analyze"
+    },
+    "/v1/workspaces/{workspaceId}/competitor-marketing:analyze": {
+      "$ref": "intelligence.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1competitor-marketing:analyze"
+    },
+    "/v1/workspaces/{workspaceId}/supply-demand:analyze": {
+      "$ref": "intelligence.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1supply-demand:analyze"
+    },
+    "/v1/workspaces/{workspaceId}/product-potential:score": {
+      "$ref": "intelligence.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1product-potential:score"
+    },
+    "/v1/workspaces/{workspaceId}/differentiation:suggest": {
+      "$ref": "intelligence.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1differentiation:suggest"
+    },
+    "/v1/workspaces/{workspaceId}/profit:calculate": {
+      "$ref": "intelligence.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1profit:calculate"
+    },
+    "/v1/workspaces/{workspaceId}/supply-chain-risks:detect": {
+      "$ref": "intelligence.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1supply-chain-risks:detect"
+    },
+    "/v1/workspaces/{workspaceId}/dashboards/{dashboardId}/versions": {
+      "$ref": "intelligence.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1dashboards~1%7BdashboardId%7D~1versions"
+    },
+    "/v1/workspaces/{workspaceId}/reports": {
+      "$ref": "intelligence.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1reports"
+    },
+    "/v1/workspaces/{workspaceId}/report-exports": {
+      "$ref": "intelligence.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1report-exports"
+    },
+    "/v1/workspaces/{workspaceId}/alert-rules/{ruleId}/versions": {
+      "$ref": "intelligence.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1alert-rules~1%7BruleId%7D~1versions"
+    },
+    "/v1/workspaces/{workspaceId}/notifications:prepare": {
+      "$ref": "intelligence.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1notifications:prepare"
+    },
+    "/v1/workspaces/{workspaceId}/conversations/{conversationId}/messages:ingest": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1conversations~1%7BconversationId%7D~1messages:ingest"
+    },
+    "/v1/workspaces/{workspaceId}/conversations/{conversationId}:transition": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1conversations~1%7BconversationId%7D:transition"
+    },
+    "/v1/workspaces/{workspaceId}/conversation-history:archive": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1conversation-history:archive"
+    },
+    "/v1/workspaces/{workspaceId}/conversations/intent:classify": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1conversations~1intent:classify"
+    },
+    "/v1/workspaces/{workspaceId}/conversations/entities:extract": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1conversations~1entities:extract"
+    },
+    "/v1/workspaces/{workspaceId}/conversations/meaning:resolve": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1conversations~1meaning:resolve"
+    },
+    "/v1/workspaces/{workspaceId}/conversations/emotion:detect": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1conversations~1emotion:detect"
+    },
+    "/v1/workspaces/{workspaceId}/conversations/emotion:track": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1conversations~1emotion:track"
+    },
+    "/v1/workspaces/{workspaceId}/replies:generate": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1replies:generate"
+    },
+    "/v1/workspaces/{workspaceId}/replies/{replyId}:prepare-delivery": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1replies~1%7BreplyId%7D:prepare-delivery"
+    },
+    "/v1/workspaces/{workspaceId}/reply-feedback": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1reply-feedback"
+    },
+    "/v1/workspaces/{workspaceId}/recommendations": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1recommendations"
+    },
+    "/v1/workspaces/{workspaceId}/recommendations/updates:evaluate": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1recommendations~1updates:evaluate"
+    },
+    "/v1/workspaces/{workspaceId}/handoffs/complexity:detect": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1handoffs~1complexity:detect"
+    },
+    "/v1/workspaces/{workspaceId}/handoffs/purchase-intent:detect": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1handoffs~1purchase-intent:detect"
+    },
+    "/v1/workspaces/{workspaceId}/handoffs/timing:decide": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1handoffs~1timing:decide"
+    },
+    "/v1/workspaces/{workspaceId}/conversations/{conversationId}/handoffs": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1conversations~1%7BconversationId%7D~1handoffs"
+    },
+    "/v1/workspaces/{workspaceId}/metrics/collaboration:query": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1metrics~1collaboration:query"
+    },
+    "/v1/workspaces/{workspaceId}/quick-replies:suggest": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1quick-replies:suggest"
+    },
+    "/v1/workspaces/{workspaceId}/conversation-history:search": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1conversation-history:search"
+    },
+    "/v1/workspaces/{workspaceId}/metrics/conversations:query": {
+      "$ref": "support.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1metrics~1conversations:query"
+    },
+    "/v1/workspaces/{workspaceId}/jobs/{jobId}": {
+      "$ref": "auxiliary.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1jobs~1%7BjobId%7D"
+    },
+    "/v1/workspaces/{workspaceId}/jobs/{jobId}/result": {
+      "$ref": "auxiliary.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1jobs~1%7BjobId%7D~1result"
+    },
+    "/v1/workspaces/{workspaceId}/jobs/{jobId}:cancel": {
+      "$ref": "auxiliary.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1jobs~1%7BjobId%7D:cancel"
+    },
+    "/v1/workspaces/{workspaceId}/jobs/{jobId}:retry": {
+      "$ref": "auxiliary.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1jobs~1%7BjobId%7D:retry"
+    },
+    "/v1/workspaces/{workspaceId}/artifacts/{artifactId}": {
+      "$ref": "auxiliary.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1artifacts~1%7BartifactId%7D"
+    },
+    "/v1/workspaces/{workspaceId}/artifacts/{artifactId}/content": {
+      "$ref": "auxiliary.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1artifacts~1%7BartifactId%7D~1content"
+    },
+    "/v1/workspaces/{workspaceId}/artifacts": {
+      "$ref": "auxiliary.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1artifacts"
+    },
+    "/v1/workspaces/{workspaceId}/audiences/{audienceId}/versions": {
+      "$ref": "auxiliary.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1audiences~1%7BaudienceId%7D~1versions"
+    },
+    "/v1/workspaces/{workspaceId}/templates": {
+      "$ref": "auxiliary.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1templates"
+    },
+    "/v1/workspaces/{workspaceId}/connections/{connectionId}:test": {
+      "$ref": "auxiliary.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1connections~1%7BconnectionId%7D:test"
+    },
+    "/v1/workspaces/{workspaceId}/actions/{proposalId}": {
+      "$ref": "auxiliary.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1actions~1%7BproposalId%7D"
+    },
+    "/v1/workspaces/{workspaceId}/actions/{proposalId}/reviews": {
+      "$ref": "auxiliary.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1actions~1%7BproposalId%7D~1reviews"
+    },
+    "/v1/workspaces/{workspaceId}/actions/{proposalId}/executions": {
+      "$ref": "auxiliary.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1actions~1%7BproposalId%7D~1executions"
+    },
+    "/v1/workspaces/{workspaceId}/executions/{executionId}": {
+      "$ref": "auxiliary.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1executions~1%7BexecutionId%7D"
+    },
+    "/v1/workspaces/{workspaceId}/executions/{executionId}:reconcile": {
+      "$ref": "auxiliary.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1executions~1%7BexecutionId%7D:reconcile"
+    },
+    "/v1/workspaces/{workspaceId}/conversations/{conversationId}": {
+      "$ref": "auxiliary.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1conversations~1%7BconversationId%7D"
+    },
+    "/v1/workspaces/{workspaceId}/conversations/{conversationId}/transitions": {
+      "$ref": "auxiliary.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1conversations~1%7BconversationId%7D~1transitions"
+    },
+    "/v1/workspaces/{workspaceId}/supply-chain-risks/{eventId}": {
+      "$ref": "auxiliary.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1supply-chain-risks~1%7BeventId%7D"
+    },
+    "/v1/workspaces/{workspaceId}/supply-chain-risks/{eventId}/changes": {
+      "$ref": "auxiliary.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1supply-chain-risks~1%7BeventId%7D~1changes"
+    },
+    "/v1/workspaces/{workspaceId}/datasets": {
+      "$ref": "resources.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1datasets"
+    },
+    "/v1/workspaces/{workspaceId}/datasets/{datasetId}": {
+      "$ref": "resources.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1datasets~1%7BdatasetId%7D"
+    },
+    "/v1/workspaces/{workspaceId}/datasets/{datasetId}/records": {
+      "$ref": "resources.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1datasets~1%7BdatasetId%7D~1records"
+    },
+    "/v1/workspaces/{workspaceId}/business-policies": {
+      "$ref": "resources.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1business-policies"
+    },
+    "/v1/workspaces/{workspaceId}/business-policies/{policyId}/versions": {
+      "$ref": "resources.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1business-policies~1%7BpolicyId%7D~1versions"
+    },
+    "/v1/workspaces/{workspaceId}/business-policies/{policyId}": {
+      "$ref": "resources.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1business-policies~1%7BpolicyId%7D"
+    },
+    "/v1/workspaces/{workspaceId}/business-policies/{policyId}:prepare-activation": {
+      "$ref": "resources.paths.json#/paths/~1v1~1workspaces~1%7BworkspaceId%7D~1business-policies~1%7BpolicyId%7D:prepare-activation"
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "workspaceSession": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "工作台会话；认证提供方待定。客户端不得在这里传入渠道密码或令牌。"
+      },
+      "verifiedAdapter": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "绑定渠道实例的服务端适配器身份，提供方待定。此接口不是公开Webhook入口，平台签名须先经适配器核验。"
+      }
+    }
+  },
+  "x-status": "draft_not_implemented_not_approved",
+  "x-source-sha256": "ff63789226ecd297fe599c62f4982e34ff37094250c0c9cc5aeb8a7de42e645b",
+  "x-unresolved-requirements": [
+    "REQ-022"
+  ]
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · AI 电商智能体</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center;
+    color: #163f46; background: #f3f7f7; font: 15px/1.6 system-ui,sans-serif }
+  main { width: min(392px,92vw); padding: 36px; border-radius: 18px;
+    background: white; box-shadow: 0 8px 36px #163f4610; border: 1px solid #dfebeb }
+  small { font-weight: 700; color: #11796f; letter-spacing: .12em }
+  h1 { margin: 4px 0 24px; font-size: 26px }
+  input, button { width: 100%; padding: 12px; border-radius: 8px; font: inherit }
+  input { margin-top: 6px; border: 1px solid #b5cacc; outline-color: #11796f }
+  button { border: none; background: #126b63; color: white; margin-top: 20px; cursor: pointer }
+  [role=alert] { color: #a63220; margin: 8px 0 0 }
+  [role=alert]:empty { display: none }
+</style>
+<main>
+  <small>电商经营工作台 · 内部试用</small>
+  <h1>AI 电商智能体</h1>
+  <form method="post" action="/_login">
+    <label>访问密码<input name="password" type="password" autocomplete="current-password" required autofocus></label>
+    <p role="alert"><!--error--></p>
+    <button>进入工作台</button>
+  </form>
+</main>
+</html>

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "MetricInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "source_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "label_field": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "value_field": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "unit_field": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "aggregation": {
+          "enum": [
+            "sum",
+            "latest",
+            "none"
+          ]
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "name",
+        "source_version",
+        "label_field",
+        "value_field",
+        "unit",
+        "unit_field",
+        "aggregation",
+        "basis"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

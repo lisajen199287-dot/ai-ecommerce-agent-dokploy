@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {restoreSourceChoices,sourceVersions,sourceRecordLabel,type SourceChoice} from '../src/local-source-batch.ts';
+import {defaultControl,type Quality} from '../src/local-api.ts';
+const version=(n:number)=>({id:'00000000-0000-4000-8000-'+String(n).padStart(12,'0'),revision:1,sha256:String(n%10).repeat(64)});
+const choice=(n:number):SourceChoice=>({version:version(n),name:'明确虚构来源'+n,kind:'product',accepted_count:{value:2}});
+test('来源次序、固定引用及原选择不被提交对象改写',()=>{const a=choice(2),b=choice(3);const refs=sourceVersions(version(1),[a,b]);assert.deepEqual(refs,[version(1),version(2),version(3)]);refs[1].sha256='changed';assert.equal(a.version.sha256,'2'.repeat(64));});
+test('不能重复当前来源、同一附加来源或超过100版本',()=>{assert.throws(()=>sourceVersions(version(1),[choice(1)]),/不能重复/);assert.throws(()=>sourceVersions(version(1),[choice(2),choice(2)]),/不能重复/);assert.equal(sourceVersions(version(1),Array.from({length:99},(_,i)=>choice(i+2))).length,100);assert.throws(()=>sourceVersions(version(1),Array.from({length:100},(_,i)=>choice(i+2))),/100/);});
+test('恢复来源只保留允许元数据并明确拒绝损坏或重复草稿',()=>{assert.deepEqual(restoreSourceChoices(null),[]);assert.equal(restoreSourceChoices('{broken'),null);assert.equal(restoreSourceChoices(JSON.stringify([choice(2),choice(2)])),null);assert.deepEqual(restoreSourceChoices(JSON.stringify([{...choice(2),credential:'discard'}])),[choice(2)]);assert.equal(restoreSourceChoices(' '.repeat(100001)),null);});
+test('多来源记录标签可定位源版本与原记录，旧记录仍可读',()=>{const q={source_snapshots:[{version:version(1)},{version:version(2)}],rows:[{record_id:'fixed-hash',source_version:version(2),source_record_id:'9'}]} as Quality;assert.equal(sourceRecordLabel('fixed-hash',q),'来源2 / 原记录9');assert.equal(sourceRecordLabel('4',null),'源记录4');});
+test('已标准化的数值和时间不再默认套用文字转换',()=>{assert.deepEqual(defaultControl({id:'price',label:'price',type:'decimal'}),{operation:'',fill:''});assert.deepEqual(defaultControl({id:'at',label:'at',type:'timestamp'}),{operation:'',fill:''});assert.equal(defaultControl({id:'price',label:'price',type:'text'}).operation,'parse_decimal');});

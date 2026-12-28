@@ -1,0 +1,11 @@
+import {useEffect,useState} from 'react';
+import {localRequest,mergePages,type Session,type Page} from '../local-api';
+import type {TagKnowledge} from '../local-tag-knowledge';
+
+export function LocalProfileKnowledgePicker({session,workspace,busy,id,value,onChange,onRead}:{session:Session;workspace:string;busy:boolean;id:string;value:TagKnowledge|null;onChange:(id:string)=>void;onRead:()=>void}){
+ const [items,setItems]=useState<TagKnowledge[]>([]),[cursor,setCursor]=useState<string|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(false);
+ const base='/local/workspaces/'+workspace+'/tag-knowledge';
+ useEffect(()=>{let stopped=false;setLoading(true);void localRequest<Page<TagKnowledge>>(base,session.token).then(page=>{if(!stopped){setItems(page.items);setCursor(page.page.next_cursor);setError('');}}).catch(e=>{if(!stopped)setError(e.message);}).finally(()=>{if(!stopped)setLoading(false);});return()=>{stopped=true;};},[session.token,workspace]);
+ const more=async()=>{if(!cursor)return;setLoading(true);try{const page=await localRequest<Page<TagKnowledge>>(base+'?cursor='+encodeURIComponent(cursor),session.token);setItems(v=>mergePages(v,page.items,x=>x.knowledge.version.id));setCursor(page.page.next_cursor);setError('');}catch(e){setError(e instanceof Error?e.message:'知识列表未读取。');}finally{setLoading(false);}};
+ return <section className="local-tag-panel"><h3>标签知识库输入</h3>{error&&<p role="alert">{error}</p>}<label className="form-field">固定知识版本<select disabled={busy||loading} value={id} onChange={e=>onChange(e.target.value)}><option value="">直接选择标签来源</option>{id&&!items.some(v=>v.knowledge.version.id===id)&&<option value={id}>上次固定知识版本 · 待重新核对</option>}{items.map(v=><option key={v.knowledge.version.id} value={v.knowledge.version.id}>{v.knowledge.name} · v{v.knowledge.version.revision}{v.head.archived?' · 已归档':''}</option>)}</select></label><button className="button secondary" disabled={busy||!id} onClick={onRead}>读取知识库标签来源</button>{cursor&&<button className="button quiet" disabled={busy||loading} onClick={()=>void more()}>加载更多知识版本</button>}{id&&!value&&<p role="status">所选知识版本尚未核对，请读取后再生成；不会自动改用新版本。</p>}{value&&<p>已读取{value.knowledge.name} · v{value.knowledge.version.revision}，本次画像保留知识版本来源。</p>}<a href={'#/ads/profiles?run=local&panel=knowledge&workspace='+workspace}>维护标签知识库</a></section>;
+}

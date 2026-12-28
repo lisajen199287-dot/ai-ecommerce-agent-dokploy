@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Rule": {
+      "type": "object",
+      "properties": {
+        "frequency": {
+          "enum": [
+            "daily",
+            "weekly",
+            "monthly",
+            "yearly"
+          ]
+        },
+        "interval": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 366
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "until_date": {
+          "type": "string",
+          "format": "date",
+          "maxLength": 10
+        },
+        "weekdays": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6
+          },
+          "minItems": 1,
+          "maxItems": 7,
+          "uniqueItems": true
+        },
+        "month_weekday": {
+          "type": "object",
+          "properties": {
+            "weekday": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "ordinal": {
+              "enum": [
+                -1,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "required": [
+            "weekday",
+            "ordinal"
+          ],
+          "additionalProperties": false
+        },
+        "invalid_date": {
+          "enum": [
+            "skip",
+            "clamp"
+          ]
+        },
+        "gap": {
+          "enum": [
+            "skip",
+            "shift_forward",
+            "error"
+          ]
+        },
+        "fold": {
+          "enum": [
+            "earlier",
+            "later"
+          ]
+        },
+        "exclude_dates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "date",
+            "maxLength": 10
+          },
+          "maxItems": 200,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "frequency",
+        "interval",
+        "invalid_date",
+        "gap",
+        "fold",
+        "exclude_dates"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "count"
+          ],
+          "not": {
+            "required": [
+              "until_date"
+            ]
+          }
+        },
+        {
+          "required": [
+            "until_date"
+          ],
+          "not": {
+            "required": [
+              "count"
+            ]
+          }
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "weekdays"
+            ]
+          },
+          "then": {
+            "properties": {
+              "frequency": {
+                "const": "weekly"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "month_weekday"
+            ]
+          },
+          "then": {
+            "properties": {
+              "frequency": {
+                "enum": [
+                  "monthly",
+                  "yearly"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

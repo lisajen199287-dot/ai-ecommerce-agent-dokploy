@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "KnowledgeBaseCreate": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "consumer_namespace": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "identity_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "minItems": 1,
+          "maxItems": 40,
+          "uniqueItems": true
+        },
+        "usage_policy_ref": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        }
+      },
+      "required": [
+        "name",
+        "consumer_namespace",
+        "identity_fields",
+        "usage_policy_ref"
+      ],
+      "additionalProperties": false
+    },
+    "KnowledgeBase": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "consumer_namespace": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "identity_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "minItems": 1,
+          "maxItems": 40,
+          "uniqueItems": true
+        },
+        "usage_policy_ref": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "purpose": {
+          "const": "analytics"
+        },
+        "evaluation_only": {
+          "const": true
+        },
+        "advertising_eligibility": {
+          "const": "unverified"
+        }
+      },
+      "required": [
+        "version",
+        "name",
+        "consumer_namespace",
+        "identity_fields",
+        "usage_policy_ref",
+        "created_at",
+        "purpose",
+        "evaluation_only",
+        "advertising_eligibility"
+      ],
+      "additionalProperties": false
+    },
+    "ParseReport": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "const": "utf8-csv-seed-identity-tuple-trim-v1"
+        },
+        "input_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "valid": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "duplicates": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "rejected": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "identity_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "minItems": 1,
+          "maxItems": 40,
+          "uniqueItems": true
+        },
+        "identities": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "minItems": 1,
+            "maxItems": 40
+          },
+          "maxItems": 500
+        },
+        "exclusion_identities": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "minItems": 1,
+            "maxItems": 40
+          },
+          "maxItems": 500
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "number": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500
+              },
+              "line_start": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "line_end": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "raw_identity": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 10000
+                },
+                "maxItems": 40
+              },
+              "identity": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    "minItems": 1,
+                    "maxItems": 40
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "disposition": {
+                "enum": [
+                  "valid",
+                  "duplicate",
+                  "rejected"
+                ]
+              },
+              "reason": {
+                "enum": [
+                  "column_count_mismatch",
+                  "cell_limit_exceeded",
+                  "missing_identity",
+                  "invalid_identity",
+                  "duplicate_identity",
+                  "trimmed_identity",
+                  "identity_valid"
+                ]
+              },
+              "duplicate_of": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "number",
+              "line_start",
+              "line_end",
+              "raw_identity",
+              "identity",
+              "disposition",
+              "reason",
+              "duplicate_of"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 500
+        },
+        "input_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "minItems": 5,
+          "maxItems": 5
+        }
+      },
+      "required": [
+        "algorithm",
+        "input_count",
+        "valid",
+        "duplicates",
+        "rejected",
+        "identity_fields",
+        "identities",
+        "exclusion_identities",
+        "rows",
+        "input_versions"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

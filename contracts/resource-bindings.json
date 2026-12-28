@@ -1,0 +1,2203 @@
+{
+  "status": "candidate_binding_registry_not_runtime_enforcement",
+  "meaning": "All60 primary requirements retained. A typed candidate names a reader and required resource kind; it is not a real producer, permission, dataset or adapter. Remaining domain/model/authority bindings stay explicit.",
+  "requirements": [
+    {
+      "requirement": "REQ-001",
+      "operation_id": "configureConnection",
+      "version_inputs": [
+        {
+          "input_path": "mapping_version",
+          "family": "business_policy",
+          "expected_kinds": [
+            "field_mapping"
+          ],
+          "read_operations": [
+            "getBusinessPolicy",
+            "listBusinessPolicies"
+          ],
+          "status": "typed_candidate_not_implemented"
+        },
+        {
+          "input_path": "expected_version",
+          "family": "control_version",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "specific_resource_cas_required"
+        },
+        {
+          "input_path": "source.network_policy_version",
+          "family": "authority_policy",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "authoritative_policy_source_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-002",
+      "operation_id": "standardizeDataset",
+      "version_inputs": [
+        {
+          "input_path": "source_versions[]",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "consumer",
+            "product",
+            "order",
+            "ad_performance",
+            "click",
+            "conversion",
+            "ugc",
+            "competitor_review",
+            "competitor_ad",
+            "creator_collaboration",
+            "traffic",
+            "supply_chain_news",
+            "behavior",
+            "feedback",
+            "case_study",
+            "source_document"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_candidate_not_implemented"
+        },
+        {
+          "input_path": "rule_version",
+          "family": "business_policy",
+          "expected_kinds": [
+            "standardization"
+          ],
+          "read_operations": [
+            "getBusinessPolicy",
+            "listBusinessPolicies"
+          ],
+          "status": "typed_candidate_not_implemented"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-003",
+      "operation_id": "calculateTags",
+      "version_inputs": [
+        {
+          "input_path": "profile_input_versions[]",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "standardized"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_candidate_not_implemented",
+          "expected_base_kinds": [
+            "consumer"
+          ]
+        },
+        {
+          "input_path": "tag_rule_version",
+          "family": "business_policy",
+          "expected_kinds": [
+            "tagging"
+          ],
+          "read_operations": [
+            "getBusinessPolicy",
+            "listBusinessPolicies"
+          ],
+          "status": "typed_candidate_not_implemented"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-004",
+      "operation_id": "refreshProfiles",
+      "version_inputs": [
+        {
+          "input_path": "tag_versions[]",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "tagged_consumer"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_candidate_not_implemented",
+          "expected_base_kinds": [
+            "consumer"
+          ]
+        },
+        {
+          "input_path": "behavior_versions[]",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "standardized"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_candidate_not_implemented",
+          "expected_base_kinds": [
+            "behavior"
+          ]
+        },
+        {
+          "input_path": "profile_rule_version",
+          "family": "business_policy",
+          "expected_kinds": [
+            "profile"
+          ],
+          "read_operations": [
+            "getBusinessPolicy",
+            "listBusinessPolicies"
+          ],
+          "status": "typed_candidate_not_implemented"
+        },
+        {
+          "input_path": "tag_knowledge_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "tag_knowledge"
+          ],
+          "read_operations": [],
+          "status": "local_evaluation_implemented",
+          "local_read_paths": [
+            "/local/workspaces/{workspace}/tag-knowledge/versions/{id}",
+            "/local/workspaces/{workspace}/tag-knowledge/versions/{id}/retrieve"
+          ]
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-005",
+      "operation_id": "previewAudience",
+      "version_inputs": [
+        {
+          "input_path": "audience_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "audience_definition"
+          ],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-006",
+      "operation_id": "prepareAudiencePackage",
+      "version_inputs": [
+        {
+          "input_path": "audience_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "profile_snapshot",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "profile"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_candidate_not_implemented",
+          "expected_base_kinds": [
+            "consumer"
+          ]
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-007",
+      "operation_id": "importSeeds",
+      "version_inputs": [
+        {
+          "input_path": "mapping_version",
+          "family": "business_policy",
+          "expected_kinds": [
+            "field_mapping"
+          ],
+          "read_operations": [
+            "getBusinessPolicy",
+            "listBusinessPolicies"
+          ],
+          "status": "typed_candidate_not_implemented"
+        },
+        {
+          "input_path": "usage_policy_ref",
+          "family": "authority_policy",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "authoritative_policy_source_remaining"
+        },
+        {
+          "input_path": "knowledge_base_version",
+          "family": "knowledge_base",
+          "expected_kinds": [
+            "seed_knowledge_base"
+          ],
+          "read_operations": [],
+          "status": "dedicated_knowledge_base_reader_remaining",
+          "local_evaluation_reader": "/local/workspaces/{workspace}/seeds/knowledge-bases/{id}"
+        },
+        {
+          "input_path": "processing_version",
+          "family": "processing_algorithm",
+          "expected_kinds": [
+            "seed_processor"
+          ],
+          "read_operations": [],
+          "status": "fixed_processing_definition_candidate",
+          "local_evaluation_reader": "/local/workspaces/{workspace}/seeds/setup"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-008",
+      "operation_id": "expandLookalike",
+      "version_inputs": [
+        {
+          "input_path": "seed_version",
+          "family": "knowledge_base",
+          "expected_kinds": [
+            "seed_collection"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "read_paths": [
+            "GET /local/workspaces/{workspace}/seeds/versions/{identifier}"
+          ]
+        },
+        {
+          "input_path": "candidate_pool",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "profile"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_local_candidate",
+          "expected_base_kinds": [
+            "consumer"
+          ]
+        },
+        {
+          "input_path": "feature_version",
+          "family": "feature_definition",
+          "expected_kinds": [
+            "lookalike_features"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "read_paths": [
+            "GET /local/workspaces/{workspace}/lookalikes/features/{identifier}"
+          ]
+        },
+        {
+          "input_path": "algorithm_version",
+          "family": "model_algorithm",
+          "expected_kinds": [
+            "lookalike_algorithm"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "read_paths": [
+            "GET /local/workspaces/{workspace}/lookalikes/algorithms/{identifier}"
+          ]
+        },
+        {
+          "input_path": "usage_policy_ref",
+          "family": "authority",
+          "expected_kinds": [
+            "authority"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "read_paths": [
+            "GET /local/workspaces/{workspace}/lookalikes/setup"
+          ]
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-009",
+      "operation_id": "evaluateScenario",
+      "version_inputs": [
+        {
+          "input_path": "rule_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "scenario_rule"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "read_paths": [
+            "/local/workspaces/{workspace}/scenarios/rules/{id}"
+          ]
+        },
+        {
+          "input_path": "profile_version",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "profile"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_candidate_not_implemented",
+          "expected_base_kinds": [
+            "consumer"
+          ]
+        },
+        {
+          "input_path": "context_sources[]",
+          "family": "domain_result",
+          "expected_kinds": [
+            "scenario_events"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "read_paths": [
+            "/local/workspaces/{workspace}/scenarios/events/{id}"
+          ]
+        },
+        {
+          "input_path": "usage_policy_ref",
+          "family": "domain_result",
+          "expected_kinds": [
+            "authority"
+          ],
+          "read_operations": [],
+          "read_paths": [
+            "/local/workspaces/{workspace}/scenarios/setup"
+          ],
+          "status": "typed_local_candidate"
+        },
+        {
+          "input_path": "receiver_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "scenario_receiver"
+          ],
+          "read_operations": [],
+          "read_paths": [
+            "/local/workspaces/{workspace}/scenarios/setup"
+          ],
+          "status": "typed_local_candidate"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-010",
+      "operation_id": "planLaunch",
+      "version_inputs": [
+        {
+          "input_path": "product_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "canonical_product"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/selling-points/products/versions/{id}"
+        },
+        {
+          "input_path": "profile_version",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "profile"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_local_candidate",
+          "expected_base_kinds": [
+            "consumer"
+          ]
+        },
+        {
+          "input_path": "evidence_versions[]",
+          "family": "domain_result",
+          "expected_kinds": [
+            "dataset",
+            "forecast_report",
+            "copy_source_review"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/launch/sources/{resource}"
+        },
+        {
+          "input_path": "policy_version",
+          "family": "business_policy",
+          "expected_kinds": [
+            "launch_strategy"
+          ],
+          "read_operations": [
+            "getBusinessPolicy"
+          ],
+          "status": "typed_local_candidate"
+        },
+        {
+          "input_path": "model_version",
+          "family": "model_algorithm",
+          "expected_kinds": [
+            "launch_model"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/launch/setup"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-011",
+      "operation_id": "planHarvest",
+      "version_inputs": [
+        {
+          "input_path": "product_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "canonical_product"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/selling-points/products/versions/{id}"
+        },
+        {
+          "input_path": "profile_version",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "profile"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_local_candidate",
+          "expected_base_kinds": [
+            "consumer"
+          ]
+        },
+        {
+          "input_path": "evidence_versions[]",
+          "family": "domain_result",
+          "expected_kinds": [
+            "attribution_result",
+            "budget_plan",
+            "copy_source_review"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/harvest/sources/{resource}"
+        },
+        {
+          "input_path": "policy_version",
+          "family": "business_policy",
+          "expected_kinds": [
+            "harvest_strategy"
+          ],
+          "read_operations": [
+            "getBusinessPolicy"
+          ],
+          "status": "typed_local_candidate"
+        },
+        {
+          "input_path": "model_version",
+          "family": "model_algorithm",
+          "expected_kinds": [
+            "harvest_model"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/harvest/setup"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-012",
+      "operation_id": "planRepurchase",
+      "version_inputs": [
+        {
+          "input_path": "product_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "canonical_product"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/selling-points/products/versions/{id}"
+        },
+        {
+          "input_path": "profile_version",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "profile"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_local_candidate",
+          "expected_base_kinds": [
+            "consumer"
+          ]
+        },
+        {
+          "input_path": "evidence_versions[]",
+          "family": "domain_result",
+          "expected_kinds": [
+            "dataset",
+            "canonical_product"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/repurchase/sources/{resource}"
+        },
+        {
+          "input_path": "policy_version",
+          "family": "business_policy",
+          "expected_kinds": [
+            "repurchase_strategy"
+          ],
+          "read_operations": [
+            "getBusinessPolicy"
+          ],
+          "status": "typed_local_candidate"
+        },
+        {
+          "input_path": "model_version",
+          "family": "model_algorithm",
+          "expected_kinds": [
+            "repurchase_model"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/repurchase/setup"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-013",
+      "operation_id": "planWinback",
+      "version_inputs": [
+        {
+          "input_path": "product_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "canonical_product"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/selling-points/products/versions/{id}"
+        },
+        {
+          "input_path": "profile_version",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "profile"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_local_candidate",
+          "expected_base_kinds": [
+            "consumer"
+          ]
+        },
+        {
+          "input_path": "evidence_versions[]",
+          "family": "domain_result",
+          "expected_kinds": [
+            "dataset"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/winback/sources/{resource}"
+        },
+        {
+          "input_path": "policy_version",
+          "family": "business_policy",
+          "expected_kinds": [
+            "winback_strategy"
+          ],
+          "read_operations": [
+            "getBusinessPolicy"
+          ],
+          "status": "typed_local_candidate"
+        },
+        {
+          "input_path": "model_version",
+          "family": "model_algorithm",
+          "expected_kinds": [
+            "winback_model"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/winback/setup"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-014",
+      "operation_id": "compareAttribution",
+      "version_inputs": [
+        {
+          "input_path": "click_snapshot",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "click"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_candidate_not_implemented"
+        },
+        {
+          "input_path": "conversion_snapshot",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "conversion"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_candidate_not_implemented"
+        },
+        {
+          "input_path": "models[]",
+          "family": "model_algorithm",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "model_registry_remaining"
+        },
+        {
+          "input_path": "dedup_rule_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-015",
+      "operation_id": "extractSellingPoints",
+      "version_inputs": [
+        {
+          "input_path": "product_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining",
+          "local_evaluation_producer": {
+            "status": "actual_api_worker_verified_business_binding_remaining",
+            "kind": "canonical_product",
+            "reader": "/local/workspaces/{workspaceId}/selling-points/products/versions/{versionId}",
+            "business_source_binding": "remaining_not_granted"
+          }
+        },
+        {
+          "input_path": "model_version",
+          "family": "model_algorithm",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "model_registry_remaining",
+          "local_evaluation_producer": {
+            "status": "actual_api_worker_verified_business_binding_remaining",
+            "kind": "text_model",
+            "reader": "/local/workspaces/{workspaceId}/selling-points/models/{versionId}",
+            "business_source_binding": "remaining_not_granted"
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-016",
+      "operation_id": "generateCopy",
+      "version_inputs": [
+        {
+          "input_path": "selling_points_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining",
+          "local_evaluation_producer": {
+            "status": "actual_native_pre_freeze_verified_pending_fixed_candidate",
+            "kind": "selling_points",
+            "producer": "extractSellingPoints Job.output_version",
+            "reader": "/local/workspaces/{workspaceId}/copy/sources/{versionId}",
+            "business_source_binding": "remaining_not_granted"
+          }
+        },
+        {
+          "input_path": "model_version",
+          "family": "model_algorithm",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "model_registry_remaining",
+          "local_evaluation_producer": {
+            "status": "actual_native_pre_freeze_verified_pending_fixed_candidate",
+            "kind": "text_model",
+            "producer": "copy_profile qwen3-copy-candidates-v1",
+            "reader": "/local/workspaces/{workspaceId}/copy/models/{versionId}",
+            "business_source_binding": "remaining_not_granted"
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-017",
+      "operation_id": "reviewCopy",
+      "version_inputs": [
+        {
+          "input_path": "copy_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining",
+          "local_evaluation_producer": {
+            "status": "local_evaluation_implemented_business_policy_validation_remaining",
+            "kind": "copy",
+            "producer": "generateCopyResult.data.copies[].version or explicit local edit version",
+            "reader": "/local/workspaces/{workspaceId}/copy/copies/{versionId}",
+            "business_source_binding": "remaining_not_granted",
+            "review_required": true,
+            "quality_state": "unknown"
+          }
+        },
+        {
+          "input_path": "dictionary_version",
+          "family": "business_policy",
+          "expected_kinds": [
+            "review_dictionary"
+          ],
+          "read_operations": [
+            "getBusinessPolicy",
+            "listBusinessPolicies"
+          ],
+          "status": "typed_candidate_not_implemented",
+          "local_evaluation_producer": {
+            "status": "local_evaluation_implemented_business_policy_validation_remaining",
+            "producer": "createBusinessPolicy/reviseBusinessPolicy with review_dictionary",
+            "reader": "getBusinessPolicy fixed version",
+            "purpose": "analytics",
+            "production_policy_verified": false
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-018",
+      "operation_id": "removeImageBackground",
+      "version_inputs": [
+        {
+          "input_path": "model_version",
+          "family": "model_algorithm",
+          "expected_kinds": [
+            "image_model"
+          ],
+          "read_operations": [],
+          "status": "model_registry_remaining"
+        },
+        {
+          "input_path": "quality_policy_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "image_quality"
+          ],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-019",
+      "operation_id": "saveTemplate",
+      "version_inputs": [
+        {
+          "input_path": "expected_version",
+          "family": "control_version",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "specific_resource_cas_required"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-020",
+      "operation_id": "composeCreative",
+      "version_inputs": [
+        {
+          "input_path": "template_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining",
+          "local_evaluation_producer": {
+            "status": "local_evaluation_implemented_original_acceptance_remaining",
+            "kind": "template",
+            "producer": "saveTemplateResult.data.template.version",
+            "local_reader": "/local/workspaces/{workspace}/creative/templates/{version_id}",
+            "consumer": "composeCreative fixed input",
+            "scope": "Explicit evaluation/analytics public or fictional local inputs; latest copy/dictionary/template required; production quality and authority remain"
+          }
+        },
+        {
+          "input_path": "copy_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining",
+          "local_evaluation_producer": {
+            "status": "local_evaluation_implemented_original_acceptance_remaining",
+            "kind": "copy",
+            "producer": "generateCopyResult.data.copies[].version or explicit local edit version",
+            "local_reader": "/local/workspaces/{workspace}/copy/copies/{version_id}",
+            "consumer": "composeCreative fixed input",
+            "scope": "Explicit evaluation/analytics public or fictional local inputs; latest copy/dictionary/template required; production quality and authority remain"
+          }
+        },
+        {
+          "input_path": "review_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining",
+          "local_evaluation_producer": {
+            "status": "local_evaluation_implemented_original_acceptance_remaining",
+            "kind": "copy_review",
+            "producer": "reviewCopy persisted version",
+            "local_reader": "/local/workspaces/{workspace}/copy/reviews/{version_id}",
+            "consumer": "composeCreative fixed input",
+            "scope": "Explicit evaluation/analytics public or fictional local inputs; latest copy/dictionary/template required; production quality and authority remain"
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-021",
+      "operation_id": "allocateBudget",
+      "version_inputs": [
+        {
+          "input_path": "performance_snapshot",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "ad_performance"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_candidate_not_implemented",
+          "local_evaluation_producer": {
+            "status": "local_evaluation_implemented_original_acceptance_remaining",
+            "kind": "ad_performance",
+            "producer": "registerDataset snapshot",
+            "local_reader": "/local/workspaces/{workspace}/budgets/sources/{version_id}",
+            "consumer": "allocateBudget fixed input",
+            "scope": "Explicit evaluation/analytics public or fictional local inputs; ad_group daily grain, exact currency bounds, constant historic efficiency only; production quality, real channel evidence and business oracle remain"
+          }
+        },
+        {
+          "input_path": "constraints_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining",
+          "local_evaluation_producer": {
+            "status": "local_evaluation_implemented_original_acceptance_remaining",
+            "kind": "budget_constraints",
+            "producer": "createBusinessPolicy / reviseBusinessPolicy immutable definition",
+            "local_reader": "/local/workspaces/{workspace}/business-policy-versions/{version_id}?purpose=analytics",
+            "consumer": "allocateBudget fixed input",
+            "scope": "Explicit evaluation/analytics public or fictional local inputs; ad_group daily grain, exact currency bounds, constant historic efficiency only; production quality, real channel evidence and business oracle remain"
+          }
+        },
+        {
+          "input_path": "allocation_policy_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining",
+          "local_evaluation_producer": {
+            "status": "local_evaluation_implemented_original_acceptance_remaining",
+            "kind": "budget_allocation",
+            "producer": "createBusinessPolicy / reviseBusinessPolicy immutable definition",
+            "local_reader": "/local/workspaces/{workspace}/business-policy-versions/{version_id}?purpose=analytics",
+            "consumer": "allocateBudget fixed input",
+            "scope": "Explicit evaluation/analytics public or fictional local inputs; ad_group daily grain, exact currency bounds, constant historic efficiency only; production quality, real channel evidence and business oracle remain"
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-022",
+      "operation_id": null,
+      "version_inputs": []
+    },
+    {
+      "requirement": "REQ-023",
+      "operation_id": "forecastTrends",
+      "version_inputs": [
+        {
+          "input_path": "sales_snapshot",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "order"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_candidate_not_implemented"
+        },
+        {
+          "input_path": "event_calendar_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "evaluation_policy_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-024",
+      "operation_id": "mineConcepts",
+      "version_inputs": [
+        {
+          "input_path": "ugc_snapshot",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "ugc"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_candidate_not_implemented",
+          "local_evaluation_producer": {
+            "status": "local_evaluation_implemented_original_acceptance_remaining",
+            "kind": "ugc",
+            "producer": "registerDataset CSV and immutable field_mapping",
+            "local_reader": "/local/workspaces/{workspace}/concepts/sources/{version_id}",
+            "consumer": "mineConcepts fixed input",
+            "scope": "Explicit public/fictional evaluation/analytics,local model literal candidates,equal prior/current windows,parentpost frequency;semantic/business quality and production use unproven"
+          }
+        },
+        {
+          "input_path": "baseline_dictionary",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining",
+          "local_evaluation_producer": {
+            "status": "local_evaluation_implemented_original_acceptance_remaining",
+            "kind": "concept_baseline",
+            "producer": "createBusinessPolicy / reviseBusinessPolicy immutable definition",
+            "local_reader": "/local/workspaces/{workspace}/business-policy-versions/{version_id}?purpose=analytics",
+            "consumer": "mineConcepts fixed input",
+            "scope": "Explicit public/fictional evaluation/analytics,local model literal candidates,equal prior/current windows,parentpost frequency;semantic/business quality and production use unproven"
+          }
+        },
+        {
+          "input_path": "model_version",
+          "family": "model_algorithm",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "model_registry_remaining",
+          "local_evaluation_producer": {
+            "status": "local_evaluation_implemented_original_acceptance_remaining",
+            "kind": "concept_model",
+            "producer": "operator-pinned Qwen3 runtime/source fingerprint at server initialization",
+            "local_reader": "/local/workspaces/{workspace}/concepts/setup",
+            "consumer": "mineConcepts fixed input",
+            "scope": "Explicit public/fictional evaluation/analytics,local model literal candidates,equal prior/current windows,parentpost frequency;semantic/business quality and production use unproven"
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-025",
+      "operation_id": "saveEvent",
+      "version_inputs": [
+        {
+          "input_path": "expected_version",
+          "family": "control_version",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "specific_resource_cas_required"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-026",
+      "operation_id": "configureCompetitorMonitor",
+      "version_inputs": [
+        {
+          "input_path": "expected_version",
+          "family": "control_version",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "specific_resource_cas_required"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-027",
+      "operation_id": "collectCompetitorData",
+      "version_inputs": [
+        {
+          "input_path": "configuration_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "source_policy_version",
+          "family": "authority_policy",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "authoritative_policy_source_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-028",
+      "operation_id": "analyzeCompetitorReviews",
+      "version_inputs": [
+        {
+          "input_path": "review_snapshot",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "competitor_review"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_local_candidate"
+        },
+        {
+          "input_path": "model_version",
+          "family": "model_algorithm",
+          "expected_kinds": [
+            "review_model"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/review-analysis/setup"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-029",
+      "operation_id": "reverseMarketingStrategy",
+      "version_inputs": [
+        {
+          "input_path": "competitor_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "competitor_monitor"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/competitor-monitors/versions/{id}"
+        },
+        {
+          "input_path": "ad_snapshot",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "competitor_ad"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_local_candidate"
+        },
+        {
+          "input_path": "creator_snapshot",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "creator_collaboration"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_local_candidate"
+        },
+        {
+          "input_path": "traffic_snapshot",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "traffic"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_local_candidate"
+        },
+        {
+          "input_path": "review_analysis_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "review_analysis"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/review-analysis/results/{id}"
+        },
+        {
+          "input_path": "model_version",
+          "family": "model_algorithm",
+          "expected_kinds": [
+            "marketing_model"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/marketing/setup"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-030",
+      "operation_id": "analyzeSupplyDemand",
+      "version_inputs": [
+        {
+          "input_path": "demand_snapshot",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "ugc",
+            "order",
+            "metric"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_candidate_not_implemented"
+        },
+        {
+          "input_path": "supply_snapshot",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "product",
+            "metric"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_candidate_not_implemented"
+        },
+        {
+          "input_path": "forecast_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "algorithm_version",
+          "family": "model_algorithm",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "model_registry_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-031",
+      "operation_id": "scoreProductPotential",
+      "version_inputs": [
+        {
+          "input_path": "product_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "trend_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "competitor_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "supply_chain_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "cost_scenario_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "scoring_policy_version",
+          "family": "business_policy",
+          "expected_kinds": [
+            "scoring"
+          ],
+          "read_operations": [
+            "getBusinessPolicy",
+            "listBusinessPolicies"
+          ],
+          "status": "typed_candidate_not_implemented"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-032",
+      "operation_id": "suggestDifferentiation",
+      "version_inputs": [
+        {
+          "input_path": "pain_point_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "case_snapshot",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "case_study"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_candidate_not_implemented"
+        },
+        {
+          "input_path": "product_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "model_version",
+          "family": "model_algorithm",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "model_registry_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-033",
+      "operation_id": "calculateProfit",
+      "version_inputs": [
+        {
+          "input_path": "rounding_rule_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "other_costs[].policy_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-034",
+      "operation_id": "detectSupplyChainRisks",
+      "version_inputs": [
+        {
+          "input_path": "news_snapshot",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "supply_chain_news"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_candidate_not_implemented"
+        },
+        {
+          "input_path": "monitor_version",
+          "family": "business_policy",
+          "expected_kinds": [
+            "risk_monitor"
+          ],
+          "read_operations": [
+            "getBusinessPolicy",
+            "listBusinessPolicies"
+          ],
+          "status": "typed_candidate_not_implemented"
+        },
+        {
+          "input_path": "rule_version",
+          "family": "business_policy",
+          "expected_kinds": [
+            "risk_rule"
+          ],
+          "read_operations": [
+            "getBusinessPolicy",
+            "listBusinessPolicies"
+          ],
+          "status": "typed_candidate_not_implemented"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-035",
+      "operation_id": "saveDashboard",
+      "version_inputs": [
+        {
+          "input_path": "widgets[].metric_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "expected_version",
+          "family": "control_version",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "specific_resource_cas_required"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-036",
+      "operation_id": "generateReport",
+      "version_inputs": [
+        {
+          "input_path": "dashboard_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "evidence_versions[]",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "model_version",
+          "family": "model_algorithm",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "model_registry_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-037",
+      "operation_id": "exportReport",
+      "version_inputs": [
+        {
+          "input_path": "report_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-038",
+      "operation_id": "saveAlertRule",
+      "version_inputs": [
+        {
+          "input_path": "metric_versions[]",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "dedup_policy_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "expected_version",
+          "family": "control_version",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "specific_resource_cas_required"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-039",
+      "operation_id": "prepareNotification",
+      "version_inputs": [
+        {
+          "input_path": "event_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "template_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-040",
+      "operation_id": "ingestConversationMessages",
+      "version_inputs": [
+        {
+          "input_path": "expected_version",
+          "family": "control_version",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "specific_resource_cas_required"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-041",
+      "operation_id": "transitionConversation",
+      "version_inputs": [
+        {
+          "input_path": "expected_version",
+          "family": "control_version",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "specific_resource_cas_required"
+        },
+        {
+          "input_path": "rule_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "intent_update.classification_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "support_intent_classification"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/intents/classification/results/{version_id}"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-042",
+      "operation_id": "archiveConversation",
+      "version_inputs": [
+        {
+          "input_path": "conversation_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "retention_policy_ref",
+          "family": "authority_policy",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "authoritative_policy_source_remaining"
+        },
+        {
+          "input_path": "access_policy_ref",
+          "family": "authority_policy",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "authoritative_policy_source_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-043",
+      "operation_id": "classifyIntent",
+      "version_inputs": [
+        {
+          "input_path": "conversation_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "support_context"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/intents/classification/contexts"
+        },
+        {
+          "input_path": "model_version",
+          "family": "model_algorithm",
+          "expected_kinds": [
+            "support_intent_model"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/intents/classification/setup"
+        },
+        {
+          "input_path": "evaluation_policy_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "support_intent_policy"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/intents/classification/policies/{logical_id}"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-044",
+      "operation_id": "extractEntities",
+      "version_inputs": [
+        {
+          "input_path": "conversation_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "support_context"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/entities/extraction/contexts"
+        },
+        {
+          "input_path": "model_version",
+          "family": "model_algorithm",
+          "expected_kinds": [
+            "entity_model"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/entities/extraction/setup"
+        },
+        {
+          "input_path": "evaluation_policy_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "entity_extraction_policy"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/entities/extraction/policies/{logical_id}"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-045",
+      "operation_id": "resolveConversationMeaning",
+      "version_inputs": [
+        {
+          "input_path": "conversation_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "support_context"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/meanings/contexts"
+        },
+        {
+          "input_path": "intent_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "support_intent_classification"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/meanings/intents"
+        },
+        {
+          "input_path": "entity_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "entity_extraction_result"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/meanings/entities"
+        },
+        {
+          "input_path": "model_version",
+          "family": "model_algorithm",
+          "expected_kinds": [
+            "support_meaning_model"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/meanings/setup"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-046",
+      "operation_id": "detectEmotion",
+      "version_inputs": [
+        {
+          "input_path": "conversation_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "support_context"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/emotions/contexts"
+        },
+        {
+          "input_path": "model_version",
+          "family": "model_algorithm",
+          "expected_kinds": [
+            "support_emotion_model"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/emotions/setup"
+        },
+        {
+          "input_path": "evaluation_policy_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "support_emotion_detection_policy"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/emotions/detection-policies"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-047",
+      "operation_id": "trackEmotionChange",
+      "version_inputs": [
+        {
+          "input_path": "conversation_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "support_context"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/emotions/contexts"
+        },
+        {
+          "input_path": "emotion_versions[]",
+          "family": "domain_result",
+          "expected_kinds": [
+            "support_emotion_result"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/emotions/detections"
+        },
+        {
+          "input_path": "policy_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "support_emotion_trajectory_policy"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/emotions/trajectory-policies"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-048",
+      "operation_id": "generateReply",
+      "version_inputs": [
+        {
+          "input_path": "conversation_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "support_context"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/reply-generation/contexts"
+        },
+        {
+          "input_path": "profile_version",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "profile"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_local_candidate",
+          "expected_base_kinds": [
+            "consumer"
+          ]
+        },
+        {
+          "input_path": "knowledge_versions[]",
+          "family": "domain_result",
+          "expected_kinds": [
+            "support_quick_reply_knowledge"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/reply-generation/knowledge"
+        },
+        {
+          "input_path": "product_versions[]",
+          "family": "domain_result",
+          "expected_kinds": [
+            "canonical_product"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/reply-generation/products"
+        },
+        {
+          "input_path": "emotion_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "support_emotion_result"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/reply-generation/emotions"
+        },
+        {
+          "input_path": "model_version",
+          "family": "model_algorithm",
+          "expected_kinds": [
+            "support_reply_generation_model"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/reply-generation/setup"
+        },
+        {
+          "input_path": "data_policy_version",
+          "family": "authority_policy",
+          "expected_kinds": [
+            "support_reply_data_policy"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/reply-generation/policies"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-049",
+      "operation_id": "prepareReplyDelivery",
+      "version_inputs": [
+        {
+          "input_path": "reply_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "fallback_policy_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "render_model_version",
+          "family": "model_algorithm",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "model_registry_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-050",
+      "operation_id": "recordReplyFeedback",
+      "version_inputs": [
+        {
+          "input_path": "reply_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-051",
+      "operation_id": "recommendProducts",
+      "version_inputs": [
+        {
+          "input_path": "profile_version",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "profile"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_local_candidate",
+          "expected_base_kinds": [
+            "consumer"
+          ]
+        },
+        {
+          "input_path": "product_snapshot",
+          "family": "domain_result",
+          "expected_kinds": [
+            "recommendation_catalog"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/content-recommendations/catalogs/{logical_id}"
+        },
+        {
+          "input_path": "feature_version",
+          "family": "model_algorithm",
+          "expected_kinds": [
+            "recommendation_scheme"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/content-recommendations/schemes/{logical_id}"
+        },
+        {
+          "input_path": "model_version",
+          "family": "model_algorithm",
+          "expected_kinds": [
+            "content_model"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/content-recommendations/setup"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-052",
+      "operation_id": "evaluateRecommendationUpdate",
+      "version_inputs": [
+        {
+          "input_path": "baseline_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "candidate_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "feedback_snapshot",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "feedback"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_candidate_not_implemented"
+        },
+        {
+          "input_path": "behavior_snapshot",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "behavior"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_candidate_not_implemented"
+        },
+        {
+          "input_path": "evaluation_policy_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-053",
+      "operation_id": "detectComplexIssue",
+      "version_inputs": [
+        {
+          "input_path": "conversation_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "meaning_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "emotion_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "policy_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-054",
+      "operation_id": "detectPurchaseIntent",
+      "version_inputs": [
+        {
+          "input_path": "conversation_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "meaning_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "profile_version",
+          "family": "dataset_snapshot",
+          "expected_kinds": [
+            "profile"
+          ],
+          "read_operations": [
+            "getDatasetSnapshot",
+            "listDatasetRecords"
+          ],
+          "status": "typed_candidate_not_implemented",
+          "expected_base_kinds": [
+            "consumer"
+          ]
+        },
+        {
+          "input_path": "policy_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-055",
+      "operation_id": "decideHandoffTiming",
+      "version_inputs": [
+        {
+          "input_path": "conversation_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "complexity_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "purchase_intent_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "emotion_trajectory_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        },
+        {
+          "input_path": "policy_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-056",
+      "operation_id": "requestHandoff",
+      "version_inputs": [
+        {
+          "input_path": "expected_conversation_version",
+          "family": "control_version",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "specific_resource_cas_required"
+        },
+        {
+          "input_path": "decision_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-057",
+      "operation_id": "queryCollaborationMetrics",
+      "version_inputs": [
+        {
+          "input_path": "definition_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-058",
+      "operation_id": "suggestQuickReplies",
+      "version_inputs": [
+        {
+          "input_path": "conversation_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "support_context"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/conversations/{id}"
+        },
+        {
+          "input_path": "meaning_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "support_meaning_result"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/meanings/results/{id}"
+        },
+        {
+          "input_path": "rule_version",
+          "family": "domain_result",
+          "expected_kinds": [
+            "support_quick_reply_rule"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/quick-replies/rule/versions/{id}"
+        },
+        {
+          "input_path": "knowledge_versions[]",
+          "family": "domain_result",
+          "expected_kinds": [
+            "support_quick_reply_knowledge"
+          ],
+          "read_operations": [],
+          "status": "typed_local_candidate",
+          "local_read_path": "/local/workspaces/{workspace}/support/quick-replies/knowledge/versions/{id}"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-059",
+      "operation_id": "searchConversationHistory",
+      "version_inputs": [
+        {
+          "input_path": "retention_policy_ref",
+          "family": "authority_policy",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "authoritative_policy_source_remaining"
+        }
+      ]
+    },
+    {
+      "requirement": "REQ-060",
+      "operation_id": "queryConversationMetrics",
+      "version_inputs": [
+        {
+          "input_path": "definition_version",
+          "family": "domain_result",
+          "expected_kinds": [],
+          "read_operations": [],
+          "status": "domain_design_remaining"
+        }
+      ]
+    }
+  ]
+}

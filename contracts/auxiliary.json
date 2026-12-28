@@ -1,0 +1,613 @@
+{
+  "status": "draft_not_implemented",
+  "operations": [
+    {
+      "operation_id": "getJob",
+      "path": "/jobs/{jobId}",
+      "method": "get",
+      "mode": "query",
+      "input": null,
+      "output": {
+        "$ref": "common.schema.json#/$defs/Job"
+      },
+      "summary": "读取任务状态；每次查询均核验所属空间。"
+    },
+    {
+      "operation_id": "getJobResult",
+      "path": "/jobs/{jobId}/result",
+      "method": "get",
+      "mode": "query",
+      "input": null,
+      "output": null,
+      "summary": "取得已形成的类型化结果；未就绪时返回409。",
+      "result_union": true
+    },
+    {
+      "operation_id": "cancelJob",
+      "path": "/jobs/{jobId}:cancel",
+      "method": "post",
+      "mode": "command",
+      "input": {
+        "type": "object",
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "expected_revision"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "workspace_id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "request_state": {
+            "type": "string",
+            "enum": [
+              "requested",
+              "already_terminal"
+            ]
+          },
+          "observed_state": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "awaiting_review",
+              "succeeded",
+              "partially_succeeded",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "job_id",
+          "workspace_id",
+          "request_state",
+          "observed_state",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "summary": "记录内部停止请求并返回最小控制收据，不返回输入/输出版本或错误正文；收到请求不代表工作进程已停止，也不回滚渠道动作。",
+      "semantics": [
+        "当前身份、独立组织/空间成员和job.manage能力及目标任务归属仍须核验；来源用途撤回不应阻止获准停止。",
+        "收据只含job_id/workspace_id/request_state/observed_state/revision；完整Job和结果必须经另行查询重验当前数据用途。",
+        "期望修订和幂等仍适用；已结束返回already_terminal，无新工作派发。真正取消、epoch失效及模型/渠道补偿遵循任务协议，不由本收据证明。"
+      ]
+    },
+    {
+      "operation_id": "retryJob",
+      "path": "/jobs/{jobId}:retry",
+      "method": "post",
+      "mode": "command",
+      "input": {
+        "type": "object",
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "expected_revision"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "$ref": "common.schema.json#/$defs/Job"
+      },
+      "summary": "仅在策略允许时新建关联重试任务；原记录保留，外部动作不能盲重试。"
+    },
+    {
+      "operation_id": "getArtifact",
+      "path": "/artifacts/{artifactId}",
+      "method": "get",
+      "mode": "query",
+      "input": null,
+      "output": {
+        "$ref": "common.schema.json#/$defs/ArtifactRef"
+      },
+      "summary": "读取素材/报告产物元数据，重新校验空间和用途。"
+    },
+    {
+      "operation_id": "getArtifactContent",
+      "path": "/artifacts/{artifactId}/content",
+      "method": "get",
+      "mode": "query",
+      "input": null,
+      "output": null,
+      "summary": "读取受控文件字节；不返回长期公开URL。",
+      "binary_download": true
+    },
+    {
+      "operation_id": "uploadArtifact",
+      "path": "/artifacts",
+      "method": "post",
+      "mode": "command",
+      "input": {
+        "type": "object",
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "seed",
+              "image",
+              "template",
+              "ugc",
+              "attachment",
+              "source_data"
+            ]
+          },
+          "file": {
+            "type": "string",
+            "format": "binary"
+          }
+        },
+        "required": [
+          "purpose",
+          "file"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "$ref": "common.schema.json#/$defs/ArtifactRef"
+      },
+      "summary": "流式接收文件并按类型校验；Schema本身不验证二进制内容。",
+      "media_type": "multipart/form-data"
+    },
+    {
+      "operation_id": "saveAudience",
+      "path": "/audiences/{audienceId}/versions",
+      "method": "put",
+      "mode": "configuration",
+      "input": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "rules": {
+            "$ref": "common.schema.json#/$defs/RuleSet"
+          },
+          "profile_version": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "expected_version": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/VersionRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "calculation_mode": {
+            "type": "string",
+            "enum": [
+              "business",
+              "evaluation"
+            ]
+          },
+          "purpose": {
+            "$ref": "resources.schema.json#/$defs/Purpose"
+          }
+        },
+        "required": [
+          "name",
+          "rules",
+          "profile_version",
+          "expected_version",
+          "calculation_mode",
+          "purpose"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "audience_version": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          }
+        },
+        "required": [
+          "audience_version"
+        ],
+        "additionalProperties": false
+      },
+      "summary": "保存可复用规则；人群包仍要求当前计算快照。 显式business/advertising与evaluation/analytics分别校验；分析试算不授予广告用途。"
+    },
+    {
+      "operation_id": "listTemplates",
+      "path": "/templates",
+      "method": "get",
+      "mode": "query",
+      "input": null,
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/TemplateVersion"
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "page": {
+            "$ref": "common.schema.json#/$defs/PageInfo"
+          }
+        },
+        "required": [
+          "items",
+          "page"
+        ],
+        "additionalProperties": false
+      },
+      "summary": "按尺寸、风格及版本分页选择模板。",
+      "query_parameters": [
+        {
+          "name": "width",
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "name": "height",
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "maxLength": 80
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "maxLength": 2000
+        },
+        {
+          "name": "calculation_mode",
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ]
+        },
+        {
+          "name": "purpose",
+          "type": "string",
+          "enum": [
+            "advertising",
+            "analytics"
+          ]
+        }
+      ]
+    },
+    {
+      "operation_id": "testConnection",
+      "path": "/connections/{connectionId}:test",
+      "method": "post",
+      "mode": "async",
+      "input": {
+        "type": "object",
+        "properties": {
+          "expected_connection_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "required_capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "minItems": 1,
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "expected_connection_revision",
+          "required_capabilities"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "connection": {
+            "$ref": "common.schema.json#/$defs/Connection"
+          }
+        },
+        "required": [
+          "connection"
+        ],
+        "additionalProperties": false
+      },
+      "summary": "对已批准授权范围作真实接口回读；配置保存不自动等于连通。"
+    },
+    {
+      "operation_id": "getActionProposal",
+      "path": "/actions/{proposalId}",
+      "method": "get",
+      "mode": "query",
+      "input": null,
+      "output": {
+        "$ref": "common.schema.json#/$defs/ActionProposal"
+      },
+      "summary": "读取冻结的渠道变更对象及前后差异。"
+    },
+    {
+      "operation_id": "reviewAction",
+      "path": "/actions/{proposalId}/reviews",
+      "method": "post",
+      "mode": "command",
+      "input": {
+        "type": "object",
+        "properties": {
+          "proposal_version": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "payload_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "rejected"
+            ]
+          }
+        },
+        "required": [
+          "proposal_version",
+          "payload_sha256",
+          "decision"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "$ref": "common.schema.json#/$defs/ActionReview"
+      },
+      "summary": "按当前身份权限签发绑定版本的审核记录；不接受客户端指定审核人。"
+    },
+    {
+      "operation_id": "executeAction",
+      "path": "/actions/{proposalId}/executions",
+      "method": "post",
+      "mode": "command",
+      "input": {
+        "type": "object",
+        "properties": {
+          "proposal_version": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "review_id": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "payload_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "proposal_version",
+          "review_id",
+          "payload_sha256"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "$ref": "common.schema.json#/$defs/ActionExecution"
+      },
+      "summary": "再次核验版本、账户、作用域、费用限制和审核；只执行冻结载荷。"
+    },
+    {
+      "operation_id": "getExecution",
+      "path": "/executions/{executionId}",
+      "method": "get",
+      "mode": "query",
+      "input": null,
+      "output": {
+        "$ref": "common.schema.json#/$defs/ActionExecution"
+      },
+      "summary": "查看渠道回执与对账状态，提交不记为成功。"
+    },
+    {
+      "operation_id": "reconcileExecution",
+      "path": "/executions/{executionId}:reconcile",
+      "method": "post",
+      "mode": "async",
+      "input": {
+        "type": "object",
+        "properties": {
+          "expected_state": {
+            "type": "string",
+            "enum": [
+              "submitting",
+              "reconciling",
+              "partial"
+            ]
+          }
+        },
+        "required": [
+          "expected_state"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "$ref": "common.schema.json#/$defs/ActionExecution"
+      },
+      "summary": "读取渠道实际状态并核对原动作；不直接再次提交有费用或消息副作用的请求。"
+    },
+    {
+      "operation_id": "getConversation",
+      "path": "/conversations/{conversationId}",
+      "method": "get",
+      "mode": "query",
+      "input": null,
+      "output": {
+        "$ref": "common.schema.json#/$defs/Conversation"
+      },
+      "summary": "读取当前或指定的会话投影；历史版本不绕过当前权限/用途及保留策略。",
+      "semantics": [
+        "读取当前或指定的会话投影；历史版本不绕过当前权限/用途及保留策略。",
+        "version省略取当前；intent_state.current表示该意图是否仍覆盖当前消息，不能把历史意图当新消息判断。"
+      ],
+      "query_parameters": [
+        {
+          "name": "version",
+          "type": "integer",
+          "minimum": 1
+        }
+      ]
+    },
+    {
+      "operation_id": "listConversationTransitions",
+      "path": "/conversations/{conversationId}/transitions",
+      "method": "get",
+      "mode": "query",
+      "input": null,
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/ConversationTransition"
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "page": {
+            "$ref": "common.schema.json#/$defs/PageInfo"
+          }
+        },
+        "required": [
+          "items",
+          "page"
+        ],
+        "additionalProperties": false
+      },
+      "summary": "按固定会话版本分页读取生命周期与意图轨迹。",
+      "semantics": [
+        "按固定会话版本分页读取生命周期与意图轨迹。",
+        "首次响应固定当前或指定version；游标绑定组织/空间/会话/版本/查询及访问范围，后续沿用，不混入新事件。访问撤回即拒绝。"
+      ],
+      "query_parameters": [
+        {
+          "name": "version",
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "maxLength": 2000
+        }
+      ]
+    },
+    {
+      "operation_id": "getRiskEvent",
+      "path": "/supply-chain-risks/{eventId}",
+      "method": "get",
+      "mode": "query",
+      "input": null,
+      "output": {
+        "$ref": "common.schema.json#/$defs/RiskEvent"
+      },
+      "summary": "从detectSupplyChainRisks返回的事件引用读取风险投影、来源和通知关联。",
+      "semantics": [
+        "从detectSupplyChainRisks返回的事件引用读取风险投影、来源和通知关联。",
+        "版本固定，人工acknowledgement只表示已核对，不解除来源风险；未知/空采集不能清除旧事件。"
+      ],
+      "query_parameters": [
+        {
+          "name": "version",
+          "type": "integer",
+          "minimum": 1
+        }
+      ]
+    },
+    {
+      "operation_id": "listRiskEventChanges",
+      "path": "/supply-chain-risks/{eventId}/changes",
+      "method": "get",
+      "mode": "query",
+      "input": null,
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/RiskEventChange"
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "page": {
+            "$ref": "common.schema.json#/$defs/PageInfo"
+          }
+        },
+        "required": [
+          "items",
+          "page"
+        ],
+        "additionalProperties": false
+      },
+      "summary": "按固定事件版本分页读取触发、更新、解除和重新触发。",
+      "semantics": [
+        "按固定事件版本分页读取触发、更新、解除和重新触发。",
+        "游标绑定空间/事件/版本和访问范围；变化记录保留原资讯修订和通知提案ID，未包含平台送达结论。"
+      ],
+      "query_parameters": [
+        {
+          "name": "version",
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "maxLength": 2000
+        }
+      ]
+    }
+  ]
+}

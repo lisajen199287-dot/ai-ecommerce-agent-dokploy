@@ -1,0 +1,1554 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "allocateBudgetInput": {
+      "type": "object",
+      "properties": {
+        "performance_snapshot": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "objective": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1
+        },
+        "total_budget": {
+          "$ref": "common.schema.json#/$defs/NonNegativeMoney"
+        },
+        "constraints_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "allocation_policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "evaluation",
+            "business"
+          ]
+        },
+        "purpose": {
+          "$ref": "resources.schema.json#/$defs/Purpose"
+        },
+        "confirmed_assumptions": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "performance_snapshot",
+        "objective",
+        "total_budget",
+        "constraints_version",
+        "allocation_policy_version"
+      ],
+      "additionalProperties": false,
+      "dependentRequired": {
+        "calculation_mode": [
+          "purpose"
+        ],
+        "purpose": [
+          "calculation_mode"
+        ]
+      }
+    },
+    "allocateBudgetResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-021"
+        },
+        "operation_id": {
+          "const": "allocateBudget"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "allocations": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/Allocation"
+              },
+              "minItems": 1,
+              "maxItems": 1000
+            },
+            "unallocated": {
+              "$ref": "common.schema.json#/$defs/NonNegativeMoney"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "allocations",
+            "unallocated",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "forecastTrendsInput": {
+      "type": "object",
+      "properties": {
+        "sales_snapshot": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "event_calendar_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "target_metric": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "grain": {
+          "type": "string",
+          "enum": [
+            "day",
+            "week",
+            "month"
+          ]
+        },
+        "horizon_steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "engines": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "arima",
+              "prophet",
+              "lstm"
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "training_end": {
+          "type": "string",
+          "maxLength": 50,
+          "format": "date-time"
+        },
+        "holdout_start": {
+          "type": "string",
+          "maxLength": 50,
+          "format": "date-time"
+        },
+        "evaluation_policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 50,
+          "description": "Optional fixed knowledge cutoff for separately fitted future sales profiles; legacy public backtests omit it."
+        }
+      },
+      "required": [
+        "sales_snapshot",
+        "event_calendar_version",
+        "target_metric",
+        "grain",
+        "horizon_steps",
+        "engines",
+        "training_end",
+        "holdout_start",
+        "evaluation_policy_version"
+      ],
+      "additionalProperties": false
+    },
+    "forecastTrendsResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-023"
+        },
+        "operation_id": {
+          "const": "forecastTrends"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "forecasts": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/Forecast"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "report": {
+              "$ref": "common.schema.json#/$defs/Report"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "forecasts",
+            "report",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "mineConceptsInput": {
+      "type": "object",
+      "properties": {
+        "ugc_snapshot": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "baseline_dictionary": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "window": {
+          "$ref": "common.schema.json#/$defs/Window"
+        },
+        "model_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "analytics"
+          ]
+        },
+        "confirmed_public_or_fictional": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "ugc_snapshot",
+        "baseline_dictionary",
+        "window",
+        "model_version"
+      ],
+      "additionalProperties": false,
+      "dependentRequired": {
+        "calculation_mode": [
+          "purpose"
+        ],
+        "purpose": [
+          "calculation_mode"
+        ]
+      }
+    },
+    "mineConceptsResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-024"
+        },
+        "operation_id": {
+          "const": "mineConcepts"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "concepts": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/Theme"
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            },
+            "report": {
+              "$ref": "common.schema.json#/$defs/Report"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "concepts",
+            "report",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "saveEventInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1
+        },
+        "start": {
+          "type": "string",
+          "maxLength": 50,
+          "format": "date-time"
+        },
+        "end": {
+          "type": "string",
+          "maxLength": 50,
+          "format": "date-time"
+        },
+        "time_zone": {
+          "type": "string",
+          "maxLength": 80,
+          "minLength": 1
+        },
+        "market": {
+          "type": "string",
+          "maxLength": 80,
+          "minLength": 1
+        },
+        "expected_version": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recurrence": {
+          "anyOf": [
+            {
+              "$ref": "calendar-recurrence.schema.json#/$defs/Rule"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "start",
+        "end",
+        "time_zone",
+        "market",
+        "expected_version"
+      ],
+      "additionalProperties": false
+    },
+    "saveEventResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-025"
+        },
+        "operation_id": {
+          "const": "saveEvent"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "event": {
+              "$ref": "common.schema.json#/$defs/Event"
+            }
+          },
+          "required": [
+            "event"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "configureCompetitorMonitorInput": {
+      "type": "object",
+      "properties": {
+        "target_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000,
+              "format": "uri",
+              "pattern": "^https?://"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "external_store": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/ExternalRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1
+          },
+          "minItems": 1,
+          "maxItems": 30
+        },
+        "schedule": {
+          "$ref": "common.schema.json#/$defs/Schedule"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "expected_version": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "target_url",
+        "external_store",
+        "metrics",
+        "schedule",
+        "enabled",
+        "expected_version"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "target_url": {
+              "not": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "external_store": {
+              "not": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "configureCompetitorMonitorResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-026"
+        },
+        "operation_id": {
+          "const": "configureCompetitorMonitor"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "configuration_version": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            }
+          },
+          "required": [
+            "configuration_version"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "collectCompetitorDataInput": {
+      "type": "object",
+      "properties": {
+        "configuration_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "source_policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        }
+      },
+      "required": [
+        "configuration_version",
+        "source_policy_version"
+      ],
+      "additionalProperties": false
+    },
+    "collectCompetitorDataResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-027"
+        },
+        "operation_id": {
+          "const": "collectCompetitorData"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "snapshot": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            "collected": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "failed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "errors_artifact": {
+              "$ref": "common.schema.json#/$defs/ArtifactRef"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "snapshot",
+            "collected",
+            "failed",
+            "errors_artifact",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "analyzeCompetitorReviewsInput": {
+      "type": "object",
+      "properties": {
+        "review_snapshot": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "model_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "window": {
+          "$ref": "common.schema.json#/$defs/Window"
+        }
+      },
+      "required": [
+        "review_snapshot",
+        "model_version",
+        "window"
+      ],
+      "additionalProperties": false
+    },
+    "analyzeCompetitorReviewsResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-028"
+        },
+        "operation_id": {
+          "const": "analyzeCompetitorReviews"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "strengths": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/Theme"
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            },
+            "pain_points": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/Theme"
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            },
+            "report": {
+              "$ref": "common.schema.json#/$defs/Report"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "strengths",
+            "pain_points",
+            "report",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "reverseMarketingStrategyInput": {
+      "type": "object",
+      "properties": {
+        "competitor_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "ad_snapshot": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "creator_snapshot": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "traffic_snapshot": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "review_analysis_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "window": {
+          "$ref": "common.schema.json#/$defs/Window"
+        },
+        "model_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "evaluation",
+            "business"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "analytics"
+          ]
+        },
+        "confirmed_public_or_fictional": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "competitor_version",
+        "ad_snapshot",
+        "creator_snapshot",
+        "traffic_snapshot",
+        "review_analysis_version",
+        "window"
+      ],
+      "additionalProperties": false
+    },
+    "reverseMarketingStrategyResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-029"
+        },
+        "operation_id": {
+          "const": "reverseMarketingStrategy"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "report": {
+              "$ref": "common.schema.json#/$defs/Report"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            },
+            "ledger_artifact": {
+              "$ref": "common.schema.json#/$defs/ArtifactRef"
+            }
+          },
+          "required": [
+            "report",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "analyzeSupplyDemandInput": {
+      "type": "object",
+      "properties": {
+        "demand_snapshot": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "supply_snapshot": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "forecast_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "window": {
+          "$ref": "common.schema.json#/$defs/Window"
+        },
+        "algorithm_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        }
+      },
+      "required": [
+        "demand_snapshot",
+        "supply_snapshot",
+        "forecast_version",
+        "window",
+        "algorithm_version"
+      ],
+      "additionalProperties": false
+    },
+    "analyzeSupplyDemandResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-030"
+        },
+        "operation_id": {
+          "const": "analyzeSupplyDemand"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "opportunities": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/ScoredItem"
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            },
+            "metrics": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/Metric"
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            },
+            "report": {
+              "$ref": "common.schema.json#/$defs/Report"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "opportunities",
+            "metrics",
+            "report",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "scoreProductPotentialInput": {
+      "type": "object",
+      "properties": {
+        "product_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "trend_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "competitor_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "supply_chain_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "cost_scenario_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "scoring_policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        }
+      },
+      "required": [
+        "product_version",
+        "trend_version",
+        "competitor_version",
+        "supply_chain_version",
+        "cost_scenario_version",
+        "scoring_policy_version"
+      ],
+      "additionalProperties": false
+    },
+    "scoreProductPotentialResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-031"
+        },
+        "operation_id": {
+          "const": "scoreProductPotential"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "$ref": "common.schema.json#/$defs/ScoredItem"
+            },
+            "report": {
+              "$ref": "common.schema.json#/$defs/Report"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "score",
+            "report",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "suggestDifferentiationInput": {
+      "type": "object",
+      "properties": {
+        "pain_point_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "case_snapshot": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "product_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "model_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ],
+          "default": "business"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "analytics"
+          ],
+          "default": "analytics"
+        },
+        "confirmed_public_or_fictional": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "pain_point_version",
+        "case_snapshot",
+        "product_version",
+        "model_version"
+      ],
+      "additionalProperties": false
+    },
+    "suggestDifferentiationResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-032"
+        },
+        "operation_id": {
+          "const": "suggestDifferentiation"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "strategy": {
+              "$ref": "common.schema.json#/$defs/Strategy"
+            },
+            "case_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/VersionRef"
+              },
+              "minItems": 0,
+              "maxItems": 100
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            },
+            "ledger_artifact": {
+              "$ref": "common.schema.json#/$defs/ArtifactRef"
+            }
+          },
+          "required": [
+            "strategy",
+            "case_refs",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "calculateProfitInput": {
+      "type": "object",
+      "properties": {
+        "price": {
+          "$ref": "common.schema.json#/$defs/NonNegativeMoney"
+        },
+        "purchase": {
+          "$ref": "common.schema.json#/$defs/NonNegativeMoney"
+        },
+        "logistics": {
+          "$ref": "common.schema.json#/$defs/NonNegativeMoney"
+        },
+        "advertising": {
+          "$ref": "common.schema.json#/$defs/NonNegativeMoney"
+        },
+        "tax": {
+          "$ref": "common.schema.json#/$defs/NonNegativeMoney"
+        },
+        "platform_fee_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rounding_rule_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "other_costs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "amount": {
+                "$ref": "common.schema.json#/$defs/NonNegativeMoney"
+              },
+              "policy_version": {
+                "$ref": "common.schema.json#/$defs/VersionRef"
+              }
+            },
+            "required": [
+              "name",
+              "amount",
+              "policy_version"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "price",
+        "purchase",
+        "logistics",
+        "advertising",
+        "tax",
+        "platform_fee_ratio",
+        "rounding_rule_version",
+        "other_costs"
+      ],
+      "additionalProperties": false
+    },
+    "calculateProfitResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-033"
+        },
+        "operation_id": {
+          "const": "calculateProfit"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "profit": {
+              "$ref": "common.schema.json#/$defs/Money"
+            },
+            "margin": {
+              "$ref": "common.schema.json#/$defs/ObservedNumber"
+            },
+            "break_even_advertising": {
+              "$ref": "common.schema.json#/$defs/Money"
+            },
+            "fee": {
+              "$ref": "common.schema.json#/$defs/NonNegativeMoney"
+            },
+            "formula_version": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            }
+          },
+          "required": [
+            "profit",
+            "margin",
+            "break_even_advertising",
+            "fee",
+            "formula_version"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "detectSupplyChainRisksInput": {
+      "type": "object",
+      "properties": {
+        "news_snapshot": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "monitor_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "rule_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "window": {
+          "$ref": "common.schema.json#/$defs/Window"
+        }
+      },
+      "required": [
+        "news_snapshot",
+        "monitor_version",
+        "rule_version",
+        "window"
+      ],
+      "additionalProperties": false
+    },
+    "detectSupplyChainRisksResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-034"
+        },
+        "operation_id": {
+          "const": "detectSupplyChainRisks"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "events": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/VersionRef"
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            },
+            "notification_proposals": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/ActionProposal"
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "events",
+            "notification_proposals",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "saveDashboardInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1
+        },
+        "widgets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "common.schema.json#/$defs/Id"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "metric",
+                  "line",
+                  "bar",
+                  "table"
+                ]
+              },
+              "metric_version": {
+                "$ref": "common.schema.json#/$defs/VersionRef"
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "metric_version",
+              "x",
+              "y",
+              "width",
+              "height"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "expected_version": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "widgets",
+        "expected_version"
+      ],
+      "additionalProperties": false
+    },
+    "saveDashboardResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-035"
+        },
+        "operation_id": {
+          "const": "saveDashboard"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "dashboard_version": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            }
+          },
+          "required": [
+            "dashboard_version"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "generateReportInput": {
+      "type": "object",
+      "properties": {
+        "dashboard_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "evidence_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "window": {
+          "$ref": "common.schema.json#/$defs/Window"
+        },
+        "schedule": {
+          "$ref": "common.schema.json#/$defs/Schedule"
+        },
+        "model_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        }
+      },
+      "required": [
+        "dashboard_version",
+        "evidence_versions",
+        "window",
+        "schedule",
+        "model_version"
+      ],
+      "additionalProperties": false
+    },
+    "generateReportResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-036"
+        },
+        "operation_id": {
+          "const": "generateReport"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "report": {
+              "$ref": "common.schema.json#/$defs/Report"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "report",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "exportReportInput": {
+      "type": "object",
+      "properties": {
+        "report_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "formats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "pdf",
+              "markdown"
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "report_version",
+        "formats"
+      ],
+      "additionalProperties": false
+    },
+    "exportReportResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-037"
+        },
+        "operation_id": {
+          "const": "exportReport"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "report_version": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/ArtifactRef"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "report_version",
+            "artifacts"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "saveAlertRuleInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1
+        },
+        "metric_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "condition": {
+          "$ref": "common.schema.json#/$defs/RuleSet"
+        },
+        "resolve_condition": {
+          "$ref": "common.schema.json#/$defs/RuleSet"
+        },
+        "dedup_policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "expected_version": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "metric_versions",
+        "condition",
+        "resolve_condition",
+        "dedup_policy_version",
+        "enabled",
+        "expected_version"
+      ],
+      "additionalProperties": false
+    },
+    "saveAlertRuleResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-038"
+        },
+        "operation_id": {
+          "const": "saveAlertRule"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "rule_version": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            }
+          },
+          "required": [
+            "rule_version"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "prepareNotificationInput": {
+      "type": "object",
+      "properties": {
+        "event_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "recipient_id": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "in_app",
+              "sms"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "template_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        }
+      },
+      "required": [
+        "event_version",
+        "recipient_id",
+        "channels",
+        "template_version"
+      ],
+      "additionalProperties": false
+    },
+    "prepareNotificationResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-039"
+        },
+        "operation_id": {
+          "const": "prepareNotification"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "notices": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/Notice"
+              },
+              "minItems": 1,
+              "maxItems": 2
+            },
+            "proposals": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/ActionProposal"
+              },
+              "minItems": 1,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "notices",
+            "proposals"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

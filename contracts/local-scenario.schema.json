@@ -1,0 +1,463 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "local-scenario.schema.json",
+  "title": "Local fictional scenario gates and owned loopback test receiver;not vendor advertising",
+  "$defs": {
+    "EventSetCreate": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "consumer_namespace": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "stream_id": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "as_of": {
+          "type": "string",
+          "maxLength": 50,
+          "format": "date-time"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "event_id": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "consumer_identity": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 8
+              },
+              "occurred_at": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "country": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 2,
+                    "pattern": "^[A-Z]{2}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "context": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "product_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "place": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "event_id",
+              "consumer_identity",
+              "occurred_at",
+              "country",
+              "context",
+              "product_id"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 500,
+          "minItems": 1
+        },
+        "declaration": {
+          "const": "fictional_local_analysis"
+        },
+        "usage_policy_ref": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        }
+      },
+      "required": [
+        "name",
+        "consumer_namespace",
+        "stream_id",
+        "as_of",
+        "events",
+        "declaration",
+        "usage_policy_ref"
+      ],
+      "additionalProperties": false
+    },
+    "RuleCreate": {
+      "type": "object",
+      "properties": {
+        "scenario_id": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_version": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 300,
+          "minLength": 1
+        },
+        "definition": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "string",
+              "maxLength": 50,
+              "format": "date-time"
+            },
+            "end": {
+              "type": "string",
+              "maxLength": 50,
+              "format": "date-time"
+            },
+            "timezone": {
+              "enum": [
+                "UTC",
+                "Asia/Shanghai",
+                "America/New_York"
+              ]
+            },
+            "weekdays": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 6
+              },
+              "maxItems": 7,
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "daily_start": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 5,
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "daily_end": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 5,
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "countries": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 2,
+                "pattern": "^[A-Z]{2}$"
+              },
+              "maxItems": 30,
+              "uniqueItems": true
+            },
+            "contexts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              "maxItems": 20,
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "product_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              "maxItems": 30,
+              "uniqueItems": true
+            },
+            "profile_rules": {
+              "anyOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/RuleSet"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cooldown_seconds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2592000
+            },
+            "maximum_event_age_seconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2592000
+            },
+            "maximum_profile_age_seconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2592000
+            },
+            "headline": {
+              "type": "string",
+              "maxLength": 80,
+              "minLength": 1
+            },
+            "body": {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 1
+            },
+            "content_origin": {
+              "const": "operator_declared_fictional"
+            },
+            "channel": {
+              "enum": [
+                "local_receiver",
+                "google_ads",
+                "shopify",
+                "zendesk"
+              ]
+            },
+            "demand_prediction": {
+              "type": "object",
+              "properties": {
+                "need": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "product_version": {
+                  "$ref": "common.schema.json#/$defs/VersionRef"
+                },
+                "profile_fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "minItems": 1,
+                  "maxItems": 8,
+                  "uniqueItems": true
+                },
+                "model_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "need",
+                "product_version",
+                "profile_fields",
+                "model_sha256"
+              ],
+              "additionalProperties": false
+            },
+            "scene": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "cart",
+                    "browse",
+                    "rain",
+                    "custom"
+                  ]
+                },
+                "product_name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                "place": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "delay_seconds": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2592000
+                },
+                "audience_name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 140
+                },
+                "need": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "profile_version": {
+                  "$ref": "common.schema.json#/$defs/VersionRef"
+                }
+              },
+              "required": [
+                "kind",
+                "product_name",
+                "place",
+                "delay_seconds",
+                "audience_name",
+                "need"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "timezone",
+            "weekdays",
+            "daily_start",
+            "daily_end",
+            "countries",
+            "contexts",
+            "product_ids",
+            "profile_rules",
+            "cooldown_seconds",
+            "maximum_event_age_seconds",
+            "maximum_profile_age_seconds",
+            "headline",
+            "body",
+            "content_origin",
+            "channel"
+          ],
+          "additionalProperties": false
+        },
+        "processing_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "usage_policy_ref": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "expected_version",
+        "name",
+        "reason",
+        "definition",
+        "processing_version",
+        "usage_policy_ref"
+      ],
+      "additionalProperties": false
+    },
+    "DispatchCreate": {
+      "type": "object",
+      "properties": {
+        "evaluation_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "payload_sha256": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "confirmed": {
+          "const": true
+        }
+      },
+      "required": [
+        "evaluation_version",
+        "payload_sha256",
+        "confirmed"
+      ],
+      "additionalProperties": false
+    },
+    "DeliveryControl": {
+      "type": "object",
+      "properties": {
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "action": {
+          "enum": [
+            "cancel",
+            "query",
+            "retry"
+          ]
+        }
+      },
+      "required": [
+        "expected_revision",
+        "action"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

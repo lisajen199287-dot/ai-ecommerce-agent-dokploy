@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {restoreAttributionDraft,attributionInput} from '../src/local-attribution.ts';
+const ref=(id:string)=>({id,revision:1,sha256:'a'.repeat(64)});
+test('restoration filters malformed selection fields and never restores confirmation',()=>{const d=restoreAttributionDraft(JSON.stringify({click:'C',methods:['linear','first','first','data_driven',null],job:'J',confirm:true}));assert.equal(d.click,'C');assert.equal(d.job,'J');assert.deepEqual(d.methods,['linear','first']);assert.equal('confirm' in d,false);assert.equal(restoreAttributionDraft('broken').job,'');});
+test('same fixed sources and window feed all distinct selected models',()=>{const d=restoreAttributionDraft(null);const p=attributionInput(d,ref('C'),ref('P'),{version:ref('R'),definition:{time_zone:'UTC'}},['first','last_nondirect','linear'].map(method=>({version:ref(method),definition:{method}})));assert.equal(p.click_snapshot.id,'C');assert.equal(p.conversion_snapshot.id,'P');assert.deepEqual(p.models.map(v=>v.id),d.methods);assert.equal(p.window.start,d.start);assert.equal(p.calculation_mode,'evaluation');assert.equal(p.purpose,'analytics');});
+test('unavailable selected model cannot silently fall back',()=>{const d=restoreAttributionDraft(null);assert.throws(()=>attributionInput(d,ref('C'),ref('P'),{version:ref('R'),definition:{time_zone:'UTC'}},[]));});

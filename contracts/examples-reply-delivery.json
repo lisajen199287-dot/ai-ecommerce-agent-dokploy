@@ -1,0 +1,102 @@
+{
+  "examples": [
+    {
+      "name": "reply-delivery-original-five-inputs",
+      "schema": "support.schemas.json#/$defs/prepareReplyDeliveryInput",
+      "value": {
+        "reply_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "connection_id": "11111111-1111-4111-8111-111111111111",
+        "requested_formats": [
+          "text",
+          "image",
+          "voice"
+        ],
+        "fallback_policy_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "render_model_version": null
+      },
+      "valid": true
+    },
+    {
+      "name": "reply-delivery-explicit-local-purpose",
+      "schema": "support.schemas.json#/$defs/prepareReplyDeliveryInput",
+      "value": {
+        "reply_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "connection_id": "11111111-1111-4111-8111-111111111111",
+        "requested_formats": [
+          "text",
+          "image",
+          "voice"
+        ],
+        "fallback_policy_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "render_model_version": null,
+        "calculation_mode": "evaluation",
+        "purpose": "analytics"
+      },
+      "valid": true
+    },
+    {
+      "name": "reply-delivery-duplicate-format",
+      "schema": "support.schemas.json#/$defs/prepareReplyDeliveryInput",
+      "value": {
+        "reply_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "connection_id": "11111111-1111-4111-8111-111111111111",
+        "requested_formats": [
+          "voice",
+          "voice"
+        ],
+        "fallback_policy_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "render_model_version": null
+      },
+      "valid": false
+    },
+    {
+      "name": "reply-delivery-invented-channel-authority",
+      "schema": "support.schemas.json#/$defs/prepareReplyDeliveryInput",
+      "value": {
+        "reply_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "connection_id": "11111111-1111-4111-8111-111111111111",
+        "requested_formats": [
+          "text",
+          "image",
+          "voice"
+        ],
+        "fallback_policy_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "render_model_version": null,
+        "vendor_verified": true
+      },
+      "valid": false
+    }
+  ]
+}

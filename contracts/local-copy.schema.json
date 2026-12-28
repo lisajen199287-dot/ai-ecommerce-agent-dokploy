@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "CopyEdit": {
+      "type": "object",
+      "properties": {
+        "parent_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "cta": {
+          "type": "string",
+          "maxLength": 300
+        }
+      },
+      "required": [
+        "parent_version",
+        "headline",
+        "body"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

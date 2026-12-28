@@ -1,0 +1,8 @@
+.profile-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:18px 0; }
+.local-profile-runtime input,.local-profile-runtime select { border:1px solid var(--line,#d4dddc); border-radius:5px; padding:10px; font-size:14px; background:#fff; color:inherit; }
+.local-profile-runtime select[multiple] { min-height:130px; }
+.profile-plan { border-top:1px solid var(--line,#d4dddc); padding:16px 0; }
+.profile-plan h3 { font-size:18px; }
+@container (max-width:700px) { .profile-fields { grid-template-columns:minmax(0,1fr); } .local-profile-runtime input,.local-profile-runtime select { font-size:16px; } }
+
+.profit-runtime-mode button { min-height:44px; }

@@ -1,0 +1,2159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "configureConnectionInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "connector": {
+          "type": "string",
+          "enum": [
+            "mysql",
+            "api",
+            "csv"
+          ]
+        },
+        "account": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/ExternalRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "credential_binding_id": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mapping_version": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_version": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "mysql"
+                },
+                "host": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 253
+                },
+                "port": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 65535
+                },
+                "database": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "tables": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "maxItems": 100
+                },
+                "tls_required": {
+                  "const": true
+                },
+                "network_policy_version": {
+                  "$ref": "common.schema.json#/$defs/VersionRef"
+                }
+              },
+              "required": [
+                "kind",
+                "host",
+                "port",
+                "database",
+                "tables",
+                "tls_required",
+                "network_policy_version"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "api"
+                },
+                "base_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2000
+                },
+                "resource_path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "method": {
+                  "const": "GET"
+                },
+                "authentication": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "credential_binding"
+                  ]
+                },
+                "network_policy_version": {
+                  "$ref": "common.schema.json#/$defs/VersionRef"
+                }
+              },
+              "required": [
+                "kind",
+                "base_url",
+                "resource_path",
+                "method",
+                "authentication",
+                "network_policy_version"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "csv"
+                },
+                "file": {
+                  "$ref": "common.schema.json#/$defs/ArtifactRef"
+                },
+                "encoding": {
+                  "const": "utf-8"
+                },
+                "delimiter": {
+                  "type": "string",
+                  "enum": [
+                    ",",
+                    ";",
+                    "\t"
+                  ]
+                },
+                "header": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "kind",
+                "file",
+                "encoding",
+                "delimiter",
+                "header"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "api"
+                },
+                "base_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2000
+                },
+                "resource_path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "method": {
+                  "const": "POST"
+                },
+                "authentication": {
+                  "const": "credential_binding"
+                },
+                "network_policy_version": {
+                  "$ref": "common.schema.json#/$defs/VersionRef"
+                },
+                "profile": {
+                  "const": "shopify_products_readonly"
+                }
+              },
+              "required": [
+                "kind",
+                "base_url",
+                "resource_path",
+                "method",
+                "authentication",
+                "network_policy_version",
+                "profile"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "connector",
+        "account",
+        "credential_binding_id",
+        "mapping_version",
+        "expected_version",
+        "source"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "connector": {
+                "const": "mysql"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "properties": {
+                  "kind": {
+                    "const": "mysql"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "connector": {
+                "const": "api"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "properties": {
+                  "kind": {
+                    "const": "api"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "connector": {
+                "const": "csv"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "properties": {
+                  "kind": {
+                    "const": "csv"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "connector": {
+                "const": "mysql"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "credential_binding_id": {
+                "$ref": "common.schema.json#/$defs/Id"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "configureConnectionResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-001"
+        },
+        "operation_id": {
+          "const": "configureConnection"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "connection": {
+              "$ref": "common.schema.json#/$defs/Connection"
+            },
+            "mapping_version": {
+              "anyOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/VersionRef"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "connection",
+            "mapping_version"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "standardizeDatasetInput": {
+      "type": "object",
+      "properties": {
+        "source_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "rule_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "evaluation",
+            "business"
+          ]
+        },
+        "purpose": {
+          "$ref": "resources.schema.json#/$defs/Purpose"
+        }
+      },
+      "required": [
+        "source_versions",
+        "rule_version",
+        "calculation_mode",
+        "purpose"
+      ],
+      "additionalProperties": false
+    },
+    "standardizeDatasetResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-002"
+        },
+        "operation_id": {
+          "const": "standardizeDataset"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "dataset_version": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            "input_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "output_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rejected_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "changes_artifact": {
+              "$ref": "common.schema.json#/$defs/ArtifactRef"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            },
+            "availability": {
+              "$ref": "resources.schema.json#/$defs/DatasetAvailability"
+            }
+          },
+          "required": [
+            "dataset_version",
+            "input_count",
+            "output_count",
+            "rejected_count",
+            "changes_artifact",
+            "provenance"
+          ],
+          "additionalProperties": false,
+          "description": "数量关系由规则类型决定；语义约束另见invariants.json，不由Schema单独证明。"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "calculateTagsInput": {
+      "type": "object",
+      "properties": {
+        "profile_input_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "tag_rule_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "evaluation",
+            "business"
+          ]
+        },
+        "purpose": {
+          "$ref": "resources.schema.json#/$defs/Purpose"
+        }
+      },
+      "required": [
+        "profile_input_versions",
+        "tag_rule_version",
+        "calculation_mode",
+        "purpose"
+      ],
+      "additionalProperties": false
+    },
+    "calculateTagsResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-003"
+        },
+        "operation_id": {
+          "const": "calculateTags"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "tag_snapshot": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            "processed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unknown": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "tag_snapshot",
+            "processed",
+            "unknown",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "refreshProfilesInput": {
+      "type": "object",
+      "properties": {
+        "tag_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "behavior_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "schedule": {
+          "$ref": "common.schema.json#/$defs/Schedule"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "evaluation",
+            "business"
+          ]
+        },
+        "purpose": {
+          "$ref": "resources.schema.json#/$defs/Purpose"
+        },
+        "profile_rule_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "tag_knowledge_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        }
+      },
+      "required": [
+        "tag_versions",
+        "behavior_versions",
+        "schedule",
+        "calculation_mode",
+        "purpose",
+        "profile_rule_version"
+      ],
+      "if": {
+        "properties": { "behavior_versions": { "maxItems": 0 } }
+      },
+      "then": {
+        "required": ["tag_knowledge_version"],
+        "properties": { "tag_versions": { "maxItems": 1 } }
+      },
+      "additionalProperties": false
+    },
+    "refreshProfilesResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-004"
+        },
+        "operation_id": {
+          "const": "refreshProfiles"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "profile_snapshot": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            "updated_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "failed_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "profile_snapshot",
+            "updated_count",
+            "failed_count",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "previewAudienceInput": {
+      "type": "object",
+      "properties": {
+        "audience_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ]
+        },
+        "purpose": {
+          "$ref": "resources.schema.json#/$defs/Purpose"
+        }
+      },
+      "required": [
+        "audience_version",
+        "calculation_mode",
+        "purpose"
+      ],
+      "additionalProperties": false
+    },
+    "previewAudienceResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-005"
+        },
+        "operation_id": {
+          "const": "previewAudience"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "matched": {
+              "$ref": "common.schema.json#/$defs/ObservedCount"
+            },
+            "unknown": {
+              "$ref": "common.schema.json#/$defs/ObservedCount"
+            },
+            "consent_excluded": {
+              "$ref": "common.schema.json#/$defs/ObservedCount"
+            },
+            "eligible": {
+              "$ref": "common.schema.json#/$defs/ObservedCount"
+            },
+            "preview_snapshot": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "matched",
+            "unknown",
+            "consent_excluded",
+            "eligible",
+            "preview_snapshot",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "prepareAudiencePackageInput": {
+      "type": "object",
+      "properties": {
+        "audience_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "profile_snapshot": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "advertising"
+          ]
+        },
+        "destination": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/ExternalRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "csv",
+            "json",
+            "channel_specific"
+          ]
+        }
+      },
+      "required": [
+        "audience_version",
+        "profile_snapshot",
+        "purpose",
+        "destination",
+        "format"
+      ],
+      "additionalProperties": false
+    },
+    "prepareAudiencePackageResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-006"
+        },
+        "operation_id": {
+          "const": "prepareAudiencePackage"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "package_version": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            "eligible": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "excluded": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "artifact": {
+              "$ref": "common.schema.json#/$defs/ArtifactRef"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "package_version",
+            "eligible",
+            "excluded",
+            "artifact",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "importSeedsInput": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "$ref": "common.schema.json#/$defs/ArtifactRef"
+        },
+        "mapping_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "usage_policy_ref": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "knowledge_base_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "processing_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ],
+          "default": "business"
+        },
+        "purpose": {
+          "$ref": "resources.schema.json#/$defs/Purpose",
+          "default": "advertising"
+        }
+      },
+      "required": [
+        "file",
+        "mapping_version",
+        "usage_policy_ref",
+        "knowledge_base_version"
+      ],
+      "additionalProperties": false
+    },
+    "importSeedsResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-007"
+        },
+        "operation_id": {
+          "const": "importSeeds"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "seed_version": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            "valid": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "duplicates": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rejected": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "error_artifact": {
+              "$ref": "common.schema.json#/$defs/ArtifactRef"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "seed_version",
+            "valid",
+            "duplicates",
+            "rejected",
+            "error_artifact",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "expandLookalikeInput": {
+      "type": "object",
+      "properties": {
+        "seed_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "candidate_pool": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "feature_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "algorithm_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "maximum_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "exclude_seed": {
+          "type": "boolean"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ],
+          "default": "business"
+        },
+        "purpose": {
+          "$ref": "resources.schema.json#/$defs/Purpose",
+          "default": "advertising"
+        },
+        "usage_policy_ref": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        }
+      },
+      "required": [
+        "seed_version",
+        "candidate_pool",
+        "feature_version",
+        "algorithm_version",
+        "maximum_count",
+        "exclude_seed",
+        "usage_policy_ref"
+      ],
+      "additionalProperties": false
+    },
+    "expandLookalikeResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-008"
+        },
+        "operation_id": {
+          "const": "expandLookalike"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "expansion_version": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            "artifact": {
+              "$ref": "common.schema.json#/$defs/ArtifactRef"
+            },
+            "evaluations": {
+              "type": "array",
+              "items": {
+                "$ref": "local-lookalike.schema.json#/$defs/Evaluation"
+              },
+              "minItems": 1,
+              "maxItems": 30
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "expansion_version",
+            "artifact",
+            "evaluations",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "evaluateScenarioInput": {
+      "type": "object",
+      "properties": {
+        "rule_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "profile_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "context_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "minItems": 1,
+          "maxItems": 5
+        },
+        "observed_at": {
+          "type": "string",
+          "maxLength": 50,
+          "format": "date-time"
+        },
+        "calculation_mode": {
+          "enum": [
+            "business",
+            "evaluation"
+          ]
+        },
+        "purpose": {
+          "enum": [
+            "advertising",
+            "analytics"
+          ]
+        },
+        "usage_policy_ref": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "receiver_version": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "rule_version",
+        "profile_version",
+        "context_sources",
+        "observed_at",
+        "usage_policy_ref"
+      ],
+      "additionalProperties": false
+    },
+    "evaluateScenarioResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-009"
+        },
+        "operation_id": {
+          "const": "evaluateScenario"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "matched_rule_ids": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/Id"
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            },
+            "proposals": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/ActionProposal"
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            },
+            "evaluation_version": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            "validation_artifact": {
+              "$ref": "common.schema.json#/$defs/ArtifactRef"
+            },
+            "transport_capability": {
+              "type": "object",
+              "properties": {
+                "channel": {
+                  "type": "string",
+                  "maxLength": 30
+                },
+                "available": {
+                  "type": "boolean"
+                },
+                "meaning": {
+                  "type": "string",
+                  "maxLength": 300
+                }
+              },
+              "required": [
+                "channel",
+                "available",
+                "meaning"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "matched_rule_ids",
+            "proposals",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "planLaunchInput": {
+      "type": "object",
+      "properties": {
+        "product_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "profile_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "evidence_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "window": {
+          "$ref": "common.schema.json#/$defs/Window"
+        },
+        "policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "model_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "enum": [
+            "evaluation",
+            "business"
+          ]
+        },
+        "purpose": {
+          "$ref": "resources.schema.json#/$defs/Purpose"
+        },
+        "confirmed_public_or_fictional": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "product_version",
+        "profile_version",
+        "evidence_versions",
+        "window",
+        "policy_version"
+      ],
+      "additionalProperties": false
+    },
+    "planLaunchResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-010"
+        },
+        "operation_id": {
+          "const": "planLaunch"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "strategy": {
+              "$ref": "common.schema.json#/$defs/Strategy"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            },
+            "ledger_artifact": {
+              "$ref": "common.schema.json#/$defs/ArtifactRef"
+            }
+          },
+          "required": [
+            "strategy",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "planHarvestInput": {
+      "type": "object",
+      "properties": {
+        "product_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "profile_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "evidence_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "window": {
+          "$ref": "common.schema.json#/$defs/Window"
+        },
+        "policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "model_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "enum": [
+            "evaluation",
+            "business"
+          ]
+        },
+        "purpose": {
+          "$ref": "resources.schema.json#/$defs/Purpose"
+        },
+        "confirmed_public_or_fictional": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "product_version",
+        "profile_version",
+        "evidence_versions",
+        "window",
+        "policy_version"
+      ],
+      "additionalProperties": false
+    },
+    "planHarvestResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-011"
+        },
+        "operation_id": {
+          "const": "planHarvest"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "strategy": {
+              "$ref": "common.schema.json#/$defs/Strategy"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            },
+            "ledger_artifact": {
+              "$ref": "common.schema.json#/$defs/ArtifactRef"
+            }
+          },
+          "required": [
+            "strategy",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "planRepurchaseInput": {
+      "type": "object",
+      "properties": {
+        "product_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "profile_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "evidence_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "window": {
+          "$ref": "common.schema.json#/$defs/Window"
+        },
+        "policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "model_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "enum": [
+            "evaluation",
+            "business"
+          ]
+        },
+        "purpose": {
+          "$ref": "resources.schema.json#/$defs/Purpose"
+        },
+        "confirmed_public_or_fictional": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "product_version",
+        "profile_version",
+        "evidence_versions",
+        "window",
+        "policy_version"
+      ],
+      "additionalProperties": false
+    },
+    "planRepurchaseResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-012"
+        },
+        "operation_id": {
+          "const": "planRepurchase"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "strategy": {
+              "$ref": "common.schema.json#/$defs/Strategy"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            },
+            "ledger_artifact": {
+              "$ref": "common.schema.json#/$defs/ArtifactRef"
+            }
+          },
+          "required": [
+            "strategy",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "planWinbackInput": {
+      "type": "object",
+      "properties": {
+        "product_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "profile_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "evidence_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "window": {
+          "$ref": "common.schema.json#/$defs/Window"
+        },
+        "policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "model_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "enum": [
+            "evaluation",
+            "business"
+          ]
+        },
+        "purpose": {
+          "$ref": "resources.schema.json#/$defs/Purpose"
+        },
+        "confirmed_public_or_fictional": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "product_version",
+        "profile_version",
+        "evidence_versions",
+        "window",
+        "policy_version"
+      ],
+      "additionalProperties": false
+    },
+    "planWinbackResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-013"
+        },
+        "operation_id": {
+          "const": "planWinback"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "strategy": {
+              "$ref": "common.schema.json#/$defs/Strategy"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            },
+            "ledger_artifact": {
+              "$ref": "common.schema.json#/$defs/ArtifactRef"
+            }
+          },
+          "required": [
+            "strategy",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "compareAttributionInput": {
+      "type": "object",
+      "properties": {
+        "click_snapshot": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "conversion_snapshot": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/VersionRef"
+          },
+          "minItems": 2,
+          "maxItems": 10
+        },
+        "window": {
+          "$ref": "common.schema.json#/$defs/Window"
+        },
+        "dedup_rule_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ],
+          "default": "business"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "analytics",
+            "advertising"
+          ],
+          "default": "analytics"
+        }
+      },
+      "required": [
+        "click_snapshot",
+        "conversion_snapshot",
+        "models",
+        "window",
+        "dedup_rule_version"
+      ],
+      "additionalProperties": false
+    },
+    "compareAttributionResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-014"
+        },
+        "operation_id": {
+          "const": "compareAttribution"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "model_reports": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/Report"
+              },
+              "minItems": 2,
+              "maxItems": 10
+            },
+            "unattributed": {
+              "$ref": "common.schema.json#/$defs/ObservedNumber"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "model_reports",
+            "unattributed",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "extractSellingPointsInput": {
+      "type": "object",
+      "properties": {
+        "product_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "details_artifact": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/ArtifactRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "product_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000,
+              "format": "uri",
+              "pattern": "^https?://"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "advertising",
+            "analytics"
+          ]
+        }
+      },
+      "required": [
+        "product_version",
+        "details_artifact",
+        "product_url",
+        "model_version"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "details_artifact": {
+              "not": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "product_url": {
+              "not": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "calculation_mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "purpose"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "purpose"
+            ]
+          },
+          "then": {
+            "required": [
+              "calculation_mode"
+            ]
+          }
+        }
+      ]
+    },
+    "extractSellingPointsResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-015"
+        },
+        "operation_id": {
+          "const": "extractSellingPoints"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "product_version": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            "selling_points": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/SellingPoint"
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "product_version",
+            "selling_points",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "generateCopyInput": {
+      "type": "object",
+      "properties": {
+        "selling_points_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 35,
+            "minLength": 2
+          },
+          "minItems": 1,
+          "maxItems": 10,
+          "uniqueItems": true
+        },
+        "styles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1
+          },
+          "minItems": 1,
+          "maxItems": 10,
+          "uniqueItems": true
+        },
+        "model_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "advertising",
+            "analytics"
+          ]
+        }
+      },
+      "required": [
+        "selling_points_version",
+        "languages",
+        "styles",
+        "model_version"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "calculation_mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "purpose"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "purpose"
+            ]
+          },
+          "then": {
+            "required": [
+              "calculation_mode"
+            ]
+          }
+        }
+      ]
+    },
+    "generateCopyResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-016"
+        },
+        "operation_id": {
+          "const": "generateCopy"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "copies": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/CopyVersion"
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "copies",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "reviewCopyInput": {
+      "type": "object",
+      "properties": {
+        "copy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "dictionary_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "advertising",
+            "analytics"
+          ]
+        }
+      },
+      "required": [
+        "copy_version",
+        "dictionary_version"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "calculation_mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "purpose"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "purpose"
+            ]
+          },
+          "then": {
+            "required": [
+              "calculation_mode"
+            ]
+          }
+        }
+      ]
+    },
+    "reviewCopyResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-017"
+        },
+        "operation_id": {
+          "const": "reviewCopy"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "review": {
+              "$ref": "common.schema.json#/$defs/ContentReview"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "review",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "removeImageBackgroundInput": {
+      "type": "object",
+      "properties": {
+        "source_image": {
+          "$ref": "common.schema.json#/$defs/ArtifactRef"
+        },
+        "model_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "quality_policy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ]
+        },
+        "purpose": {
+          "$ref": "resources.schema.json#/$defs/Purpose"
+        }
+      },
+      "required": [
+        "source_image",
+        "model_version",
+        "quality_policy_version",
+        "calculation_mode",
+        "purpose"
+      ],
+      "additionalProperties": false
+    },
+    "removeImageBackgroundResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-018"
+        },
+        "operation_id": {
+          "const": "removeImageBackground"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "transparent_image": {
+              "$ref": "common.schema.json#/$defs/ArtifactRef"
+            },
+            "dimensions": {
+              "$ref": "common.schema.json#/$defs/Dimensions"
+            },
+            "quality": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/Metric"
+              },
+              "minItems": 1,
+              "maxItems": 30
+            },
+            "review_required": {
+              "type": "boolean"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "transparent_image",
+            "dimensions",
+            "quality",
+            "review_required",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "saveTemplateInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "dimensions": {
+          "$ref": "common.schema.json#/$defs/Dimensions"
+        },
+        "style_tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "layout_artifact": {
+          "$ref": "common.schema.json#/$defs/ArtifactRef"
+        },
+        "expected_version": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ]
+        },
+        "purpose": {
+          "$ref": "resources.schema.json#/$defs/Purpose"
+        }
+      },
+      "required": [
+        "name",
+        "dimensions",
+        "style_tags",
+        "layout_artifact",
+        "expected_version",
+        "calculation_mode",
+        "purpose"
+      ],
+      "additionalProperties": false
+    },
+    "saveTemplateResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-019"
+        },
+        "operation_id": {
+          "const": "saveTemplate"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "template": {
+              "$ref": "common.schema.json#/$defs/TemplateVersion"
+            }
+          },
+          "required": [
+            "template"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "composeCreativeInput": {
+      "type": "object",
+      "properties": {
+        "subject_image": {
+          "$ref": "common.schema.json#/$defs/ArtifactRef"
+        },
+        "template_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "copy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "review_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "dimensions": {
+          "$ref": "common.schema.json#/$defs/Dimensions"
+        },
+        "calculation_mode": {
+          "type": "string",
+          "enum": [
+            "business",
+            "evaluation"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "advertising",
+            "analytics"
+          ]
+        },
+        "confirmed_public_or_fictional": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "subject_image",
+        "template_version",
+        "copy_version",
+        "review_version",
+        "dimensions"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "calculation_mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "purpose"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "purpose"
+            ]
+          },
+          "then": {
+            "required": [
+              "calculation_mode"
+            ]
+          }
+        }
+      ]
+    },
+    "composeCreativeResult": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "const": "REQ-020"
+        },
+        "operation_id": {
+          "const": "composeCreative"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "creative_version": {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            "image": {
+              "$ref": "common.schema.json#/$defs/ArtifactRef"
+            },
+            "dimensions": {
+              "$ref": "common.schema.json#/$defs/Dimensions"
+            },
+            "provenance": {
+              "$ref": "common.schema.json#/$defs/Provenance"
+            }
+          },
+          "required": [
+            "creative_version",
+            "image",
+            "dimensions",
+            "provenance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requirement_id",
+        "operation_id",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

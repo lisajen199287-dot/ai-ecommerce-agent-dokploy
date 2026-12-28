@@ -1,0 +1,20 @@
+{
+  "id": "public-advertising-risk-v1",
+  "name": "公开广告表述基础风险库",
+  "reviewed_at": "2026-11-01",
+  "scope": "基础文字风险初筛；各词条须结合适用市场、品类、语境及例外复核，不自动认定违规，也不代表完整平台规则或商品事实核验。",
+  "sources": [
+    {"id": "cn-ad-law", "title": "中华人民共和国广告法第九条第三项", "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html"},
+    {"id": "cn-context", "title": "广告绝对化用语执法指南", "url": "https://www.samr.gov.cn/ggjgs/tzgg/art/2023/art_183b5cb48d9e4f0dba67f9f912a913ba.html"},
+    {"id": "google-claims", "title": "Google Ads Unreliable claims", "url": "https://support.google.com/adspolicy/answer/15936857?hl=en"}
+  ],
+  "entries": [
+    {"term": "国家级", "language": "*", "level": "caution", "case_sensitive": false, "reason": "中国广告法绝对化表述风险；请结合具体主体、语境及执法指南例外复核。依据：cn-ad-law、cn-context。"},
+    {"term": "最高级", "language": "*", "level": "caution", "case_sensitive": false, "reason": "中国广告法绝对化表述风险；请结合具体主体、语境及执法指南例外复核。依据：cn-ad-law、cn-context。"},
+    {"term": "最佳", "language": "*", "level": "caution", "case_sensitive": false, "reason": "中国广告法绝对化表述风险；请结合具体主体、语境及执法指南例外复核。依据：cn-ad-law、cn-context。"},
+    {"term": "miracle cures", "language": "*", "level": "caution", "case_sensitive": false, "reason": "可能涉及缺少证据的健康功效表述；需核查品类、实际主张和依据。公开规则参考：google-claims。"},
+    {"term": "cure-all", "language": "*", "level": "caution", "case_sensitive": false, "reason": "可能涉及夸大的多病症功效主张；需结合实际商品、用途和证据复核。公开规则参考：google-claims。"},
+    {"term": "get rich quick", "language": "*", "level": "caution", "case_sensitive": false, "reason": "可能涉及不切实际的收益承诺；需核查金融语境及实际依据。公开规则参考：google-claims。"},
+    {"term": "risk-free", "language": "*", "level": "caution", "case_sensitive": false, "reason": "若用于投资收益可能淡化风险；其他语境仍需人工判断，不直接认定违规。公开规则参考：google-claims。"}
+  ]
+}

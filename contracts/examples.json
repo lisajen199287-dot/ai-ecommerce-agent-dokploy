@@ -1,0 +1,1120 @@
+{
+  "status": "fictional_schema_examples_not_vendor_evidence",
+  "examples": [
+    {
+      "name": "已追踪库存的真实0是已知值",
+      "schema": "common.schema.json#/$defs/Inventory",
+      "valid": true,
+      "value": {
+        "tracking": "tracked",
+        "available": {
+          "state": "known",
+          "value": 0
+        },
+        "sellable": "no"
+      }
+    },
+    {
+      "name": "库存未知必须保留null和原因",
+      "schema": "common.schema.json#/$defs/Inventory",
+      "valid": true,
+      "value": {
+        "tracking": "unknown",
+        "available": {
+          "state": "unknown",
+          "value": null,
+          "reason": "未取得库存授权"
+        },
+        "sellable": "unknown"
+      }
+    },
+    {
+      "name": "已追踪负库存不擅自夹成0",
+      "schema": "common.schema.json#/$defs/Inventory",
+      "valid": true,
+      "value": {
+        "tracking": "tracked",
+        "available": {
+          "state": "known",
+          "value": -2
+        },
+        "sellable": "unknown"
+      }
+    },
+    {
+      "name": "未知不能写成有效0",
+      "schema": "common.schema.json#/$defs/ObservedQuantity",
+      "valid": false,
+      "value": {
+        "state": "unknown",
+        "value": 0,
+        "reason": "无数据"
+      }
+    },
+    {
+      "name": "未追踪库存不能冒充已知0",
+      "schema": "common.schema.json#/$defs/Inventory",
+      "valid": false,
+      "value": {
+        "tracking": "untracked",
+        "available": {
+          "state": "known",
+          "value": 0
+        },
+        "sellable": "unknown"
+      }
+    },
+    {
+      "name": "未知追踪状态不能冒充已知数量",
+      "schema": "common.schema.json#/$defs/Inventory",
+      "valid": false,
+      "value": {
+        "tracking": "unknown",
+        "available": {
+          "state": "known",
+          "value": 0
+        },
+        "sellable": "unknown"
+      }
+    },
+    {
+      "name": "缺失原因不能省略",
+      "schema": "common.schema.json#/$defs/ObservedNumber",
+      "valid": false,
+      "value": {
+        "state": "unknown",
+        "value": null
+      }
+    },
+    {
+      "name": "金额用精确十进制字符串",
+      "schema": "common.schema.json#/$defs/Money",
+      "valid": true,
+      "value": {
+        "amount": "600.00",
+        "currency": "USD"
+      }
+    },
+    {
+      "name": "金额不能用浮点数代替约定字符串",
+      "schema": "common.schema.json#/$defs/Money",
+      "valid": false,
+      "value": {
+        "amount": 600.0,
+        "currency": "USD"
+      }
+    },
+    {
+      "name": "负利润允许保留",
+      "schema": "common.schema.json#/$defs/Money",
+      "valid": true,
+      "value": {
+        "amount": "-1.25",
+        "currency": "USD"
+      }
+    },
+    {
+      "name": "费用和预算不允许负值",
+      "schema": "common.schema.json#/$defs/NonNegativeMoney",
+      "valid": false,
+      "value": {
+        "amount": "-1.25",
+        "currency": "USD"
+      }
+    },
+    {
+      "name": "币种大小写错误不能静默转换",
+      "schema": "common.schema.json#/$defs/Money",
+      "valid": false,
+      "value": {
+        "amount": "600.00",
+        "currency": "usd"
+      }
+    },
+    {
+      "name": "超出约定精度需明确处理",
+      "schema": "common.schema.json#/$defs/Money",
+      "valid": false,
+      "value": {
+        "amount": "0.1234567",
+        "currency": "USD"
+      }
+    },
+    {
+      "name": "临时来源不假定持久化许可",
+      "schema": "common.schema.json#/$defs/SourceRef",
+      "valid": true,
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "origin": "vendor_sample",
+        "evidence_type": "web_observation",
+        "external": null,
+        "observed_at": "2026-10-29T12:00:00Z",
+        "retention": "ephemeral_only",
+        "policy_ref": null
+      }
+    },
+    {
+      "name": "持久化许可不能只有布尔声明",
+      "schema": "common.schema.json#/$defs/SourceRef",
+      "valid": false,
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "origin": "vendor_sample",
+        "evidence_type": "web_observation",
+        "external": null,
+        "observed_at": "2026-10-29T12:00:00Z",
+        "retention": "approved_persistent",
+        "policy_ref": null
+      }
+    },
+    {
+      "name": "网页观察不能证明API能力已验证",
+      "schema": "common.schema.json#/$defs/Capability",
+      "valid": false,
+      "value": {
+        "name": "read_products",
+        "state": "verified",
+        "verified_at": "2026-10-29T12:00:00Z",
+        "evidence": {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "version": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "origin": "vendor_sample",
+          "evidence_type": "web_observation",
+          "external": null,
+          "observed_at": "2026-10-29T12:00:00Z",
+          "retention": "ephemeral_only",
+          "policy_ref": null
+        },
+        "limitations": []
+      }
+    },
+    {
+      "name": "预置示例不能证明真实API能力",
+      "schema": "common.schema.json#/$defs/Capability",
+      "valid": false,
+      "value": {
+        "name": "read_products",
+        "state": "verified",
+        "verified_at": "2026-10-29T12:00:00Z",
+        "evidence": {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "version": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "origin": "vendor_sample",
+          "evidence_type": "api_response",
+          "external": null,
+          "observed_at": "2026-10-29T12:00:00Z",
+          "retention": "ephemeral_only",
+          "policy_ref": null
+        },
+        "limitations": []
+      }
+    },
+    {
+      "name": "测试API证据可表示测试能力",
+      "schema": "common.schema.json#/$defs/Capability",
+      "valid": true,
+      "value": {
+        "name": "read_products",
+        "state": "verified",
+        "verified_at": "2026-10-29T12:00:00Z",
+        "evidence": {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "version": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "origin": "vendor_test_api",
+          "evidence_type": "api_response",
+          "external": null,
+          "observed_at": "2026-10-29T12:00:00Z",
+          "retention": "ephemeral_only",
+          "policy_ref": null
+        },
+        "limitations": []
+      }
+    },
+    {
+      "name": "人工已接管时机器人冻结",
+      "schema": "common.schema.json#/$defs/Conversation",
+      "valid": true,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "workspace_id": "00000000-0000-4000-8000-000000000004",
+        "connection_id": "00000000-0000-4000-8000-000000000005",
+        "consumer_id": "00000000-0000-4000-8000-000000000006",
+        "lifecycle": "active",
+        "ownership": "human",
+        "assistant_frozen": true,
+        "messages": [],
+        "provenance": {
+          "inputs": [
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            }
+          ],
+          "as_of": "2026-10-29T12:00:00Z",
+          "rule_version": null,
+          "model_version": null,
+          "gaps": []
+        },
+        "topic": "订单咨询",
+        "intent_state": null,
+        "latest_transition": null
+      }
+    },
+    {
+      "name": "人工状态不能继续自动起草",
+      "schema": "common.schema.json#/$defs/Conversation",
+      "valid": false,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "workspace_id": "00000000-0000-4000-8000-000000000004",
+        "connection_id": "00000000-0000-4000-8000-000000000005",
+        "consumer_id": "00000000-0000-4000-8000-000000000006",
+        "lifecycle": "active",
+        "ownership": "human",
+        "assistant_frozen": false,
+        "messages": [],
+        "provenance": {
+          "inputs": [
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            }
+          ],
+          "as_of": "2026-10-29T12:00:00Z",
+          "rule_version": null,
+          "model_version": null,
+          "gaps": []
+        },
+        "topic": "订单咨询",
+        "intent_state": null,
+        "latest_transition": null
+      }
+    },
+    {
+      "name": "转接失败也不能自动解冻",
+      "schema": "common.schema.json#/$defs/Conversation",
+      "valid": false,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "workspace_id": "00000000-0000-4000-8000-000000000004",
+        "connection_id": "00000000-0000-4000-8000-000000000005",
+        "consumer_id": "00000000-0000-4000-8000-000000000006",
+        "lifecycle": "active",
+        "ownership": "transfer_failed",
+        "assistant_frozen": false,
+        "messages": [],
+        "provenance": {
+          "inputs": [
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            }
+          ],
+          "as_of": "2026-10-29T12:00:00Z",
+          "rule_version": null,
+          "model_version": null,
+          "gaps": []
+        },
+        "topic": "订单咨询",
+        "intent_state": null,
+        "latest_transition": null
+      }
+    },
+    {
+      "name": "任务完成需有输出版本和完成时间",
+      "schema": "common.schema.json#/$defs/Job",
+      "valid": true,
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000007",
+        "workspace_id": "00000000-0000-4000-8000-000000000004",
+        "operation_id": "forecastTrends",
+        "state": "succeeded",
+        "input_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "created_at": "2026-10-29T12:00:00Z",
+        "finished_at": "2026-10-29T12:00:00Z",
+        "cancel_requested": false,
+        "output_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "problems": [],
+        "revision": 1,
+        "retry_of": null
+      }
+    },
+    {
+      "name": "成功状态不能缺少输出",
+      "schema": "common.schema.json#/$defs/Job",
+      "valid": false,
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000007",
+        "workspace_id": "00000000-0000-4000-8000-000000000004",
+        "operation_id": "forecastTrends",
+        "state": "succeeded",
+        "input_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "created_at": "2026-10-29T12:00:00Z",
+        "finished_at": "2026-10-29T12:00:00Z",
+        "cancel_requested": false,
+        "output_version": null,
+        "problems": [],
+        "revision": 1,
+        "retry_of": null
+      }
+    },
+    {
+      "name": "运行中不能带已完成时间",
+      "schema": "common.schema.json#/$defs/Job",
+      "valid": false,
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000007",
+        "workspace_id": "00000000-0000-4000-8000-000000000004",
+        "operation_id": "forecastTrends",
+        "state": "running",
+        "input_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "created_at": "2026-10-29T12:00:00Z",
+        "finished_at": "2026-10-29T12:00:00Z",
+        "cancel_requested": false,
+        "output_version": null,
+        "problems": [],
+        "revision": 1,
+        "retry_of": null
+      }
+    },
+    {
+      "name": "失败不能缺少问题记录",
+      "schema": "common.schema.json#/$defs/Job",
+      "valid": false,
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000007",
+        "workspace_id": "00000000-0000-4000-8000-000000000004",
+        "operation_id": "forecastTrends",
+        "state": "failed",
+        "input_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "created_at": "2026-10-29T12:00:00Z",
+        "finished_at": "2026-10-29T12:00:00Z",
+        "cancel_requested": false,
+        "output_version": null,
+        "problems": [],
+        "revision": 1,
+        "retry_of": null
+      }
+    },
+    {
+      "name": "失败明确保留问题与输入",
+      "schema": "common.schema.json#/$defs/Job",
+      "valid": true,
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000007",
+        "workspace_id": "00000000-0000-4000-8000-000000000004",
+        "operation_id": "forecastTrends",
+        "state": "failed",
+        "input_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "created_at": "2026-10-29T12:00:00Z",
+        "finished_at": "2026-10-29T12:00:00Z",
+        "cancel_requested": false,
+        "output_version": null,
+        "problems": [
+          {
+            "type": "urn:aiec:problem:upstream-timeout",
+            "title": "上游读取超时",
+            "status": 504,
+            "code": "upstream_timeout",
+            "detail": "读取未完成，输入已保留。",
+            "request_id": "00000000-0000-4000-8000-000000000003",
+            "retry": "backoff",
+            "fields": []
+          }
+        ],
+        "revision": 1,
+        "retry_of": null
+      }
+    },
+    {
+      "name": "利润参数的比例为0至1",
+      "schema": "intelligence.schemas.json#/$defs/calculateProfitInput",
+      "valid": true,
+      "value": {
+        "price": {
+          "amount": "49.90",
+          "currency": "USD"
+        },
+        "purchase": {
+          "amount": "18.00",
+          "currency": "USD"
+        },
+        "logistics": {
+          "amount": "6.00",
+          "currency": "USD"
+        },
+        "advertising": {
+          "amount": "8.00",
+          "currency": "USD"
+        },
+        "tax": {
+          "amount": "0.00",
+          "currency": "USD"
+        },
+        "platform_fee_ratio": 0.15,
+        "rounding_rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "other_costs": []
+      }
+    },
+    {
+      "name": "百分数15不能被当成比例0.15",
+      "schema": "intelligence.schemas.json#/$defs/calculateProfitInput",
+      "valid": false,
+      "value": {
+        "price": {
+          "amount": "49.90",
+          "currency": "USD"
+        },
+        "purchase": {
+          "amount": "18.00",
+          "currency": "USD"
+        },
+        "logistics": {
+          "amount": "6.00",
+          "currency": "USD"
+        },
+        "advertising": {
+          "amount": "8.00",
+          "currency": "USD"
+        },
+        "tax": {
+          "amount": "0.00",
+          "currency": "USD"
+        },
+        "platform_fee_ratio": 15,
+        "rounding_rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "other_costs": []
+      }
+    },
+    {
+      "name": "空费用不能变成0",
+      "schema": "intelligence.schemas.json#/$defs/calculateProfitInput",
+      "valid": false,
+      "value": {
+        "price": {
+          "amount": "49.90",
+          "currency": "USD"
+        },
+        "purchase": {
+          "amount": "18.00",
+          "currency": "USD"
+        },
+        "logistics": {
+          "amount": "6.00",
+          "currency": "USD"
+        },
+        "advertising": {
+          "amount": "8.00",
+          "currency": "USD"
+        },
+        "tax": {
+          "amount": "0.00",
+          "currency": "USD"
+        },
+        "platform_fee_ratio": "",
+        "rounding_rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "other_costs": []
+      }
+    },
+    {
+      "name": "外部大整数标识保持字符串",
+      "schema": "common.schema.json#/$defs/ExternalRef",
+      "valid": true,
+      "value": {
+        "platform": "shopify",
+        "account_id": "example-store",
+        "resource_type": "variant",
+        "external_id": "gid://shopify/ProductVariant/90071992547409931"
+      }
+    },
+    {
+      "name": "外部标识不接受浮点数",
+      "schema": "common.schema.json#/$defs/ExternalRef",
+      "valid": false,
+      "value": {
+        "platform": "shopify",
+        "account_id": "example-store",
+        "resource_type": "variant",
+        "external_id": 9.007199254740994e+16
+      }
+    },
+    {
+      "name": "无效时间格式被拒绝",
+      "schema": "common.schema.json#/$defs/Window",
+      "valid": false,
+      "value": {
+        "start": "not-a-date",
+        "end": "2026-10-29T12:00:00Z",
+        "time_zone": "Asia/Shanghai",
+        "market": "example"
+      }
+    },
+    {
+      "name": "规则缺失值策略不能改成false",
+      "schema": "common.schema.json#/$defs/RuleSet",
+      "valid": false,
+      "value": {
+        "combine": "and",
+        "groups": [
+          {
+            "combine": "and",
+            "conditions": [
+              {
+                "field": "purchase_count",
+                "operator": "gte",
+                "value": 1,
+                "negated": false
+              }
+            ]
+          }
+        ],
+        "missing": "false"
+      }
+    },
+    {
+      "name": "跨版本审核不能追加任意执行载荷",
+      "schema": "auxiliary.schemas.json#/$defs/executeActionInput",
+      "valid": false,
+      "value": {
+        "proposal_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "review_id": "00000000-0000-4000-8000-000000000008",
+        "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "payload": {
+          "budget": 999999
+        }
+      }
+    },
+    {
+      "name": "审核对象包含可查看的前后金额",
+      "schema": "common.schema.json#/$defs/ActionProposal",
+      "valid": true,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "workspace_id": "00000000-0000-4000-8000-000000000004",
+        "connection_id": "00000000-0000-4000-8000-000000000005",
+        "kind": "change_budget",
+        "target": {
+          "platform": "google_ads",
+          "account_id": "example-account",
+          "resource_type": "campaign_budget",
+          "external_id": "example-budget"
+        },
+        "before_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "input_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "currency": "USD",
+        "maximum_cost": {
+          "amount": "100.00",
+          "currency": "USD"
+        },
+        "provenance": {
+          "inputs": [
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            }
+          ],
+          "as_of": "2026-10-29T12:00:00Z",
+          "rule_version": null,
+          "model_version": null,
+          "gaps": []
+        },
+        "payload": {
+          "kind": "change_budget",
+          "budget": {
+            "platform": "google_ads",
+            "account_id": "example-account",
+            "resource_type": "campaign_budget",
+            "external_id": "example-budget"
+          },
+          "previous_amount": {
+            "amount": "80.00",
+            "currency": "USD"
+          },
+          "proposed_amount": {
+            "amount": "100.00",
+            "currency": "USD"
+          }
+        }
+      }
+    },
+    {
+      "name": "动作类型不能与载荷类型冲突",
+      "schema": "common.schema.json#/$defs/ActionProposal",
+      "valid": false,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "workspace_id": "00000000-0000-4000-8000-000000000004",
+        "connection_id": "00000000-0000-4000-8000-000000000005",
+        "kind": "change_budget",
+        "target": {
+          "platform": "google_ads",
+          "account_id": "example-account",
+          "resource_type": "campaign_budget",
+          "external_id": "example-budget"
+        },
+        "before_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "input_versions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "currency": "USD",
+        "maximum_cost": {
+          "amount": "100.00",
+          "currency": "USD"
+        },
+        "provenance": {
+          "inputs": [
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            }
+          ],
+          "as_of": "2026-10-29T12:00:00Z",
+          "rule_version": null,
+          "model_version": null,
+          "gaps": []
+        },
+        "payload": {
+          "kind": "publish_ad",
+          "budget": {
+            "platform": "google_ads",
+            "account_id": "example-account",
+            "resource_type": "campaign_budget",
+            "external_id": "example-budget"
+          },
+          "previous_amount": {
+            "amount": "80.00",
+            "currency": "USD"
+          },
+          "proposed_amount": {
+            "amount": "100.00",
+            "currency": "USD"
+          }
+        }
+      }
+    },
+    {
+      "name": "外部结果不明进入对账状态",
+      "schema": "common.schema.json#/$defs/ActionExecution",
+      "valid": true,
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000009",
+        "proposal_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "review_id": "00000000-0000-4000-8000-000000000008",
+        "state": "reconciling",
+        "cancel_requested": false,
+        "receipts": [],
+        "problem": {
+          "type": "urn:aiec:problem:upstream-timeout",
+          "title": "上游读取超时",
+          "status": 504,
+          "code": "outcome_unknown",
+          "detail": "读取未完成，输入已保留。",
+          "request_id": "00000000-0000-4000-8000-000000000003",
+          "retry": "after_reconcile",
+          "fields": []
+        }
+      }
+    },
+    {
+      "name": "结果不明不能直接提示重提副作用",
+      "schema": "common.schema.json#/$defs/ActionExecution",
+      "valid": false,
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000009",
+        "proposal_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "review_id": "00000000-0000-4000-8000-000000000008",
+        "state": "reconciling",
+        "cancel_requested": false,
+        "receipts": [],
+        "problem": {
+          "type": "urn:aiec:problem:upstream-timeout",
+          "title": "上游读取超时",
+          "status": 504,
+          "code": "outcome_unknown",
+          "detail": "读取未完成，输入已保留。",
+          "request_id": "00000000-0000-4000-8000-000000000003",
+          "retry": "backoff",
+          "fields": []
+        }
+      }
+    },
+    {
+      "name": "确认成功不能没有任何渠道回执",
+      "schema": "common.schema.json#/$defs/ActionExecution",
+      "valid": false,
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000009",
+        "proposal_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "review_id": "00000000-0000-4000-8000-000000000008",
+        "state": "confirmed",
+        "cancel_requested": false,
+        "receipts": [],
+        "problem": null
+      }
+    },
+    {
+      "name": "确认回执带可追溯请求与测试API证据",
+      "schema": "common.schema.json#/$defs/ChannelReceipt",
+      "valid": true,
+      "value": {
+        "connection_id": "00000000-0000-4000-8000-000000000005",
+        "external_request_id": "example-request-1",
+        "external_object": null,
+        "status": "confirmed",
+        "observed_at": "2026-10-29T12:00:00Z",
+        "evidence": {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "version": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "origin": "vendor_test_api",
+          "evidence_type": "api_response",
+          "external": null,
+          "observed_at": "2026-10-29T12:00:00Z",
+          "retention": "ephemeral_only",
+          "policy_ref": null
+        }
+      }
+    },
+    {
+      "name": "网页示例不能冒充渠道协议确认回执",
+      "schema": "common.schema.json#/$defs/ChannelReceipt",
+      "valid": false,
+      "value": {
+        "connection_id": "00000000-0000-4000-8000-000000000005",
+        "external_request_id": "example-request-1",
+        "external_object": null,
+        "status": "confirmed",
+        "observed_at": "2026-10-29T12:00:00Z",
+        "evidence": {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "version": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "origin": "vendor_sample",
+          "evidence_type": "web_observation",
+          "external": null,
+          "observed_at": "2026-10-29T12:00:00Z",
+          "retention": "ephemeral_only",
+          "policy_ref": null
+        }
+      }
+    },
+    {
+      "name": "商品链接格式检查不发起网络请求",
+      "schema": "marketing.schemas.json#/$defs/extractSellingPointsInput",
+      "valid": true,
+      "value": {
+        "product_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "details_artifact": null,
+        "product_url": "https://example.invalid/products/example",
+        "model_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "name": "无效URI不能被当成合法商品链接",
+      "schema": "marketing.schemas.json#/$defs/extractSellingPointsInput",
+      "valid": false,
+      "value": {
+        "product_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "details_artifact": null,
+        "product_url": "https://[invalid",
+        "model_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "name": "来源时间含明确偏移",
+      "schema": "common.schema.json#/$defs/ObservedTimestamp",
+      "valid": true,
+      "value": {
+        "state": "known",
+        "value": "2026-10-30T08:30:00+08:00"
+      }
+    },
+    {
+      "name": "来源时间未知保留null与原因",
+      "schema": "common.schema.json#/$defs/ObservedTimestamp",
+      "valid": true,
+      "value": {
+        "state": "unknown",
+        "value": null,
+        "reason": "来源没有完整消息时间"
+      }
+    },
+    {
+      "name": "未知时间不能伪装成接收时间",
+      "schema": "common.schema.json#/$defs/ObservedTimestamp",
+      "valid": false,
+      "value": {
+        "state": "unknown",
+        "value": "2026-10-30T08:30:00Z",
+        "reason": "来源无时间"
+      }
+    },
+    {
+      "name": "未知时间必须有原因",
+      "schema": "common.schema.json#/$defs/ObservedTimestamp",
+      "valid": false,
+      "value": {
+        "state": "unknown",
+        "value": null
+      }
+    },
+    {
+      "name": "HH:mm不能推断为完整时间",
+      "schema": "common.schema.json#/$defs/ObservedTimestamp",
+      "valid": false,
+      "value": {
+        "state": "known",
+        "value": "10:24"
+      }
+    },
+    {
+      "name": "无偏移的消息时间不能当作已知",
+      "schema": "common.schema.json#/$defs/ObservedTimestamp",
+      "valid": false,
+      "value": {
+        "state": "known",
+        "value": "2026-10-30T08:30:00"
+      }
+    },
+    {
+      "name": "无效日历日期不能当作已知",
+      "schema": "common.schema.json#/$defs/ObservedTimestamp",
+      "valid": false,
+      "value": {
+        "state": "known",
+        "value": "2026-02-30T08:30:00Z"
+      }
+    },
+    {
+      "name": "已知时间不能为null",
+      "schema": "common.schema.json#/$defs/ObservedTimestamp",
+      "valid": false,
+      "value": {
+        "state": "known",
+        "value": null
+      }
+    },
+    {
+      "name": "轨迹时间字段接受显式未知",
+      "schema": "support.schemas.json#/$defs/trackEmotionChangeResult/properties/data/properties/trajectory/items/properties/at",
+      "valid": true,
+      "value": {
+        "state": "unknown",
+        "value": null,
+        "reason": "来源未提供时间"
+      }
+    },
+    {
+      "name": "轨迹时间字段不再使用无状态裸字符串",
+      "schema": "support.schemas.json#/$defs/trackEmotionChangeResult/properties/data/properties/trajectory/items/properties/at",
+      "valid": false,
+      "value": "2026-10-30T08:30:00Z"
+    }
+  ],
+  "additional_example_files": [
+    "examples-state-traces.json",
+    "examples-resource-data.json",
+    "examples-resource-policies.json",
+    "examples-selling-points.json",
+    "examples-copy.json",
+    "examples-reply-delivery.json",
+    "examples-recommendation-updates.json"
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "registerDatasetInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "dataset_kind": {
+          "$ref": "resources.schema.json#/$defs/RawDatasetKind"
+        },
+        "source": {
+          "$ref": "resources.schema.json#/$defs/DatasetSource"
+        },
+        "mapping_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "purpose": {
+          "$ref": "resources.schema.json#/$defs/Purpose"
+        },
+        "maximum_records": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "name",
+        "dataset_kind",
+        "source",
+        "mapping_version",
+        "purpose",
+        "maximum_records"
+      ],
+      "additionalProperties": false
+    },
+    "registerDatasetResult": {
+      "type": "object",
+      "properties": {
+        "snapshot": {
+          "$ref": "resources.schema.json#/$defs/DatasetSnapshot"
+        },
+        "availability": {
+          "$ref": "resources.schema.json#/$defs/DatasetAvailability"
+        }
+      },
+      "required": [
+        "snapshot"
+      ],
+      "additionalProperties": false
+    },
+    "listDatasetsResult": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "resources.schema.json#/$defs/DatasetSummary"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "page": {
+          "$ref": "common.schema.json#/$defs/PageInfo"
+        }
+      },
+      "required": [
+        "items",
+        "page"
+      ],
+      "additionalProperties": false
+    },
+    "getDatasetSnapshotResult": {
+      "$ref": "resources.schema.json#/$defs/DatasetRead"
+    },
+    "listDatasetRecordsResult": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "resources.schema.json#/$defs/DatasetRecord"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "page": {
+          "$ref": "common.schema.json#/$defs/PageInfo"
+        },
+        "availability": {
+          "$ref": "resources.schema.json#/$defs/DatasetAvailability"
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "availability"
+      ],
+      "additionalProperties": false
+    },
+    "createBusinessPolicyInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "definition": {
+          "$ref": "resources.schema.json#/$defs/BusinessPolicyDefinition"
+        },
+        "purpose": {
+          "$ref": "resources.schema.json#/$defs/Purpose"
+        }
+      },
+      "required": [
+        "name",
+        "definition",
+        "purpose"
+      ],
+      "additionalProperties": false
+    },
+    "createBusinessPolicyResult": {
+      "$ref": "resources.schema.json#/$defs/BusinessPolicyRead"
+    },
+    "reviseBusinessPolicyInput": {
+      "type": "object",
+      "properties": {
+        "expected_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "definition": {
+          "$ref": "resources.schema.json#/$defs/BusinessPolicyDefinition"
+        },
+        "purpose": {
+          "$ref": "resources.schema.json#/$defs/Purpose"
+        }
+      },
+      "required": [
+        "expected_version",
+        "name",
+        "definition",
+        "purpose"
+      ],
+      "additionalProperties": false
+    },
+    "reviseBusinessPolicyResult": {
+      "$ref": "resources.schema.json#/$defs/BusinessPolicyRead"
+    },
+    "getBusinessPolicyResult": {
+      "$ref": "resources.schema.json#/$defs/BusinessPolicyRead"
+    },
+    "listBusinessPoliciesResult": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "resources.schema.json#/$defs/BusinessPolicySummary"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "page": {
+          "$ref": "common.schema.json#/$defs/PageInfo"
+        }
+      },
+      "required": [
+        "items",
+        "page"
+      ],
+      "additionalProperties": false
+    },
+    "prepareBusinessPolicyActivationInput": {
+      "type": "object",
+      "properties": {
+        "candidate_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "expected_head_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "purpose": {
+          "$ref": "resources.schema.json#/$defs/Purpose"
+        }
+      },
+      "required": [
+        "candidate_version",
+        "expected_head_version",
+        "reason",
+        "purpose"
+      ],
+      "additionalProperties": false
+    },
+    "prepareBusinessPolicyActivationResult": {
+      "$ref": "common.schema.json#/$defs/ActionProposal"
+    }
+  }
+}

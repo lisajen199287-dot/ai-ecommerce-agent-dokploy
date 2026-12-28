@@ -1,0 +1,32 @@
+.lifecycle-panel { border-block: 1px solid var(--border, #d6e0dd); background: #f3f6f5; overflow-wrap: anywhere; }
+.lifecycle-panel > summary { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 20px; min-height: 48px; cursor: pointer; }
+.lifecycle-panel > summary::before { content: '+'; font-size: 20px; }
+.lifecycle-panel[open] > summary::before { content: '−'; }
+.lifecycle-panel > summary span { color: #52676b; }
+.lifecycle-body { padding: 0 20px 20px; }
+.lifecycle-body p { line-height: 1.65; }
+.lifecycle-stages { padding: 0; display: flex; list-style: none; gap: 0; border-bottom: 2px solid #d6e0dd; }
+.lifecycle-stages li { flex: 1; padding: 10px 4px; color: #52676b; text-align: center; }
+.lifecycle-stages li[aria-current] { color: #163f46; font-weight: 700; border-bottom: 3px solid #163f46; margin-bottom: -2px; }
+.lifecycle-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lifecycle-fields label, .lifecycle-reason { display: grid; gap: 6px; min-width: 0; }
+.lifecycle-fields input, .lifecycle-fields select, .lifecycle-reason textarea { min-width: 0; width: 100%; border: 1px solid #7c8f8e; border-radius: 6px; background: white; color: #1d3034; padding: 10px; min-height: 44px; font: inherit; }
+.lifecycle-reason textarea { min-height: 84px; resize: vertical; }
+.lifecycle-panel blockquote { margin: 12px 0; padding: 10px 14px; border-left: 3px solid #7c8f8e; background: white; white-space: pre-wrap; }
+.lifecycle-check { display: flex; gap: 8px; align-items: center; min-height: 44px; margin-block: 8px; }
+.lifecycle-check input { width: 20px; height: 20px; accent-color: #163f46; }
+.lifecycle-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lifecycle-actions button { min-height: 44px; }
+.lifecycle-warning { padding: 10px 12px; background: #fff1dc; color: #784c12; border-left: 3px solid #9b651e; margin-block: 12px; }
+.lifecycle-history { margin-top: 18px; border-top: 1px solid #d6e0dd; }
+.lifecycle-history summary { padding: 12px 0; cursor: pointer; min-height: 44px; }
+.lifecycle-history > ol { padding-left: 20px; }
+.lifecycle-history li { padding: 12px 0; border-bottom: 1px solid #d6e0dd; }
+.lifecycle-history li > div { display: flex; flex-wrap: wrap; gap: 12px; }
+.lifecycle-history small { color: #52676b; }
+@container (max-width: 700px) {
+  .lifecycle-fields { grid-template-columns: 1fr; }
+  .lifecycle-body, .lifecycle-panel > summary { padding-inline: 14px; }
+  .lifecycle-body, .lifecycle-fields input, .lifecycle-fields select, .lifecycle-reason textarea { font-size: 16px; }
+  .lifecycle-actions { align-items: stretch; flex-direction: column; }
+}

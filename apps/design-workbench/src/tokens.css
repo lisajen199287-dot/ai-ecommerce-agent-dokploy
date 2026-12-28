@@ -1,0 +1,19 @@
+:root {
+  --primary: #08786e;
+  --canvas: #f4f6f9;
+  --surface: #fff;
+  --text: #182639;
+  --muted: #58697f;
+  --attention: #94540f;
+  --success: #157451;
+  --danger: #b23938;
+  --focus: #148a89;
+  --control-border: #c9d2dd;
+  --line: #e2e7ee;
+  --soft: #f6f8fb;
+  --accent-soft: #e7f6f2;
+  --radius: 14px;
+  --elevation: 0 2px 5px rgb(31 49 71 / 3%);
+  --bar-height: 64px;
+  --gutter: clamp(20px, 2.15vw, 36px);
+}

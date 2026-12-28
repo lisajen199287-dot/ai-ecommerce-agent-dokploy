@@ -1,0 +1,206 @@
+{
+  "status": "fictional_schema_examples_not_model_quality_or_vendor_evidence",
+  "examples": [
+    {
+      "name": "明确本机试算的三指定风格输入",
+      "schema": "marketing.schemas.json#/$defs/generateCopyInput",
+      "valid": true,
+      "value": {
+        "selling_points_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "model_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "languages": [
+          "en"
+        ],
+        "styles": [
+          "促销吼叫",
+          "场景种草",
+          "理性说明"
+        ],
+        "calculation_mode": "evaluation",
+        "purpose": "analytics"
+      }
+    },
+    {
+      "name": "原业务请求保留结构兼容但不代表运行权限",
+      "schema": "marketing.schemas.json#/$defs/generateCopyInput",
+      "valid": true,
+      "value": {
+        "selling_points_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "model_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "languages": [
+          "en"
+        ],
+        "styles": [
+          "促销吼叫",
+          "场景种草",
+          "理性说明"
+        ]
+      }
+    },
+    {
+      "name": "缺少成对用途声明拒绝",
+      "schema": "marketing.schemas.json#/$defs/generateCopyInput",
+      "valid": false,
+      "value": {
+        "selling_points_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "model_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "languages": [
+          "en"
+        ],
+        "styles": [
+          "促销吼叫",
+          "场景种草",
+          "理性说明"
+        ],
+        "calculation_mode": "evaluation"
+      }
+    },
+    {
+      "name": "重复风格不生成重复组合",
+      "schema": "marketing.schemas.json#/$defs/generateCopyInput",
+      "valid": false,
+      "value": {
+        "selling_points_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "model_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "languages": [
+          "en"
+        ],
+        "styles": [
+          "same",
+          "same"
+        ],
+        "calculation_mode": "evaluation",
+        "purpose": "analytics"
+      }
+    },
+    {
+      "name": "编辑另存固定父版本及文字",
+      "schema": "local-copy.schema.json#/$defs/CopyEdit",
+      "valid": true,
+      "value": {
+        "parent_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "headline": "Fictional mug",
+        "body": "304 stainless steel"
+      }
+    },
+    {
+      "name": "编辑标题超限不会截断",
+      "schema": "local-copy.schema.json#/$defs/CopyEdit",
+      "valid": false,
+      "value": {
+        "parent_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "headline": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "body": "304 stainless steel"
+      }
+    },
+    {
+      "name": "不可变文案版本保留商品与来源",
+      "schema": "common.schema.json#/$defs/CopyVersion",
+      "valid": true,
+      "value": {
+        "version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "product_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "language": "en",
+        "style": "理性说明",
+        "headline": "Fictional mug",
+        "body": "304 stainless steel",
+        "provenance": {
+          "inputs": [],
+          "as_of": "2026-10-31T00:00:00Z",
+          "rule_version": null,
+          "model_version": {
+            "id": "11111111-1111-4111-8111-111111111111",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "gaps": [
+            "Fictional structural sample; semantic quality unknown; not approved for advertising."
+          ]
+        }
+      }
+    },
+    {
+      "name": "文案不能携带自报广告批准字段",
+      "schema": "common.schema.json#/$defs/CopyVersion",
+      "valid": false,
+      "value": {
+        "version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "product_version": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "language": "en",
+        "style": "理性说明",
+        "headline": "Fictional mug",
+        "body": "304 stainless steel",
+        "provenance": {
+          "inputs": [],
+          "as_of": "2026-10-31T00:00:00Z",
+          "rule_version": null,
+          "model_version": {
+            "id": "11111111-1111-4111-8111-111111111111",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "gaps": [
+            "Fictional structural sample; semantic quality unknown; not approved for advertising."
+          ]
+        },
+        "approved": true
+      }
+    }
+  ]
+}

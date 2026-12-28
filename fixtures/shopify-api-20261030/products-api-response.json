@@ -1,0 +1,681 @@
+{
+  "observed_at": "2026-10-30T07:55:51.119112+00:00",
+  "app_id": "441803309057",
+  "shop_domain": "aiec-kaixin-dev-20261029.myshopify.com",
+  "scopes": [
+    "read_products"
+  ],
+  "expires_in": 86399,
+  "authentication": "client_credentials",
+  "api_version": "2026-10",
+  "content_origin": "SHOPIFY_DEVELOPMENT_STORE_SAMPLE",
+  "evaluation_only": true,
+  "calls": [
+    {
+      "path": "/admin/oauth/access_token",
+      "http_status": 200,
+      "api_version": null,
+      "request_id": "27ebb94a-5e77-49db-9bd1-216653b211af-1793346949"
+    },
+    {
+      "path": "/admin/api/2026-10/graphql.json",
+      "http_status": 200,
+      "api_version": "2026-10",
+      "request_id": "3aa0e059-8c4b-449c-8f09-a350db2eee45-1793346950"
+    }
+  ],
+  "product_count": 17,
+  "variant_count": 26,
+  "shop": {
+    "id": "gid://shopify/Shop/108834095185",
+    "name": "aiec-kaixin-dev-20261029",
+    "currencyCode": "USD"
+  },
+  "products": [
+    {
+      "id": "gid://shopify/Product/16413233250385",
+      "title": "Gift Card",
+      "handle": "gift-card",
+      "status": "ACTIVE",
+      "vendor": "Snowboard Vendor",
+      "productType": "giftcard",
+      "createdAt": "2026-10-29T09:32:49Z",
+      "updatedAt": "2026-10-29T21:32:56Z",
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/63332216045649",
+            "title": "$10",
+            "sku": null,
+            "price": "10.00",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Denominations",
+                "value": "$10"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/63332216078417",
+            "title": "$25",
+            "sku": null,
+            "price": "25.00",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Denominations",
+                "value": "$25"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/63332216111185",
+            "title": "$50",
+            "sku": null,
+            "price": "50.00",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Denominations",
+                "value": "$50"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/63332216143953",
+            "title": "$100",
+            "sku": null,
+            "price": "100.00",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Denominations",
+                "value": "$100"
+              }
+            ]
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "eyJsYXN0X2lkIjo2MzMzMjIxNjE0Mzk1MywibGFzdF92YWx1ZSI6NH0="
+        }
+      }
+    },
+    {
+      "id": "gid://shopify/Product/16413233283153",
+      "title": "The Inventory Not Tracked Snowboard",
+      "handle": "the-inventory-not-tracked-snowboard",
+      "status": "ACTIVE",
+      "vendor": "aiec-kaixin-dev-20261029",
+      "productType": "snowboard",
+      "createdAt": "2026-10-29T09:32:49Z",
+      "updatedAt": "2026-10-29T21:32:57Z",
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/63332215980113",
+            "title": "Default Title",
+            "sku": "sku-untracked-1",
+            "price": "949.95",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Title",
+                "value": "Default Title"
+              }
+            ]
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "eyJsYXN0X2lkIjo2MzMzMjIxNTk4MDExMywibGFzdF92YWx1ZSI6MX0="
+        }
+      }
+    },
+    {
+      "id": "gid://shopify/Product/16413233348689",
+      "title": "The Archived Snowboard",
+      "handle": "the-archived-snowboard",
+      "status": "ARCHIVED",
+      "vendor": "Snowboard Vendor",
+      "productType": "snowboard",
+      "createdAt": "2026-10-29T09:32:49Z",
+      "updatedAt": "2026-10-29T21:32:55Z",
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/63332216012881",
+            "title": "Default Title",
+            "sku": null,
+            "price": "629.95",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Title",
+                "value": "Default Title"
+              }
+            ]
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "eyJsYXN0X2lkIjo2MzMzMjIxNjAxMjg4MSwibGFzdF92YWx1ZSI6MX0="
+        }
+      }
+    },
+    {
+      "id": "gid://shopify/Product/16413233381457",
+      "title": "The Complete Snowboard",
+      "handle": "the-complete-snowboard",
+      "status": "ACTIVE",
+      "vendor": "Snowboard Vendor",
+      "productType": "snowboard",
+      "createdAt": "2026-10-29T09:32:49Z",
+      "updatedAt": "2026-10-29T21:32:57Z",
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/63332216307793",
+            "title": "Ice",
+            "sku": null,
+            "price": "699.95",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Color",
+                "value": "Ice"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/63332216340561",
+            "title": "Dawn",
+            "sku": null,
+            "price": "699.95",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Color",
+                "value": "Dawn"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/63332216373329",
+            "title": "Powder",
+            "sku": null,
+            "price": "699.95",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Color",
+                "value": "Powder"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/63332216406097",
+            "title": "Electric",
+            "sku": null,
+            "price": "699.95",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Color",
+                "value": "Electric"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/63332216438865",
+            "title": "Sunset",
+            "sku": null,
+            "price": "699.95",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Color",
+                "value": "Sunset"
+              }
+            ]
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "eyJsYXN0X2lkIjo2MzMzMjIxNjQzODg2NSwibGFzdF92YWx1ZSI6NX0="
+        }
+      }
+    },
+    {
+      "id": "gid://shopify/Product/16413233414225",
+      "title": "The Draft Snowboard",
+      "handle": "the-draft-snowboard",
+      "status": "DRAFT",
+      "vendor": "Snowboard Vendor",
+      "productType": "snowboard",
+      "createdAt": "2026-10-29T09:32:49Z",
+      "updatedAt": "2026-10-29T21:32:58Z",
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/63332216668241",
+            "title": "Default Title",
+            "sku": null,
+            "price": "2629.95",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Title",
+                "value": "Default Title"
+              }
+            ]
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "eyJsYXN0X2lkIjo2MzMzMjIxNjY2ODI0MSwibGFzdF92YWx1ZSI6MX0="
+        }
+      }
+    },
+    {
+      "id": "gid://shopify/Product/16413233446993",
+      "title": "The Videographer Snowboard",
+      "handle": "the-videographer-snowboard",
+      "status": "ACTIVE",
+      "vendor": "aiec-kaixin-dev-20261029",
+      "productType": "snowboard",
+      "createdAt": "2026-10-29T09:32:49Z",
+      "updatedAt": "2026-10-29T21:32:56Z",
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/63332216242257",
+            "title": "Default Title",
+            "sku": null,
+            "price": "885.95",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Title",
+                "value": "Default Title"
+              }
+            ]
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "eyJsYXN0X2lkIjo2MzMzMjIxNjI0MjI1NywibGFzdF92YWx1ZSI6MX0="
+        }
+      }
+    },
+    {
+      "id": "gid://shopify/Product/16413233479761",
+      "title": "The Minimal Snowboard",
+      "handle": "the-minimal-snowboard",
+      "status": "ACTIVE",
+      "vendor": "aiec-kaixin-dev-20261029",
+      "productType": "",
+      "createdAt": "2026-10-29T09:32:49Z",
+      "updatedAt": "2026-10-29T09:32:56Z",
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/63332216569937",
+            "title": "Default Title",
+            "sku": null,
+            "price": "885.95",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Title",
+                "value": "Default Title"
+              }
+            ]
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "eyJsYXN0X2lkIjo2MzMzMjIxNjU2OTkzNywibGFzdF92YWx1ZSI6MX0="
+        }
+      }
+    },
+    {
+      "id": "gid://shopify/Product/16413233512529",
+      "title": "The Hidden Snowboard",
+      "handle": "the-hidden-snowboard",
+      "status": "ACTIVE",
+      "vendor": "Snowboard Vendor",
+      "productType": "snowboard",
+      "createdAt": "2026-10-29T09:32:49Z",
+      "updatedAt": "2026-10-29T21:32:56Z",
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/63332216209489",
+            "title": "Default Title",
+            "sku": null,
+            "price": "749.95",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Title",
+                "value": "Default Title"
+              }
+            ]
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "eyJsYXN0X2lkIjo2MzMzMjIxNjIwOTQ4OSwibGFzdF92YWx1ZSI6MX0="
+        }
+      }
+    },
+    {
+      "id": "gid://shopify/Product/16413233545297",
+      "title": "The Collection Snowboard: Hydrogen",
+      "handle": "the-collection-snowboard-hydrogen",
+      "status": "ACTIVE",
+      "vendor": "Hydrogen Vendor",
+      "productType": "snowboard",
+      "createdAt": "2026-10-29T09:32:49Z",
+      "updatedAt": "2026-10-29T21:32:58Z",
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/63332216275025",
+            "title": "Default Title",
+            "sku": null,
+            "price": "600.00",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Title",
+                "value": "Default Title"
+              }
+            ]
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "eyJsYXN0X2lkIjo2MzMzMjIxNjI3NTAyNSwibGFzdF92YWx1ZSI6MX0="
+        }
+      }
+    },
+    {
+      "id": "gid://shopify/Product/16413233578065",
+      "title": "The Compare at Price Snowboard",
+      "handle": "the-compare-at-price-snowboard",
+      "status": "ACTIVE",
+      "vendor": "aiec-kaixin-dev-20261029",
+      "productType": "snowboard",
+      "createdAt": "2026-10-29T09:32:49Z",
+      "updatedAt": "2026-10-29T21:32:57Z",
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/63332216602705",
+            "title": "Default Title",
+            "sku": null,
+            "price": "785.95",
+            "compareAtPrice": "885.95",
+            "selectedOptions": [
+              {
+                "name": "Title",
+                "value": "Default Title"
+              }
+            ]
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "eyJsYXN0X2lkIjo2MzMzMjIxNjYwMjcwNSwibGFzdF92YWx1ZSI6MX0="
+        }
+      }
+    },
+    {
+      "id": "gid://shopify/Product/16413233610833",
+      "title": "The Out of Stock Snowboard",
+      "handle": "the-out-of-stock-snowboard",
+      "status": "ACTIVE",
+      "vendor": "aiec-kaixin-dev-20261029",
+      "productType": "snowboard",
+      "createdAt": "2026-10-29T09:32:49Z",
+      "updatedAt": "2026-10-29T21:32:58Z",
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/63332216799313",
+            "title": "Default Title",
+            "sku": null,
+            "price": "885.95",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Title",
+                "value": "Default Title"
+              }
+            ]
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "eyJsYXN0X2lkIjo2MzMzMjIxNjc5OTMxMywibGFzdF92YWx1ZSI6MX0="
+        }
+      }
+    },
+    {
+      "id": "gid://shopify/Product/16413233643601",
+      "title": "Selling Plans Ski Wax",
+      "handle": "selling-plans-ski-wax",
+      "status": "ACTIVE",
+      "vendor": "aiec-kaixin-dev-20261029",
+      "productType": "accessories",
+      "createdAt": "2026-10-29T09:32:49Z",
+      "updatedAt": "2026-10-29T21:32:58Z",
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/63332216471633",
+            "title": "Selling Plans Ski Wax",
+            "sku": null,
+            "price": "24.95",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Title",
+                "value": "Selling Plans Ski Wax"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/63332216504401",
+            "title": "Special Selling Plans Ski Wax",
+            "sku": null,
+            "price": "49.95",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Title",
+                "value": "Special Selling Plans Ski Wax"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/63332216537169",
+            "title": "Sample Selling Plans Ski Wax",
+            "sku": null,
+            "price": "9.95",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Title",
+                "value": "Sample Selling Plans Ski Wax"
+              }
+            ]
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "eyJsYXN0X2lkIjo2MzMzMjIxNjUzNzE2OSwibGFzdF92YWx1ZSI6M30="
+        }
+      }
+    },
+    {
+      "id": "gid://shopify/Product/16413233709137",
+      "title": "The Multi-location Snowboard",
+      "handle": "the-multi-location-snowboard",
+      "status": "ACTIVE",
+      "vendor": "aiec-kaixin-dev-20261029",
+      "productType": "snowboard",
+      "createdAt": "2026-10-29T09:32:50Z",
+      "updatedAt": "2026-10-29T21:32:58Z",
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/63332217192529",
+            "title": "Default Title",
+            "sku": null,
+            "price": "729.95",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Title",
+                "value": "Default Title"
+              }
+            ]
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "eyJsYXN0X2lkIjo2MzMzMjIxNzE5MjUyOSwibGFzdF92YWx1ZSI6MX0="
+        }
+      }
+    },
+    {
+      "id": "gid://shopify/Product/16413233741905",
+      "title": "The Multi-managed Snowboard",
+      "handle": "the-multi-managed-snowboard",
+      "status": "ACTIVE",
+      "vendor": "Multi-managed Vendor",
+      "productType": "snowboard",
+      "createdAt": "2026-10-29T09:32:50Z",
+      "updatedAt": "2026-10-29T21:32:58Z",
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/63332217225297",
+            "title": "Default Title",
+            "sku": "sku-managed-1",
+            "price": "629.95",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Title",
+                "value": "Default Title"
+              }
+            ]
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "eyJsYXN0X2lkIjo2MzMzMjIxNzIyNTI5NywibGFzdF92YWx1ZSI6MX0="
+        }
+      }
+    },
+    {
+      "id": "gid://shopify/Product/16413233774673",
+      "title": "The 3p Fulfilled Snowboard",
+      "handle": "the-3p-fulfilled-snowboard",
+      "status": "ACTIVE",
+      "vendor": "aiec-kaixin-dev-20261029",
+      "productType": "snowboard",
+      "createdAt": "2026-10-29T09:32:50Z",
+      "updatedAt": "2026-10-29T21:32:59Z",
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/63332217258065",
+            "title": "Default Title",
+            "sku": "sku-hosted-1",
+            "price": "2629.95",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Title",
+                "value": "Default Title"
+              }
+            ]
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "eyJsYXN0X2lkIjo2MzMzMjIxNzI1ODA2NSwibGFzdF92YWx1ZSI6MX0="
+        }
+      }
+    },
+    {
+      "id": "gid://shopify/Product/16413233807441",
+      "title": "The Collection Snowboard: Oxygen",
+      "handle": "the-collection-snowboard-oxygen",
+      "status": "ACTIVE",
+      "vendor": "Hydrogen Vendor",
+      "productType": "snowboard",
+      "createdAt": "2026-10-29T09:32:51Z",
+      "updatedAt": "2026-10-29T21:32:58Z",
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/63332217290833",
+            "title": "Default Title",
+            "sku": null,
+            "price": "1025.00",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Title",
+                "value": "Default Title"
+              }
+            ]
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "eyJsYXN0X2lkIjo2MzMzMjIxNzI5MDgzMywibGFzdF92YWx1ZSI6MX0="
+        }
+      }
+    },
+    {
+      "id": "gid://shopify/Product/16413233905745",
+      "title": "The Collection Snowboard: Liquid",
+      "handle": "the-collection-snowboard-liquid",
+      "status": "ACTIVE",
+      "vendor": "Hydrogen Vendor",
+      "productType": "snowboard",
+      "createdAt": "2026-10-29T09:32:52Z",
+      "updatedAt": "2026-10-29T21:32:58Z",
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/63332218142801",
+            "title": "Default Title",
+            "sku": null,
+            "price": "749.95",
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Title",
+                "value": "Default Title"
+              }
+            ]
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "eyJsYXN0X2lkIjo2MzMzMjIxODE0MjgwMSwibGFzdF92YWx1ZSI6MX0="
+        }
+      }
+    }
+  ],
+  "real_customer_or_order_reads": 0
+}

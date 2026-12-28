@@ -1,0 +1,18 @@
+.local-selling { max-width:1200px; margin:0 auto; }
+.selling-context { display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin:20px 0; }
+.selling-context .form-field { flex:1 1 220px; max-width:360px; }
+.selling-grid { display:grid; grid-template-columns:minmax(240px,.85fr) minmax(0,1.35fr); gap:24px; align-items:start; }
+.selling-panel { border:1px solid var(--line); border-radius:8px; padding:24px; background:var(--surface,white); min-width:0; margin-bottom:24px; overflow-wrap:anywhere; }
+.selling-panel h2 { font-size:18px; margin:0 0 16px; }.selling-panel h3 { font-size:16px; margin:20px 0 10px; }
+.selling-panel p { line-height:1.6; }.selling-panel .form-field { margin:12px 0; }
+.selling-panel input,.selling-panel textarea,.selling-panel select,.selling-context select { width:100%; min-width:0; min-height:44px; }
+.selling-panel textarea { resize:vertical; }.selling-panel pre { white-space:pre-wrap; overflow-wrap:anywhere; font-family:inherit; line-height:1.6; }
+.selling-panel details>summary { min-height:44px; padding:12px 0; cursor:pointer; }
+.selling-panel dl>div { display:flex; flex-wrap:wrap; gap:8px; margin:4px 0; }.selling-panel dd { margin:0; }
+.selling-confirm { display:flex; align-items:center; gap:10px; min-height:44px; margin:16px 0; cursor:pointer; }.selling-confirm input { flex:0 0 22px; width:22px; min-height:22px; height:22px; }
+.selling-job { border-top:1px solid var(--line); margin-top:24px; padding-top:8px; }.selling-job button { margin:8px 8px 0 0; }
+.selling-result article { border-top:1px solid var(--line); padding:16px 0; }.selling-result article>div { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }.selling-result blockquote { margin:12px 0; padding-left:14px; border-left:3px solid var(--primary); }
+.selling-history { display:flex; width:100%; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; min-height:56px; padding:12px 0; border:0; border-bottom:1px solid var(--line); background:transparent; text-align:left; cursor:pointer; }.selling-history[aria-pressed=true] { color:var(--primary); font-weight:600; }
+.local-selling button { min-height:44px; white-space:normal; }
+@container (max-width:900px) { .selling-grid { grid-template-columns:1fr; gap:0; } }
+@container (max-width:600px) { .selling-panel { padding:16px; }.selling-panel input,.selling-panel select,.selling-panel textarea,.selling-context select { font-size:16px; }.selling-panel p { font-size:16px; } }

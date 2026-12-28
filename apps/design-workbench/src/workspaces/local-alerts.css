@@ -1,0 +1,10 @@
+.local-alerts .nr-card,.local-alerts .nr-plan,.local-alerts .na-evidence,.local-alerts details{min-width:0;overflow-wrap:anywhere}
+.local-alerts .na-events{display:grid;gap:10px;margin:16px 0}
+.local-alerts .na-events button{white-space:normal;text-align:left;justify-content:flex-start}
+.local-alerts .na-transition{border-left:3px solid var(--border,#dde3e8);padding:2px 0 12px 16px;margin:20px 0}
+.local-alerts .na-evidence article{padding:8px 12px;border:1px solid var(--border,#dde3e8);border-radius:8px;margin:10px 0}
+.local-alerts summary{cursor:pointer;padding:14px 0;line-height:1.6}
+.local-alerts input,.local-alerts select,.local-alerts textarea{font-size:16px;max-width:100%;min-height:44px}
+.local-alerts textarea{width:100%;min-height:96px}
+.local-alerts .na-evidence small{display:block;overflow-wrap:anywhere}
+@media(max-width:650px){.local-alerts .nd-toolbar>*{max-width:100%;min-width:0}.local-alerts .na-transition{padding-left:10px}.local-alerts .nr-plan{padding:12px}}

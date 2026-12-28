@@ -1,0 +1,1 @@
+.potential-runtime .sd-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.potential-runtime .sd-row pre{max-width:100%;line-height:1.65}@container(max-width:650px){.potential-runtime .sd-totals{grid-template-columns:1fr}.potential-runtime .sd-totals>div{grid-template-columns:1fr}.potential-runtime .sd-totals strong{white-space:nowrap}}

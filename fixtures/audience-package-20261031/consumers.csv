@@ -1,0 +1,5 @@
+consumer_id,region,age,interest
+SIM-A,华东,29,outdoor
+SIM-B,华东,40,outdoor
+SIM-C,欧洲,30,
+SIM-D,华东,,indoor

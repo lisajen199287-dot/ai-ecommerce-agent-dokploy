@@ -1,0 +1,1 @@
+export const metricCatalog={sales:{name:'已观测销量',unit:'件',basis:'UTC业务日观测件数，明确0保留；缺日不补0。',aggregate:'sum'},price:{name:'竞品价格',unit:'USD',basis:'每日公开价格的虚构观察，金额以美分保存；不是成交价。',aggregate:'latest'},stock:{name:'库存覆盖',unit:'天',basis:'虚构供应链估算，仅为本地口径示例。',aggregate:'latest'},themes:{name:'评论主题',unit:'篇',basis:'人工虚构主题计数，同文可跨主题，不能相加当独立评论总数。',aggregate:'categories'}} as const;

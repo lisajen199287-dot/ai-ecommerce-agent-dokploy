@@ -1,0 +1,170 @@
+{
+  "status": "structural_examples_not_business_approval",
+  "examples": [
+    {
+      "name": "卖点显式本地试算结构",
+      "schema": "marketing.schemas.json#/$defs/extractSellingPointsInput",
+      "valid": true,
+      "value": {
+        "product_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "details_artifact": null,
+        "product_url": "https://example.invalid/products/example",
+        "model_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "calculation_mode": "evaluation",
+        "purpose": "analytics"
+      }
+    },
+    {
+      "name": "卖点原广告业务结构仍可解析但不证明许可",
+      "schema": "marketing.schemas.json#/$defs/extractSellingPointsInput",
+      "valid": true,
+      "value": {
+        "product_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "details_artifact": null,
+        "product_url": "https://example.invalid/products/example",
+        "model_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "name": "卖点业务上下文结构并非运行许可",
+      "schema": "marketing.schemas.json#/$defs/extractSellingPointsInput",
+      "valid": true,
+      "value": {
+        "product_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "details_artifact": null,
+        "product_url": "https://example.invalid/products/example",
+        "model_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "calculation_mode": "business",
+        "purpose": "advertising"
+      }
+    },
+    {
+      "name": "卖点仅purpose不能切换用途",
+      "schema": "marketing.schemas.json#/$defs/extractSellingPointsInput",
+      "valid": false,
+      "value": {
+        "product_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "details_artifact": null,
+        "product_url": "https://example.invalid/products/example",
+        "model_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "purpose": "analytics"
+      }
+    },
+    {
+      "name": "卖点仅模式不完整",
+      "schema": "marketing.schemas.json#/$defs/extractSellingPointsInput",
+      "valid": false,
+      "value": {
+        "product_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "details_artifact": null,
+        "product_url": "https://example.invalid/products/example",
+        "model_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "calculation_mode": "evaluation"
+      }
+    },
+    {
+      "name": "卖点调用者不能提交审核通过",
+      "schema": "marketing.schemas.json#/$defs/extractSellingPointsInput",
+      "valid": false,
+      "value": {
+        "product_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "details_artifact": null,
+        "product_url": "https://example.invalid/products/example",
+        "model_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "calculation_mode": "evaluation",
+        "purpose": "analytics",
+        "approved": true
+      }
+    },
+    {
+      "name": "卖点推理不能声明训练",
+      "schema": "marketing.schemas.json#/$defs/extractSellingPointsInput",
+      "valid": false,
+      "value": {
+        "product_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "details_artifact": null,
+        "product_url": "https://example.invalid/products/example",
+        "model_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "calculation_mode": "evaluation",
+        "purpose": "model_training"
+      }
+    },
+    {
+      "name": "卖点两种详情同时为空",
+      "schema": "marketing.schemas.json#/$defs/extractSellingPointsInput",
+      "valid": false,
+      "value": {
+        "product_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "details_artifact": null,
+        "product_url": null,
+        "model_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "calculation_mode": "evaluation",
+        "purpose": "analytics"
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "DetailsInput": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "confirmed_public_or_fictional": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text",
+        "confirmed_public_or_fictional"
+      ],
+      "additionalProperties": false
+    },
+    "ProductInput": {
+      "type": "object",
+      "properties": {
+        "source_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "title_field": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "details_field": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "url_field": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "source_version",
+        "record_id",
+        "title_field",
+        "details_field",
+        "url_field"
+      ],
+      "additionalProperties": false
+    },
+    "ProductUrlInput": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "confirmed_public_or_fictional": {
+          "type": "boolean"
+        },
+        "expected_version": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "url",
+        "confirmed_public_or_fictional",
+        "expected_version"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

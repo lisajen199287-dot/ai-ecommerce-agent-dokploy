@@ -1,0 +1,43 @@
+.attr .attr-input { padding-block:16px; }
+.attr .attr-input .mp-inline { gap:18px; }
+.attr .attr-input details { margin-top:6px; color:var(--muted); font-size:13px; }
+.attr .attr-input summary { width:fit-content; cursor:pointer; color:var(--primary); }
+.attr .attr-input details[open] p { margin-top:6px; max-width:80ch; }
+.attr .attr-input .mp-error { margin-bottom:0; }
+.attr .attr-results .attr-source { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:7px; }
+.attr-source span { font-size:12px; background:#fff3db; color:#835005; padding:2px 8px; border-radius:5px; }
+.attr-source b { color:var(--primary); font-weight:550; }
+.attr-switch { display:flex; border-radius:9px; padding:3px; background:#eff3f7; }
+.attr-switch button { background:transparent; padding:6px 17px; color:var(--muted); font-size:13px; font-weight:550; }
+.attr-switch button[aria-pressed=true] { background:white; box-shadow:0 1px 4px #19344922; color:var(--primary); }
+.attr-scroll { margin-top:16px; overflow:auto; border:1px solid var(--line); border-radius:10px; }
+.attr table { width:100%; border-spacing:0; text-align:left; table-layout:fixed; font-size:14px; }
+.attr :is(td,th) { padding:15px 18px; vertical-align:middle; overflow-wrap:anywhere; }
+.attr thead th { background:#f4f7fa; font-weight:600; }
+.attr th small,.attr-value span { font-weight:400; color:var(--muted); font-size:12px; }
+.attr th small { display:block; margin-top:3px; }
+.attr tbody :is(th,td) { border-top:1px solid var(--line); }
+.attr tbody th { font-weight:550; }
+.attr tbody tr:hover { background:#f7fbfa; }
+.attr-value { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; font-variant-numeric:tabular-nums; gap:0 6px; }
+.attr-value b { font-weight:600; }
+.attr-bar { margin-top:6px; height:5px; border-radius:4px; background:#edf1f5; }
+.attr-bar i { display:block; height:100%; background:#19887b; border-radius:inherit; }
+.attr .attr-results .attr-note { margin-top:13px; font-size:12px; }
+@container member (max-width:800px) {
+  .attr :is(td,th) { padding:12px 10px; }
+  .attr table { font-size:13px; }
+}
+@container member (max-width:580px) {
+  .attr .attr-input .mp-inline { justify-content:space-between; width:100%; }
+  .attr .attr-results .mp-between { gap:12px; }
+  .attr-switch { width:100%; }
+  .attr-switch button { flex:1; }
+  .attr :is(td,th) { padding:11px 5px; }
+  .attr thead th { vertical-align:top; }
+  .attr tbody th { font-size:12px; }
+  .attr-value { flex-direction:column; }
+  .attr th small { font-size:11px; }
+  .attr thead th:first-child small { display:none; }
+  .attr .attr-source { row-gap:3px; }
+}

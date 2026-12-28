@@ -1,0 +1,89 @@
+{
+  "status": "proposed_definitions_pending_business_confirmation",
+  "metrics": [
+    {
+      "key": "net_paid_revenue",
+      "name": "已支付净收入",
+      "formula": "按已确认订单行金额扣除纳入窗口的退款；草稿、未支付和取消交易不计收入。",
+      "edge_case": "退款采用事件窗口还是原订单回溯口径待确认。",
+      "unit": "currency"
+    },
+    {
+      "key": "profit",
+      "name": "情景利润",
+      "formula": "售价-采购-物流-投放-税费-平台费-其他已约定成本；平台费按规则版本舍入。",
+      "edge_case": "成本缺失不能当0；币种一致，其他成本范围及舍入待确认。",
+      "unit": "currency"
+    },
+    {
+      "key": "profit_margin",
+      "name": "情景利润率",
+      "formula": "情景利润/售价。",
+      "edge_case": "售价0则null，允许负利润率。",
+      "unit": "ratio"
+    },
+    {
+      "key": "roas",
+      "name": "广告支出回报",
+      "formula": "同币种归因收入/广告花费。",
+      "edge_case": "花费0或来源不完整则null；归因、退款与窗口口径待确认。",
+      "unit": "ratio"
+    },
+    {
+      "key": "conversion_rate",
+      "name": "转化率",
+      "formula": "确认转化数/确认口径下的可归因点击数。",
+      "edge_case": "点击分母0则null；一次点击多次转化是否计入待确认。",
+      "unit": "ratio"
+    },
+    {
+      "key": "first_response_seconds",
+      "name": "首响应时长",
+      "formula": "首条合格公开回复时间-首条待处理消费者消息时间。",
+      "edge_case": "未回复保留未完成/未知；草稿和内部备注不计已回复；机器人/人工分开。",
+      "unit": "seconds"
+    },
+    {
+      "key": "resolution_rate",
+      "name": "解决率",
+      "formula": "确认解决的会话数/对应统计队列的有效会话数。",
+      "edge_case": "队列进入/解决窗口及重开处理待确认；分母0则null。",
+      "unit": "ratio"
+    },
+    {
+      "key": "csat",
+      "name": "满意度",
+      "formula": "正面反馈数/(正面+负面反馈数)。",
+      "edge_case": "未评价排除；样本为空则null，不把人工评价冒充消费者反馈。",
+      "unit": "ratio"
+    },
+    {
+      "key": "handoff_precision",
+      "name": "转接准确率",
+      "formula": "确认应转接且实际转接的样本数/已转接的确认评测样本数。",
+      "edge_case": "需要独立标注；无标注不输出有效准确率。",
+      "unit": "ratio"
+    },
+    {
+      "key": "collaborative_resolution_rate",
+      "name": "接管后解决率",
+      "formula": "已确认人工接管后解决的会话数/已确认接管的有效会话数。",
+      "edge_case": "转接请求或失败不能当接管完成；分母0则null。",
+      "unit": "ratio"
+    },
+    {
+      "key": "forecast_mae",
+      "name": "预测平均绝对误差",
+      "formula": "留出集平均绝对误差，时间切分固定。",
+      "edge_case": "留出为空则null，不能把训练误差充当留出误差。",
+      "unit": "score"
+    },
+    {
+      "key": "forecast_wmape",
+      "name": "预测加权绝对百分比误差",
+      "formula": "sum(abs(实际-预测))/sum(abs(实际))。",
+      "edge_case": "真实值绝对和为0则null，历史不足或模型失败单独列示。",
+      "unit": "ratio"
+    }
+  ]
+}

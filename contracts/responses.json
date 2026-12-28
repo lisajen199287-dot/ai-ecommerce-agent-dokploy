@@ -1,0 +1,31 @@
+{
+  "Problem": {
+    "description": "结构化错误；根据code及retry处理，保留当前输入。",
+    "content": {
+      "application/problem+json": {
+        "schema": {
+          "$ref": "common.schema.json#/$defs/Problem"
+        }
+      }
+    }
+  },
+  "RetryableProblem": {
+    "description": "结构化错误；根据code及retry处理，保留当前输入。",
+    "content": {
+      "application/problem+json": {
+        "schema": {
+          "$ref": "common.schema.json#/$defs/Problem"
+        }
+      }
+    },
+    "headers": {
+      "Retry-After": {
+        "description": "等待秒数",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

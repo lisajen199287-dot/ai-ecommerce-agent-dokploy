@@ -1,0 +1,2027 @@
+{
+  "status": "fictional_schema_examples_not_vendor_evidence",
+  "examples": [
+    {
+      "name": "人工意图有独立来源且不伪造模型",
+      "schema": "common.schema.json#/$defs/ConversationIntentState",
+      "valid": true,
+      "value": {
+        "labels": [
+          "consultation"
+        ],
+        "source": "operator_review",
+        "model_version": null,
+        "classification_version": null,
+        "trigger_message_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "current": true,
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "field": "text",
+            "position": {
+              "start": 0,
+              "end": 8,
+              "offset_unit": "utf16_code_unit"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "人工意图不能标模型版本",
+      "schema": "common.schema.json#/$defs/ConversationIntentState",
+      "valid": false,
+      "value": {
+        "labels": [
+          "consultation"
+        ],
+        "source": "operator_review",
+        "model_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "classification_version": null,
+        "trigger_message_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "current": true,
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "field": "text",
+            "position": {
+              "start": 0,
+              "end": 8,
+              "offset_unit": "utf16_code_unit"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "未知不能混同已知意图",
+      "schema": "common.schema.json#/$defs/ConversationIntentState",
+      "valid": false,
+      "value": {
+        "labels": [
+          "unknown",
+          "purchase"
+        ],
+        "source": "operator_review",
+        "model_version": null,
+        "classification_version": null,
+        "trigger_message_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "current": true,
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "field": "text",
+            "position": {
+              "start": 0,
+              "end": 8,
+              "offset_unit": "utf16_code_unit"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "未知标签来源不能冒充判断",
+      "schema": "common.schema.json#/$defs/ConversationIntentState",
+      "valid": false,
+      "value": {
+        "labels": [
+          "consultation"
+        ],
+        "source": "vendor_approved",
+        "model_version": null,
+        "classification_version": null,
+        "trigger_message_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "current": true,
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "field": "text",
+            "position": {
+              "start": 0,
+              "end": 8,
+              "offset_unit": "utf16_code_unit"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "模型意图保留模型和分类版本",
+      "schema": "common.schema.json#/$defs/ConversationIntentState",
+      "valid": true,
+      "value": {
+        "labels": [
+          "consultation"
+        ],
+        "source": "model_output",
+        "model_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "classification_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "trigger_message_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "current": true,
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "field": "text",
+            "position": {
+              "start": 0,
+              "end": 8,
+              "offset_unit": "utf16_code_unit"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "模型意图不能缺失分类依据",
+      "schema": "common.schema.json#/$defs/ConversationIntentState",
+      "valid": false,
+      "value": {
+        "labels": [
+          "consultation"
+        ],
+        "source": "model_output",
+        "model_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "classification_version": null,
+        "trigger_message_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "current": true,
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "field": "text",
+            "position": {
+              "start": 0,
+              "end": 8,
+              "offset_unit": "utf16_code_unit"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "结束会话即使仍归助手也保持冻结",
+      "schema": "common.schema.json#/$defs/Conversation",
+      "valid": true,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "workspace_id": "00000000-0000-4000-8000-000000000004",
+        "connection_id": "00000000-0000-4000-8000-000000000005",
+        "consumer_id": "00000000-0000-4000-8000-000000000006",
+        "lifecycle": "closed",
+        "ownership": "assistant",
+        "assistant_frozen": true,
+        "messages": [],
+        "provenance": {
+          "inputs": [
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            }
+          ],
+          "as_of": "2026-10-29T12:00:00Z",
+          "rule_version": null,
+          "model_version": null,
+          "gaps": []
+        },
+        "topic": "订单咨询",
+        "intent_state": null,
+        "latest_transition": null
+      }
+    },
+    {
+      "name": "已结束会话不能继续起草",
+      "schema": "common.schema.json#/$defs/Conversation",
+      "valid": false,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "workspace_id": "00000000-0000-4000-8000-000000000004",
+        "connection_id": "00000000-0000-4000-8000-000000000005",
+        "consumer_id": "00000000-0000-4000-8000-000000000006",
+        "lifecycle": "closed",
+        "ownership": "assistant",
+        "assistant_frozen": false,
+        "messages": [],
+        "provenance": {
+          "inputs": [
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            }
+          ],
+          "as_of": "2026-10-29T12:00:00Z",
+          "rule_version": null,
+          "model_version": null,
+          "gaps": []
+        },
+        "topic": "订单咨询",
+        "intent_state": null,
+        "latest_transition": null
+      }
+    },
+    {
+      "name": "resolved不再混同待结束",
+      "schema": "common.schema.json#/$defs/Conversation",
+      "valid": false,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "workspace_id": "00000000-0000-4000-8000-000000000004",
+        "connection_id": "00000000-0000-4000-8000-000000000005",
+        "consumer_id": "00000000-0000-4000-8000-000000000006",
+        "lifecycle": "resolved",
+        "ownership": "assistant",
+        "assistant_frozen": true,
+        "messages": [],
+        "provenance": {
+          "inputs": [
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            }
+          ],
+          "as_of": "2026-10-29T12:00:00Z",
+          "rule_version": null,
+          "model_version": null,
+          "gaps": []
+        },
+        "topic": "订单咨询",
+        "intent_state": null,
+        "latest_transition": null
+      }
+    },
+    {
+      "name": "状态轨迹保留未知源时间及人工意图前后值",
+      "schema": "common.schema.json#/$defs/ConversationTransition",
+      "valid": true,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "conversation_id": "00000000-0000-4000-8000-000000000006",
+        "previous_conversation_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "conversation_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "command": "update_topic",
+        "previous_lifecycle": "active",
+        "next_lifecycle": "active",
+        "previous_topic": "订单查询",
+        "next_topic": "购买咨询",
+        "previous_intent": null,
+        "next_intent": {
+          "labels": [
+            "consultation"
+          ],
+          "source": "operator_review",
+          "model_version": null,
+          "classification_version": null,
+          "trigger_message_ids": [
+            "00000000-0000-4000-8000-000000000006"
+          ],
+          "current": true,
+          "evidence": [
+            {
+              "source": {
+                "id": "00000000-0000-4000-8000-000000000002",
+                "version": {
+                  "id": "00000000-0000-4000-8000-000000000001",
+                  "revision": 1,
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                },
+                "origin": "vendor_sample",
+                "evidence_type": "web_observation",
+                "external": null,
+                "observed_at": "2026-10-29T12:00:00Z",
+                "retention": "ephemeral_only",
+                "policy_ref": null
+              },
+              "field": "text",
+              "position": {
+                "start": 0,
+                "end": 8,
+                "offset_unit": "utf16_code_unit"
+              }
+            }
+          ]
+        },
+        "trigger_message_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "source": "operator_review",
+        "actor_id": "demo-operator",
+        "recorded_at": "2026-10-30T00:00:00Z",
+        "source_occurred_at": {
+          "state": "unknown",
+          "value": null,
+          "reason": "来源未提供该时间"
+        },
+        "reason": "人工核对最新原话后调整主题",
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "field": "text",
+            "position": {
+              "start": 0,
+              "end": 8,
+              "offset_unit": "utf16_code_unit"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "start合法转换保留版本",
+      "schema": "common.schema.json#/$defs/ConversationTransition",
+      "valid": true,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "conversation_id": "00000000-0000-4000-8000-000000000006",
+        "previous_conversation_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "conversation_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "command": "start",
+        "previous_lifecycle": "new",
+        "next_lifecycle": "active",
+        "previous_topic": "订单查询",
+        "next_topic": "购买咨询",
+        "previous_intent": null,
+        "next_intent": {
+          "labels": [
+            "consultation"
+          ],
+          "source": "operator_review",
+          "model_version": null,
+          "classification_version": null,
+          "trigger_message_ids": [
+            "00000000-0000-4000-8000-000000000006"
+          ],
+          "current": true,
+          "evidence": [
+            {
+              "source": {
+                "id": "00000000-0000-4000-8000-000000000002",
+                "version": {
+                  "id": "00000000-0000-4000-8000-000000000001",
+                  "revision": 1,
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                },
+                "origin": "vendor_sample",
+                "evidence_type": "web_observation",
+                "external": null,
+                "observed_at": "2026-10-29T12:00:00Z",
+                "retention": "ephemeral_only",
+                "policy_ref": null
+              },
+              "field": "text",
+              "position": {
+                "start": 0,
+                "end": 8,
+                "offset_unit": "utf16_code_unit"
+              }
+            }
+          ]
+        },
+        "trigger_message_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "source": "operator_review",
+        "actor_id": "demo-operator",
+        "recorded_at": "2026-10-30T00:00:00Z",
+        "source_occurred_at": {
+          "state": "unknown",
+          "value": null,
+          "reason": "来源未提供该时间"
+        },
+        "reason": "人工核对最新原话后调整主题",
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "field": "text",
+            "position": {
+              "start": 0,
+              "end": 8,
+              "offset_unit": "utf16_code_unit"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "resolve合法转换保留版本",
+      "schema": "common.schema.json#/$defs/ConversationTransition",
+      "valid": true,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "conversation_id": "00000000-0000-4000-8000-000000000006",
+        "previous_conversation_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "conversation_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "command": "resolve",
+        "previous_lifecycle": "active",
+        "next_lifecycle": "closing",
+        "previous_topic": "订单查询",
+        "next_topic": "购买咨询",
+        "previous_intent": null,
+        "next_intent": {
+          "labels": [
+            "consultation"
+          ],
+          "source": "operator_review",
+          "model_version": null,
+          "classification_version": null,
+          "trigger_message_ids": [
+            "00000000-0000-4000-8000-000000000006"
+          ],
+          "current": true,
+          "evidence": [
+            {
+              "source": {
+                "id": "00000000-0000-4000-8000-000000000002",
+                "version": {
+                  "id": "00000000-0000-4000-8000-000000000001",
+                  "revision": 1,
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                },
+                "origin": "vendor_sample",
+                "evidence_type": "web_observation",
+                "external": null,
+                "observed_at": "2026-10-29T12:00:00Z",
+                "retention": "ephemeral_only",
+                "policy_ref": null
+              },
+              "field": "text",
+              "position": {
+                "start": 0,
+                "end": 8,
+                "offset_unit": "utf16_code_unit"
+              }
+            }
+          ]
+        },
+        "trigger_message_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "source": "operator_review",
+        "actor_id": "demo-operator",
+        "recorded_at": "2026-10-30T00:00:00Z",
+        "source_occurred_at": {
+          "state": "unknown",
+          "value": null,
+          "reason": "来源未提供该时间"
+        },
+        "reason": "人工核对最新原话后调整主题",
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "field": "text",
+            "position": {
+              "start": 0,
+              "end": 8,
+              "offset_unit": "utf16_code_unit"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "close合法转换保留版本",
+      "schema": "common.schema.json#/$defs/ConversationTransition",
+      "valid": true,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "conversation_id": "00000000-0000-4000-8000-000000000006",
+        "previous_conversation_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "conversation_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "command": "close",
+        "previous_lifecycle": "closing",
+        "next_lifecycle": "closed",
+        "previous_topic": "订单查询",
+        "next_topic": "购买咨询",
+        "previous_intent": null,
+        "next_intent": {
+          "labels": [
+            "consultation"
+          ],
+          "source": "operator_review",
+          "model_version": null,
+          "classification_version": null,
+          "trigger_message_ids": [
+            "00000000-0000-4000-8000-000000000006"
+          ],
+          "current": true,
+          "evidence": [
+            {
+              "source": {
+                "id": "00000000-0000-4000-8000-000000000002",
+                "version": {
+                  "id": "00000000-0000-4000-8000-000000000001",
+                  "revision": 1,
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                },
+                "origin": "vendor_sample",
+                "evidence_type": "web_observation",
+                "external": null,
+                "observed_at": "2026-10-29T12:00:00Z",
+                "retention": "ephemeral_only",
+                "policy_ref": null
+              },
+              "field": "text",
+              "position": {
+                "start": 0,
+                "end": 8,
+                "offset_unit": "utf16_code_unit"
+              }
+            }
+          ]
+        },
+        "trigger_message_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "source": "operator_review",
+        "actor_id": "demo-operator",
+        "recorded_at": "2026-10-30T00:00:00Z",
+        "source_occurred_at": {
+          "state": "unknown",
+          "value": null,
+          "reason": "来源未提供该时间"
+        },
+        "reason": "人工核对最新原话后调整主题",
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "field": "text",
+            "position": {
+              "start": 0,
+              "end": 8,
+              "offset_unit": "utf16_code_unit"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "reopen合法转换保留版本",
+      "schema": "common.schema.json#/$defs/ConversationTransition",
+      "valid": true,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "conversation_id": "00000000-0000-4000-8000-000000000006",
+        "previous_conversation_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "conversation_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "command": "reopen",
+        "previous_lifecycle": "closed",
+        "next_lifecycle": "active",
+        "previous_topic": "订单查询",
+        "next_topic": "购买咨询",
+        "previous_intent": null,
+        "next_intent": {
+          "labels": [
+            "consultation"
+          ],
+          "source": "operator_review",
+          "model_version": null,
+          "classification_version": null,
+          "trigger_message_ids": [
+            "00000000-0000-4000-8000-000000000006"
+          ],
+          "current": true,
+          "evidence": [
+            {
+              "source": {
+                "id": "00000000-0000-4000-8000-000000000002",
+                "version": {
+                  "id": "00000000-0000-4000-8000-000000000001",
+                  "revision": 1,
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                },
+                "origin": "vendor_sample",
+                "evidence_type": "web_observation",
+                "external": null,
+                "observed_at": "2026-10-29T12:00:00Z",
+                "retention": "ephemeral_only",
+                "policy_ref": null
+              },
+              "field": "text",
+              "position": {
+                "start": 0,
+                "end": 8,
+                "offset_unit": "utf16_code_unit"
+              }
+            }
+          ]
+        },
+        "trigger_message_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "source": "operator_review",
+        "actor_id": "demo-operator",
+        "recorded_at": "2026-10-30T00:00:00Z",
+        "source_occurred_at": {
+          "state": "unknown",
+          "value": null,
+          "reason": "来源未提供该时间"
+        },
+        "reason": "人工核对最新原话后调整主题",
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "field": "text",
+            "position": {
+              "start": 0,
+              "end": 8,
+              "offset_unit": "utf16_code_unit"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "不能从开始阶段直接关闭",
+      "schema": "common.schema.json#/$defs/ConversationTransition",
+      "valid": false,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "conversation_id": "00000000-0000-4000-8000-000000000006",
+        "previous_conversation_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "conversation_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "command": "close",
+        "previous_lifecycle": "new",
+        "next_lifecycle": "closed",
+        "previous_topic": "订单查询",
+        "next_topic": "购买咨询",
+        "previous_intent": null,
+        "next_intent": {
+          "labels": [
+            "consultation"
+          ],
+          "source": "operator_review",
+          "model_version": null,
+          "classification_version": null,
+          "trigger_message_ids": [
+            "00000000-0000-4000-8000-000000000006"
+          ],
+          "current": true,
+          "evidence": [
+            {
+              "source": {
+                "id": "00000000-0000-4000-8000-000000000002",
+                "version": {
+                  "id": "00000000-0000-4000-8000-000000000001",
+                  "revision": 1,
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                },
+                "origin": "vendor_sample",
+                "evidence_type": "web_observation",
+                "external": null,
+                "observed_at": "2026-10-29T12:00:00Z",
+                "retention": "ephemeral_only",
+                "policy_ref": null
+              },
+              "field": "text",
+              "position": {
+                "start": 0,
+                "end": 8,
+                "offset_unit": "utf16_code_unit"
+              }
+            }
+          ]
+        },
+        "trigger_message_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "source": "operator_review",
+        "actor_id": "demo-operator",
+        "recorded_at": "2026-10-30T00:00:00Z",
+        "source_occurred_at": {
+          "state": "unknown",
+          "value": null,
+          "reason": "来源未提供该时间"
+        },
+        "reason": "人工核对最新原话后调整主题",
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "field": "text",
+            "position": {
+              "start": 0,
+              "end": 8,
+              "offset_unit": "utf16_code_unit"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "不能用HHmm替代来源时间状态",
+      "schema": "common.schema.json#/$defs/ConversationTransition",
+      "valid": false,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "conversation_id": "00000000-0000-4000-8000-000000000006",
+        "previous_conversation_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "conversation_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "command": "update_topic",
+        "previous_lifecycle": "active",
+        "next_lifecycle": "active",
+        "previous_topic": "订单查询",
+        "next_topic": "购买咨询",
+        "previous_intent": null,
+        "next_intent": {
+          "labels": [
+            "consultation"
+          ],
+          "source": "operator_review",
+          "model_version": null,
+          "classification_version": null,
+          "trigger_message_ids": [
+            "00000000-0000-4000-8000-000000000006"
+          ],
+          "current": true,
+          "evidence": [
+            {
+              "source": {
+                "id": "00000000-0000-4000-8000-000000000002",
+                "version": {
+                  "id": "00000000-0000-4000-8000-000000000001",
+                  "revision": 1,
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                },
+                "origin": "vendor_sample",
+                "evidence_type": "web_observation",
+                "external": null,
+                "observed_at": "2026-10-29T12:00:00Z",
+                "retention": "ephemeral_only",
+                "policy_ref": null
+              },
+              "field": "text",
+              "position": {
+                "start": 0,
+                "end": 8,
+                "offset_unit": "utf16_code_unit"
+              }
+            }
+          ]
+        },
+        "trigger_message_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "source": "operator_review",
+        "actor_id": "demo-operator",
+        "recorded_at": "2026-10-30T00:00:00Z",
+        "source_occurred_at": "08:30",
+        "reason": "人工核对最新原话后调整主题",
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "field": "text",
+            "position": {
+              "start": 0,
+              "end": 8,
+              "offset_unit": "utf16_code_unit"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "状态命令可提交人工意图判断而非自授模型权限",
+      "schema": "support.schemas.json#/$defs/transitionConversationInput",
+      "valid": true,
+      "value": {
+        "expected_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "command": "update_topic",
+        "trigger_message_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "reason": "人工核对并调整意图",
+        "intent_update": {
+          "mode": "operator_review",
+          "labels": [
+            "purchase"
+          ]
+        }
+      }
+    },
+    {
+      "name": "改主题命令必须有主题或意图输入",
+      "schema": "support.schemas.json#/$defs/transitionConversationInput",
+      "valid": false,
+      "value": {
+        "expected_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "command": "update_topic",
+        "trigger_message_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "reason": "人工核对并调整意图"
+      }
+    },
+    {
+      "name": "结束命令不能同时改写意图",
+      "schema": "support.schemas.json#/$defs/transitionConversationInput",
+      "valid": false,
+      "value": {
+        "expected_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "command": "close",
+        "trigger_message_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "reason": "人工核对并调整意图",
+        "intent_update": {
+          "mode": "operator_review",
+          "labels": [
+            "purchase"
+          ]
+        }
+      }
+    },
+    {
+      "name": "命令不能自报actor身份",
+      "schema": "support.schemas.json#/$defs/transitionConversationInput",
+      "valid": false,
+      "value": {
+        "expected_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "command": "update_topic",
+        "trigger_message_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "reason": "人工核对并调整意图",
+        "intent_update": {
+          "mode": "operator_review",
+          "labels": [
+            "purchase"
+          ]
+        },
+        "actor_id": "someone-else"
+      }
+    },
+    {
+      "name": "可引用已保存分类版本供服务端核对",
+      "schema": "support.schemas.json#/$defs/transitionConversationInput",
+      "valid": true,
+      "value": {
+        "expected_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "command": "update_topic",
+        "trigger_message_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "reason": "人工核对并调整意图",
+        "intent_update": {
+          "mode": "use_classification",
+          "classification_version": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      }
+    },
+    {
+      "name": "triggered风险变化有独立前后状态",
+      "schema": "common.schema.json#/$defs/RiskEventChange",
+      "valid": true,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "event_id": "00000000-0000-4000-8000-000000000006",
+        "previous_event_version": null,
+        "event_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "kind": "triggered",
+        "previous_status": null,
+        "next_status": "active",
+        "monitor_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "source_record_id": "notice-001",
+            "revision": "rev-1",
+            "quote": "Port restriction begins next week.",
+            "source_status": "active",
+            "published_at": {
+              "state": "known",
+              "value": "2026-10-29T12:00:00Z"
+            },
+            "collected_at": {
+              "state": "unknown",
+              "value": null,
+              "reason": "来源未提供该时间"
+            },
+            "impact_start": {
+              "state": "unknown",
+              "value": null,
+              "reason": "来源未提供该时间"
+            }
+          }
+        ],
+        "reason": "资讯命中航线条件",
+        "recorded_at": "2026-10-30T00:00:00Z",
+        "notification_proposal_ids": []
+      }
+    },
+    {
+      "name": "updated风险变化有独立前后状态",
+      "schema": "common.schema.json#/$defs/RiskEventChange",
+      "valid": true,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "event_id": "00000000-0000-4000-8000-000000000006",
+        "previous_event_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "event_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "kind": "updated",
+        "previous_status": "active",
+        "next_status": "active",
+        "monitor_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "source_record_id": "notice-001",
+            "revision": "rev-1",
+            "quote": "Port restriction begins next week.",
+            "source_status": "active",
+            "published_at": {
+              "state": "known",
+              "value": "2026-10-29T12:00:00Z"
+            },
+            "collected_at": {
+              "state": "unknown",
+              "value": null,
+              "reason": "来源未提供该时间"
+            },
+            "impact_start": {
+              "state": "unknown",
+              "value": null,
+              "reason": "来源未提供该时间"
+            }
+          }
+        ],
+        "reason": "资讯命中航线条件",
+        "recorded_at": "2026-10-30T00:00:00Z",
+        "notification_proposal_ids": []
+      }
+    },
+    {
+      "name": "cleared风险变化有独立前后状态",
+      "schema": "common.schema.json#/$defs/RiskEventChange",
+      "valid": true,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "event_id": "00000000-0000-4000-8000-000000000006",
+        "previous_event_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "event_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "kind": "cleared",
+        "previous_status": "active",
+        "next_status": "cleared",
+        "monitor_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "source_record_id": "notice-001",
+            "revision": "rev-1",
+            "quote": "Port restriction begins next week.",
+            "source_status": "cleared",
+            "published_at": {
+              "state": "known",
+              "value": "2026-10-29T12:00:00Z"
+            },
+            "collected_at": {
+              "state": "unknown",
+              "value": null,
+              "reason": "来源未提供该时间"
+            },
+            "impact_start": {
+              "state": "unknown",
+              "value": null,
+              "reason": "来源未提供该时间"
+            }
+          }
+        ],
+        "reason": "资讯命中航线条件",
+        "recorded_at": "2026-10-30T00:00:00Z",
+        "notification_proposal_ids": []
+      }
+    },
+    {
+      "name": "reopened风险变化有独立前后状态",
+      "schema": "common.schema.json#/$defs/RiskEventChange",
+      "valid": true,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "event_id": "00000000-0000-4000-8000-000000000006",
+        "previous_event_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "event_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "kind": "reopened",
+        "previous_status": "cleared",
+        "next_status": "active",
+        "monitor_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "source_record_id": "notice-001",
+            "revision": "rev-1",
+            "quote": "Port restriction begins next week.",
+            "source_status": "active",
+            "published_at": {
+              "state": "known",
+              "value": "2026-10-29T12:00:00Z"
+            },
+            "collected_at": {
+              "state": "unknown",
+              "value": null,
+              "reason": "来源未提供该时间"
+            },
+            "impact_start": {
+              "state": "unknown",
+              "value": null,
+              "reason": "来源未提供该时间"
+            }
+          }
+        ],
+        "reason": "资讯命中航线条件",
+        "recorded_at": "2026-10-30T00:00:00Z",
+        "notification_proposal_ids": []
+      }
+    },
+    {
+      "name": "解除变化不能留下仍活跃的投影",
+      "schema": "common.schema.json#/$defs/RiskEventChange",
+      "valid": false,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "event_id": "00000000-0000-4000-8000-000000000006",
+        "previous_event_version": null,
+        "event_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "kind": "cleared",
+        "previous_status": "active",
+        "next_status": "active",
+        "monitor_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "source_record_id": "notice-001",
+            "revision": "rev-1",
+            "quote": "Port restriction begins next week.",
+            "source_status": "active",
+            "published_at": {
+              "state": "known",
+              "value": "2026-10-29T12:00:00Z"
+            },
+            "collected_at": {
+              "state": "unknown",
+              "value": null,
+              "reason": "来源未提供该时间"
+            },
+            "impact_start": {
+              "state": "unknown",
+              "value": null,
+              "reason": "来源未提供该时间"
+            }
+          }
+        ],
+        "reason": "资讯命中航线条件",
+        "recorded_at": "2026-10-30T00:00:00Z",
+        "notification_proposal_ids": []
+      }
+    },
+    {
+      "name": "变化必须带通知提案关联字段，即使当前为空",
+      "schema": "common.schema.json#/$defs/RiskEventChange",
+      "valid": false,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "event_id": "00000000-0000-4000-8000-000000000006",
+        "previous_event_version": null,
+        "event_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "kind": "triggered",
+        "previous_status": null,
+        "next_status": "active",
+        "monitor_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "source_record_id": "notice-001",
+            "revision": "rev-1",
+            "quote": "Port restriction begins next week.",
+            "source_status": "active",
+            "published_at": {
+              "state": "known",
+              "value": "2026-10-29T12:00:00Z"
+            },
+            "collected_at": {
+              "state": "unknown",
+              "value": null,
+              "reason": "来源未提供该时间"
+            },
+            "impact_start": {
+              "state": "unknown",
+              "value": null,
+              "reason": "来源未提供该时间"
+            }
+          }
+        ],
+        "reason": "资讯命中航线条件",
+        "recorded_at": "2026-10-30T00:00:00Z"
+      }
+    },
+    {
+      "name": "人工核对风险后仍保持活跃，不伪造解除",
+      "schema": "common.schema.json#/$defs/RiskEvent",
+      "valid": true,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "workspace_id": "00000000-0000-4000-8000-000000000004",
+        "incident_key": "route:demo-port:notice-001",
+        "status": "active",
+        "severity": "high",
+        "destination": "US",
+        "route": "demo port route",
+        "risk_type": "port_restriction",
+        "monitor_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "latest_change": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "source_record_id": "notice-001",
+            "revision": "rev-1",
+            "quote": "Port restriction begins next week.",
+            "source_status": "active",
+            "published_at": {
+              "state": "known",
+              "value": "2026-10-29T12:00:00Z"
+            },
+            "collected_at": {
+              "state": "unknown",
+              "value": null,
+              "reason": "来源未提供该时间"
+            },
+            "impact_start": {
+              "state": "unknown",
+              "value": null,
+              "reason": "来源未提供该时间"
+            }
+          }
+        ],
+        "notification_proposal_ids": [],
+        "acknowledgement": {
+          "actor_id": "demo-operator",
+          "event_version": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "recorded_at": "2026-10-30T00:00:00Z",
+          "reason": "已核对原资讯，风险仍活跃"
+        },
+        "provenance": {
+          "inputs": [
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            }
+          ],
+          "as_of": "2026-10-29T12:00:00Z",
+          "rule_version": null,
+          "model_version": null,
+          "gaps": []
+        }
+      }
+    },
+    {
+      "name": "unknown采集不伪装成事件解除状态",
+      "schema": "common.schema.json#/$defs/RiskEvent",
+      "valid": false,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "workspace_id": "00000000-0000-4000-8000-000000000004",
+        "incident_key": "route:demo-port:notice-001",
+        "status": "unknown",
+        "severity": "high",
+        "destination": "US",
+        "route": "demo port route",
+        "risk_type": "port_restriction",
+        "monitor_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "latest_change": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "source_record_id": "notice-001",
+            "revision": "rev-1",
+            "quote": "Port restriction begins next week.",
+            "source_status": "active",
+            "published_at": {
+              "state": "known",
+              "value": "2026-10-29T12:00:00Z"
+            },
+            "collected_at": {
+              "state": "unknown",
+              "value": null,
+              "reason": "来源未提供该时间"
+            },
+            "impact_start": {
+              "state": "unknown",
+              "value": null,
+              "reason": "来源未提供该时间"
+            }
+          }
+        ],
+        "notification_proposal_ids": [],
+        "acknowledgement": {
+          "actor_id": "demo-operator",
+          "event_version": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "recorded_at": "2026-10-30T00:00:00Z",
+          "reason": "已核对原资讯，风险仍活跃"
+        },
+        "provenance": {
+          "inputs": [
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            }
+          ],
+          "as_of": "2026-10-29T12:00:00Z",
+          "rule_version": null,
+          "model_version": null,
+          "gaps": []
+        }
+      }
+    },
+    {
+      "name": "风险依据不能缺采集时间状态",
+      "schema": "common.schema.json#/$defs/RiskEvidence",
+      "valid": false,
+      "value": {
+        "source": {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "version": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "revision": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "origin": "vendor_sample",
+          "evidence_type": "web_observation",
+          "external": null,
+          "observed_at": "2026-10-29T12:00:00Z",
+          "retention": "ephemeral_only",
+          "policy_ref": null
+        },
+        "source_record_id": "notice-001",
+        "revision": "rev-1",
+        "quote": "Port restriction begins next week.",
+        "source_status": "active",
+        "published_at": {
+          "state": "known",
+          "value": "2026-10-29T12:00:00Z"
+        },
+        "impact_start": {
+          "state": "unknown",
+          "value": null,
+          "reason": "来源未提供该时间"
+        }
+      }
+    },
+    {
+      "name": "未知资讯不能结构性声明明确解除",
+      "schema": "common.schema.json#/$defs/RiskEventChange",
+      "valid": false,
+      "value": {
+        "version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "event_id": "00000000-0000-4000-8000-000000000006",
+        "previous_event_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "event_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "kind": "cleared",
+        "previous_status": "active",
+        "next_status": "cleared",
+        "monitor_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "rule_version": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence": [
+          {
+            "source": {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "version": {
+                "id": "00000000-0000-4000-8000-000000000001",
+                "revision": 1,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "origin": "vendor_sample",
+              "evidence_type": "web_observation",
+              "external": null,
+              "observed_at": "2026-10-29T12:00:00Z",
+              "retention": "ephemeral_only",
+              "policy_ref": null
+            },
+            "source_record_id": "notice-001",
+            "revision": "rev-1",
+            "quote": "Port restriction begins next week.",
+            "source_status": "unknown",
+            "published_at": {
+              "state": "known",
+              "value": "2026-10-29T12:00:00Z"
+            },
+            "collected_at": {
+              "state": "unknown",
+              "value": null,
+              "reason": "来源未提供该时间"
+            },
+            "impact_start": {
+              "state": "unknown",
+              "value": null,
+              "reason": "来源未提供该时间"
+            }
+          }
+        ],
+        "reason": "资讯命中航线条件",
+        "recorded_at": "2026-10-30T00:00:00Z",
+        "notification_proposal_ids": []
+      }
+    }
+  ]
+}

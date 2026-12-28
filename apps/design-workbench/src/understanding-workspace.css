@@ -1,0 +1,95 @@
+.understanding-workspace { min-width: 0; }
+.understanding-workspace p { line-height: 1.65; }
+.understanding-workspace h2 { font-size: 18px; margin: 0; }
+.understanding-workspace h3 { font-size: 15px; }
+.understanding-workspace label { display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 600; min-width: 0; }
+.understanding-workspace input:not([type=checkbox]), .understanding-workspace select, .understanding-workspace textarea { border: 1px solid #7B8C90; border-radius: 6px; background: #fff; color: #1D3034; font: inherit; font-weight: 400; width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; }
+.understanding-workspace textarea { resize: vertical; }
+.understanding-scope, .understanding-run-bar { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; border-block: 1px solid #CCD8D6; padding: 16px 0; }
+.understanding-scope label { min-width: 220px; }
+.understanding-scope .text-button { margin-left: auto; min-height: 44px; }
+.understanding-run-bar { align-items: center; margin-bottom: 20px; }
+.understanding-run-bar label { flex: 1; max-width: 560px; }
+.understanding-run-bar > span:last-child { font-size: 12px; color: #52676B; }
+.understanding-method { font-size: 12px; color: #52676B; margin: 12px 0 24px; }
+.understanding-operation { background: #EAF2EF; border: 1px solid #819B95; border-radius: 6px; color: #163F46; padding: 12px 16px; font-size: 14px; }
+.understanding-caution { background: #FFF5E3; color: #795018; padding: 12px 16px; border-left: 3px solid #9B651E; font-size: 13px; }
+.understanding-layout { display: grid; grid-template-columns: minmax(270px, .85fr) minmax(0, 1.5fr); gap: 28px; }
+.understanding-message-list { border-right: 1px solid #CCD8D6; padding-right: 24px; min-width: 0; }
+.understanding-message-list h2 > span { font-size: 12px; font-weight: 400; color: #52676B; }
+.understanding-window-note { font-size: 12px; color: #52676B; }
+.understanding-message { border-bottom: 1px solid #CCD8D6; border-left: 3px solid transparent; }
+.understanding-message.selected { border-left-color: #163F46; background: #E6EFEC; }
+.understanding-message > button { width: 100%; text-align: left; border: 0; background: transparent; color: #1D3034; font: inherit; padding: 16px; cursor: pointer; }
+.understanding-message > button > div { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-size: 13px; }
+.understanding-message p { font-size: 14px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.understanding-message small { display: block; color: #52676B; font-size: 12px; margin: 6px 0; }
+.understanding-emotion { display: inline-block; font-weight: 600; font-size: 14px; border-left: 3px solid #6B8780; padding: 3px 8px; }
+.emotion-angry, .emotion-dissatisfied { color: #8C312D; border-color: #A63E39; }
+.emotion-happy, .emotion-satisfied { color: #246449; border-color: #246449; }
+.emotion-unknown, .emotion-mixed { color: #795018; border-color: #9B651E; }
+.understanding-message .understanding-transition, .understanding-message .understanding-strategy { font-size: 12px; color: #52676B; margin-bottom: 0; }
+.understanding-review-panel { min-width: 0; }
+.understanding-original-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.understanding-original-header span { font-size: 12px; color: #52676B; overflow-wrap: anywhere; }
+.understanding-original { margin: 0; padding: 20px; background: #fff; border-left: 3px solid #6B8780; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.7; }
+.understanding-workspace mark { background: #F8E4AB; color: #1D3034; }
+.understanding-evidence-help, .understanding-raw-evidence p { font-size: 12px; color: #52676B; }
+.understanding-workspace summary { min-height: 44px; cursor: pointer; padding-block: 12px; font-size: 13px; }
+.understanding-evidence-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+.understanding-evidence-buttons button { border: 1px solid #819B95; background: #fff; color: #163F46; border-radius: 6px; padding: 10px; min-height: 44px; cursor: pointer; font: inherit; font-size: 12px; }
+.understanding-review-fields { border: 0; padding: 16px 0 0; margin: 16px 0 0; display: grid; gap: 18px; min-width: 0; border-top: 1px solid #CCD8D6; }
+.understanding-review-fields > legend { font-size: 16px; font-weight: 600; padding-right: 12px; }
+.understanding-review-fields:disabled { opacity: .8; }
+.understanding-intents { display: flex; gap: 8px 20px; flex-wrap: wrap; border: 0; padding: 8px 0 0; margin: 0; }
+.understanding-intents legend { font-size: 13px; font-weight: 600; }
+.understanding-workspace .understanding-intents label, .understanding-workspace .understanding-check { display: flex; flex-direction: row; align-items: center; gap: 10px; min-height: 44px; font-weight: 400; }
+.understanding-workspace input[type=checkbox] { width: 20px; height: 20px; accent-color: #163F46; flex-shrink: 0; }
+.understanding-strategy-note { background: #EDF2EF; color: #163F46; padding: 12px 16px; font-size: 13px; margin: 0; }
+.understanding-entities { min-width: 0; }
+.understanding-entity-row { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) 44px; align-items: start; gap: 14px; padding: 14px 0; border-bottom: 1px solid #CCD8D6; }
+.understanding-entity-source { text-align: left; border: 0; background: transparent; color: #163F46; padding: 6px 0; cursor: pointer; min-height: 44px; font: inherit; }
+.understanding-entity-source strong { display: block; font-size: 14px; overflow-wrap: anywhere; }
+.understanding-entity-source small, .understanding-entity-row small { display: block; color: #52676B; font-size: 12px; margin-top: 6px; }
+.understanding-entity-row p { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+.understanding-entity-inputs { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 12px; margin-bottom: 16px; }
+.understanding-referent { padding: 16px; background: #F7F9F8; border-left: 3px solid #6B8780; min-width: 0; }
+.understanding-referent p { font-size: 12px; color: #52676B; overflow-wrap: anywhere; }
+.understanding-review-fields > .button { justify-self: start; }
+.understanding-versions { border-top: 1px solid #CCD8D6; margin-top: 24px; padding-top: 12px; min-width: 0; }
+.understanding-versions h3 { display: flex; align-items: center; gap: 8px; }
+.understanding-versions > label { max-width: 480px; margin-bottom: 16px; }
+.understanding-versions dl, .understanding-modal dl { display: grid; grid-template-columns: minmax(100px, .55fr) minmax(0, 1fr); gap: 12px 18px; font-size: 13px; }
+.understanding-versions dt, .understanding-modal dt { color: #52676B; }
+.understanding-versions dd, .understanding-modal dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.understanding-versions p { font-size: 13px; overflow-wrap: anywhere; }
+.understanding-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.understanding-errors { border: 1px solid #A63E39; padding: 12px 16px; background: #FFF0EE; color: #8C312D; margin: 20px 0; border-radius: 6px; }
+.understanding-errors a { color: inherit; }
+.understanding-errors ul { padding-left: 20px; }
+.understanding-samples { border-top: 1px solid #CCD8D6; margin-top: 28px; padding: 8px 0; }
+.understanding-samples > p { font-size: 12px; color: #52676B; overflow-wrap: anywhere; }
+.understanding-samples > label { max-width: 500px; margin: 12px 0; }
+.understanding-modal p { line-height: 1.65; }
+.reply-observation blockquote { margin: 12px 0; padding-left: 12px; border-left: 3px solid #819B95; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reply-observation small { display: block; margin-top: 10px; }
+.handoff-understanding-source { margin: 20px 0; padding: 16px 20px; border-left: 3px solid #6B8780; background: #EDF2EF; font-size: 13px; }
+.handoff-understanding-source p { line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+@container (max-width: 1000px) {
+  .understanding-layout { grid-template-columns: 1fr; }
+  .understanding-message-list { border-right: 0; padding-right: 0; padding-bottom: 20px; border-bottom: 1px solid #CCD8D6; }
+  .understanding-scope .text-button { margin-left: 0; }
+}
+@container (max-width: 600px) {
+  .handoff-understanding-source { font-size: 16px; }
+  .understanding-workspace label, .understanding-workspace input, .understanding-workspace select, .understanding-workspace textarea, .understanding-message p { font-size: 16px; }
+  .understanding-scope { align-items: stretch; }
+  .understanding-scope > label, .understanding-run-bar > label { width: 100%; min-width: 0; flex-basis: 100%; }
+  .understanding-entity-row { grid-template-columns: minmax(0, 1fr) 44px; }
+  .understanding-entity-source { grid-column: 1; }
+  .understanding-entity-row > div { grid-row: 2; }
+  .understanding-entity-row > .icon-button { grid-column: 2; grid-row: 1; }
+  .understanding-entity-inputs, .understanding-versions dl, .understanding-modal dl { grid-template-columns: 1fr; }
+  .understanding-original { padding: 16px; }
+  .understanding-actions > .button { flex: 1 1 auto; }
+}

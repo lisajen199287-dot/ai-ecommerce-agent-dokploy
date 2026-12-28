@@ -1,0 +1,5 @@
+event_id,consumer_id,event_type,category,at
+eA,SIM-A,test_view,outdoor,2026-10-29T10:00:00Z
+eB,SIM-B,test_view,outdoor,2026-10-29T10:00:00Z
+eC,SIM-C,test_view,,2026-10-29T10:00:00Z
+eD,SIM-D,test_view,indoor,2026-10-29T10:00:00Z

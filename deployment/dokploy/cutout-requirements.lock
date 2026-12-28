@@ -1,0 +1,8 @@
+# Linux CPU inference. Pillow and typing_extensions are in the app lock.
+onnx==1.23.2
+onnxruntime==1.31.1
+numpy==2.3.5
+ml_dtypes==0.7.0
+protobuf==7.37.1
+flatbuffers==26.12.11
+packaging==26.4

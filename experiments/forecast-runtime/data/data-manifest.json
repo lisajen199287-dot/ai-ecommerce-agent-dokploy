@@ -1,0 +1,40 @@
+{
+  "status": "public_benchmark_aggregate_not_business_dataset",
+  "source_url": "https://archive.ics.uci.edu/dataset/352/online+retail",
+  "doi": "10.24432/C5BW33",
+  "license": "CC BY 4.0",
+  "attribution": "Chen, D. (2015). Online Retail [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33.",
+  "adaptation": "Daily aggregate with documented exclusions; customer identifiers, descriptions and countries are not model inputs.",
+  "archive_sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+  "protocol_sha256": "a96e3f0c823e4beb4bef9961fbdfc622ad502c8504f14a37f445ecfcfcd9fca5",
+  "input_rows": 541909,
+  "selected_columns": [
+    "InvoiceNo",
+    "StockCode",
+    "Quantity",
+    "InvoiceDate",
+    "UnitPrice"
+  ],
+  "exclusions": {
+    "invalid_date": 0,
+    "outside_closed_window": 68006,
+    "cancelled_invoice": 8200,
+    "non_product_stock_code": 3775,
+    "invalid_quantity": 0,
+    "nonpositive_quantity": 1224,
+    "invalid_price": 0,
+    "nonpositive_price": 935
+  },
+  "included_rows": 459769,
+  "days": 334,
+  "first_day": "2011-01-01",
+  "last_day": "2011-11-30",
+  "zero_record_days": 57,
+  "included_units": 4901315,
+  "csv_sha256": "1b09c0a9d5a6a635ed0af39bc1d2e9150d9c0c1913259f1dee728dc69339e9e1",
+  "source_date_timezone": "Source local naive dates; no UTC offset invented",
+  "category": "All qualifying public catalogue lines; no authoritative category taxonomy supplied",
+  "events": "Deterministic calendar only; no real promotion/event data supplied",
+  "duplicates": "No global line deduplication without a reliable line identity",
+  "zero_meaning": "zero included records in this closed public dataset, never impute missing production sales as zero"
+}

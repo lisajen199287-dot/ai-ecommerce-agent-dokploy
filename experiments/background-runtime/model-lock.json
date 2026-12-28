@@ -1,0 +1,14 @@
+{
+  "repository": "onnx-community/BiRefNet_lite-ONNX",
+  "base_model": "ZhengPeng7/BiRefNet_lite",
+  "revision": "de15b22ba131738a16dff04aab8bdf8dc32e3ac1",
+  "filename": "onnx/model.onnx",
+  "url": "https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/de15b22ba131738a16dff04aab8bdf8dc32e3ac1/onnx/model.onnx",
+  "bytes": 224005088,
+  "sha256": "5600024376f572a557870a5eb0afb1e5961636bef4e1e22132025467d0f03333",
+  "weight_model_card_license": "MIT",
+  "processor_sha256": "447d9ccb2c4129ab0ca045fc293e7d79dbc45e293ac1e94818d865db77f65a54",
+  "model_card_sha256": "95be7ac786fc40352e1405c397767af132e3e44f7eb6b924391bb145a2446542",
+  "attribution": "Peng Zheng et al., BiRefNet; conversion by HF onnx-community, not verified as author-published graph",
+  "production_choice": false
+}

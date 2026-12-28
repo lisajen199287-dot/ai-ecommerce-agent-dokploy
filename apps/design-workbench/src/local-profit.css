@@ -1,0 +1,66 @@
+.local-profit { display: grid; gap: 22px; }
+.local-profit-scope, .local-profit-source, .local-profit-comparison, .local-profit-history, .local-profit-saved { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 22px; min-width: 0; }
+.local-profit-scope { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
+.local-profit-scope > div { flex: 1; min-width: 180px; }
+.local-profit-scope p, .local-profit-history-row p { margin: 6px 0; color: var(--muted); }
+.local-profit-scope .form-field { margin: 0; min-width: 180px; }
+.local-profit button, .local-profit select, .local-profit input, .local-profit summary { min-height: 44px; }
+.local-profit .icon-button { min-width: 44px; }
+.local-profit select, .local-profit input { max-width: 100%; }
+.local-profit-source-controls { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.local-profit-source-controls .form-field { flex: 1; min-width: 220px; }
+.local-profit-source-controls select { width: 100%; min-width: 0; }
+.local-profit-basis { border-top: 1px solid var(--line); padding-top: 16px; display: flex; align-items: center; gap: 20px; margin-top: 16px; }
+.local-profit-basis > div { flex: 1; min-width: 0; }
+.local-profit-basis p { font-size: 13px; color: var(--muted); margin: 6px 0; overflow-wrap: anywhere; }
+.local-profit .profit-layout { align-items: start; }
+.local-profit-form .form-field, .local-profit-result .form-field { min-width: 0; }
+.local-profit-form > .form-field { margin: 18px 0; max-width: 230px; }
+.local-profit-form h3 { margin: 24px 0 14px; }
+.local-profit .section-heading { flex-wrap: wrap; gap: 12px; }
+.local-profit-other { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 20px; }
+.local-profit-other-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 10px; align-items: end; margin-bottom: 14px; }
+.local-profit-other-row .form-field { margin: 0; }
+.local-profit-rule { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 20px; color: var(--muted); font-size: 13px; }
+.local-profit summary { cursor: pointer; }
+.local-profit-ledger { margin: 24px 0; }
+.local-profit-ledger > div { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin: 0; border-bottom: 1px solid var(--line); padding: 12px 0; }
+.local-profit-ledger dt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.local-profit-ledger dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; max-width: 65%; }
+.local-profit-total { font-weight: 650; }
+.local-profit-result .profit-number { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.local-profit-confirm { display: flex; align-items: flex-start; gap: 10px; margin: 20px 0; font-size: 13px; }
+.local-profit-confirm input { flex-shrink: 0; margin: 0; min-width: 24px; }
+.local-profit-confirm span { padding-top: 10px; }
+.local-profit-progress { min-height: 44px; color: var(--muted); }
+.local-profit-empty { padding: 26px 0 42px; color: var(--muted); }
+.local-profit-table { overflow-x: auto; max-width: 100%; }
+.local-profit-table table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; min-width: 690px; }
+.local-profit-table th, .local-profit-table td { text-align: left; padding: 15px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.local-profit-table caption { text-align: left; padding: 4px 0 16px; color: var(--muted); font-size: 13px; }
+.local-profit-history-row { display: flex; align-items: center; gap: 20px; border-bottom: 1px solid var(--line); padding: 16px 0; }
+.local-profit-history-row > div { flex: 1; min-width: 0; }
+.local-profit-history-row strong, .local-profit-saved p, .local-profit-saved h2 { overflow-wrap: anywhere; }
+.local-profit-saved details { margin-top: 20px; }
+@container (max-width: 850px) { .local-profit .profit-layout { grid-template-columns: 1fr; } .local-profit-result { position: static; } }
+@container (max-width: 650px) {
+  .local-profit-scope, .local-profit-source, .local-profit-comparison, .local-profit-history, .local-profit-saved { padding: 16px; }
+  .local-profit-scope, .local-profit-source-controls, .local-profit-basis, .local-profit-history-row { align-items: stretch; flex-direction: column; gap: 12px; }
+  .local-profit-source-controls .form-field { flex-basis: auto; min-width: 0; width: 100%; }
+  .local-profit .field-grid { grid-template-columns: 1fr; }
+  .local-profit-other-row { grid-template-columns: minmax(0, 1fr) 44px; }
+  .local-profit-other-row .form-field:first-child { grid-column: 1 / -1; }
+  .local-profit input, .local-profit select { font-size: 16px; }
+  .local-profit-ledger > div { gap: 10px; }
+  .local-profit-scope > div { min-width: 0; }
+}
+
+.local-profit-basis strong { overflow-wrap: anywhere; }
+.local-profit-comparison-mobile { display: none; }
+.local-profit-comparison-mobile article { border-bottom: 1px solid var(--line); padding: 16px 0; }
+.local-profit-comparison-mobile h3 { margin: 0; }
+.local-profit-comparison-mobile .local-profit-ledger { margin: 8px 0; }
+@container (max-width: 650px) { .local-profit-table { display: none; } .local-profit-comparison-mobile { display: block; } }
+
+.local-profit .local-profit-confirm { flex-direction: row; }
+@container (max-width: 650px) { .local-profit-confirm { font-size: 16px; } .local-profit-comparison-mobile .local-profit-ledger { font-size: 16px; } }

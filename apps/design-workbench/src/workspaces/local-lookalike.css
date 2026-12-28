@@ -1,0 +1,10 @@
+.local-look-runtime{display:grid;gap:24px}
+.local-look-runtime .look-feature-row{min-width:0;margin:16px 0;padding:16px;border:1px solid var(--border,#e4e8ee);border-radius:8px}
+.local-look-runtime .look-feature-row legend{padding:0 8px;font-weight:600}
+.local-look-runtime .look-feature-row .form-field{margin:10px 0}
+.local-look-runtime .look-evidence{border-top:1px dashed var(--border,#e4e8ee);padding:14px 0;overflow-wrap:anywhere;line-height:1.7}
+.local-look-runtime .look-evidence p{margin:8px 0}
+.local-look-runtime pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.7}
+.local-look-runtime .seed-ledger summary strong{overflow-wrap:anywhere}
+.local-look-runtime .seed-ledger summary{min-height:44px}
+.local-look-runtime .form-field>span{line-height:1.6}

@@ -1,0 +1,205 @@
+{
+  "status": "draft_runtime_obligations_not_server_test_results",
+  "invariants": [
+    {
+      "id": "INV-001",
+      "title": "空间及身份",
+      "key": "workspace_membership",
+      "rule": "经营空间归属于一个组织；服务端核验当前身份在该组织及空间的权限，并核验每个路径资源、引用版本和每页查询；不信任请求体中的workspace_id。",
+      "counterexample": "跨空间ID、游标或关联资源应拒绝且不泄露内容。",
+      "verification": "runtime_required"
+    },
+    {
+      "id": "INV-002",
+      "title": "版本一致",
+      "key": "immutable_input_versions",
+      "rule": "引用包含ID、修订号和摘要；存储端确认真实版本，不接受仅改摘要的客户端声明。",
+      "counterexample": "旧版、已删除版或摘要不符返回版本/来源错误。",
+      "verification": "runtime_required"
+    },
+    {
+      "id": "INV-003",
+      "title": "未知数量",
+      "key": "unknown_is_not_zero",
+      "rule": "未知或不适用值为null且有原因；未追踪库存不能显示已知0。",
+      "counterexample": "拒绝unknown/value=0以及untracked/known/0。",
+      "verification": "schema_examples_passed"
+    },
+    {
+      "id": "INV-004",
+      "title": "金额与比例",
+      "key": "currency_and_rounding",
+      "rule": "金额用十进制字符串；同次计算币种一致；币种表、精度、费用舍入规则由已登记版本验证；比例0至1。",
+      "counterexample": "跨币种输入、空成本及把15当0.15应拒绝；不隐式汇率转换。",
+      "verification": "part_schema_part_runtime"
+    },
+    {
+      "id": "INV-005",
+      "title": "外部标识",
+      "key": "composite_provider_identity",
+      "rule": "外部标识保留字符串；去重键包含平台、渠道账户、资源类型和外部ID。",
+      "counterexample": "同ID不同账户不合并，超出安全整数的ID不经浮点数。",
+      "verification": "part_schema_part_runtime"
+    },
+    {
+      "id": "INV-006",
+      "title": "人群用途",
+      "key": "consent_per_purpose",
+      "rule": "圈选命中、广告许可、个性化许可和模型训练许可分别核验；未知用途许可不进入广告包。",
+      "counterexample": "种子来源允许分析不代表扩展对象允许广告。",
+      "verification": "runtime_required"
+    },
+    {
+      "id": "INV-007",
+      "title": "真实能力",
+      "key": "verified_capability_evidence",
+      "rule": "能力verified要求API/协议证据及时间；示例数据和网页登录不能证明业务接口可用。",
+      "counterexample": "拒绝verified能力只有web_observation或vendor_sample证据。",
+      "verification": "part_schema_part_runtime"
+    },
+    {
+      "id": "INV-008",
+      "title": "幂等",
+      "key": "idempotency_scope_and_payload",
+      "rule": "作用域为工作空间、已认证主体、操作ID与key；相同规范化载荷返回原对象，改变载荷返回409。",
+      "counterexample": "并发重复事件、超时后重试不产生重复对象、消息或费用。",
+      "verification": "runtime_required"
+    },
+    {
+      "id": "INV-009",
+      "title": "审核执行",
+      "key": "frozen_payload_and_current_grant",
+      "rule": "审核展示目标账户、具体载荷、前后值及费用范围；记录绑定版本和摘要；执行时重验身份、作用域、接收对象及成本约束。",
+      "counterexample": "审核后改预算/收件人/文案或撤销授权时不得沿用旧批准。",
+      "verification": "part_schema_part_runtime"
+    },
+    {
+      "id": "INV-010",
+      "title": "外部结果不明",
+      "key": "reconcile_before_resubmit",
+      "rule": "渠道提交超时、断线或部分回执进入对账；未确认原结果前不盲目再次发送。",
+      "counterexample": "reconciling的问题类型为outcome_unknown，retry为after_reconcile。",
+      "verification": "part_schema_part_runtime"
+    },
+    {
+      "id": "INV-011",
+      "title": "取消",
+      "key": "cancellation_is_not_rollback",
+      "rule": "取消内部任务与撤销渠道动作分别处理；已提交动作没有已验证撤销能力时仍需对账。",
+      "counterexample": "不能把取消请求显示为渠道已回滚。",
+      "verification": "runtime_required"
+    },
+    {
+      "id": "INV-012",
+      "title": "人工处理权",
+      "key": "freeze_on_transfer_request",
+      "rule": "请求转接、失败和人工状态均冻结自动起草；状态和消息并发更新采用期望版本原子核验。",
+      "counterexample": "转接失败后收到新消息仍不自动起草；人工接管须有平台控制权证据。",
+      "verification": "part_schema_part_runtime"
+    },
+    {
+      "id": "INV-013",
+      "title": "答复版本",
+      "key": "invalidate_current_draft_not_history",
+      "rule": "新消息、知识或商品版本变化使待用草稿过期；在许可范围内保留历史快照供人工参考。",
+      "counterexample": "旧草稿不能因为仍可查看就被直接发送。",
+      "verification": "runtime_required"
+    },
+    {
+      "id": "INV-014",
+      "title": "来源与保留",
+      "key": "source_policy_before_storage",
+      "rule": "归档、索引、分析与向模型发送数据前核验已批准政策及用途；未决Zendesk适配不持久归档。",
+      "counterexample": "policy_unconfirmed不降级为偷偷保存在其他数据库。",
+      "verification": "runtime_required"
+    },
+    {
+      "id": "INV-015",
+      "title": "凭据与输入",
+      "key": "secrets_and_network_policy",
+      "rule": "配置仅引用受控凭据；不在业务响应/错误/日志记录令牌、密码或完整客户内容；URI用户信息、敏感查询参数和网络目标须服务端验证/脱敏。",
+      "counterexample": "任意URL、私网地址、重定向、文件名或客户端来源声明不能绕过已批准访问范围。",
+      "verification": "runtime_required"
+    },
+    {
+      "id": "INV-016",
+      "title": "样本层级",
+      "key": "evidence_not_promoted",
+      "rule": "fictional、vendor_sample、vendor_test_api、production_api与first_party来源保留；测试/示例不充当生产表现或模型质量证据。",
+      "counterexample": "测试账户空报表不填真实0花费/0转化；源数据缺口在结果中保留。",
+      "verification": "runtime_required"
+    },
+    {
+      "id": "INV-017",
+      "title": "模型与回测",
+      "key": "evaluation_provenance",
+      "rule": "模型、规则、评测样本和质量阈值均版本化；训练窗口严格早于留出与预测窗口，缺失分母按未知处理。",
+      "counterexample": "未来数据泄漏、无样本准确率和伪造置信分数不能作为验收通过。",
+      "verification": "runtime_required"
+    },
+    {
+      "id": "INV-018",
+      "title": "任务状态",
+      "key": "job_terminal_result",
+      "rule": "运行中无完成时间；成功/部分成功需输出，失败/部分失败需问题记录；合法迁移和并发仍需运行时验证。",
+      "counterexample": "拒绝succeeded/output=null及failed/problems=[]。",
+      "verification": "part_schema_part_runtime"
+    },
+    {
+      "id": "INV-019",
+      "title": "文件内容",
+      "key": "binary_content_validation",
+      "rule": "文件字节需校验类型、摘要、尺寸、解析/解码、大小与输入版本；JSON Schema不能验证PNG主体完整性或PDF版式。",
+      "counterexample": "不能用格式声明或文件头检查替代下载、查看和真实内容验证。",
+      "verification": "runtime_required"
+    },
+    {
+      "id": "INV-020",
+      "title": "逐次竞价",
+      "key": "rtb_protocol_is_separate",
+      "rule": "REQ-022保持完整范围，但协议、真实请求渠道、时限、账户资格及回执尚未选定；不能走普通异步任务202替代竞价响应。",
+      "counterexample": "预算/出价参数CRUD通过不代表逐次竞价验收通过。",
+      "verification": "decision_required"
+    },
+    {
+      "id": "INV-021",
+      "title": "检索游标",
+      "key": "cursor_snapshot_binding",
+      "rule": "分页游标绑定空间、过滤条件和固定查询快照；每页重新鉴权。",
+      "counterexample": "修改时间/关键词或借用其他空间游标时拒绝继续。",
+      "verification": "runtime_required"
+    },
+    {
+      "id": "INV-022",
+      "title": "时间与词位",
+      "key": "temporal_and_text_positions",
+      "rule": "时间区间开始早于结束，时区在登记表验证；词位采用UTF-16半开区间，须落在所引用文本范围内。",
+      "counterexample": "跨语言下标混用、end<start和越界位置须拒绝。",
+      "verification": "part_schema_part_runtime"
+    },
+    {
+      "id": "INV-023",
+      "title": "来源时间缺失",
+      "key": "source_timestamp_not_fabricated",
+      "rule": "情绪轨迹at采用ObservedTimestamp；known值带偏移，unknown值为null并有原因。真实来源时间、接收时间和评测时间分开，服务端保留原消息顺序，不以猜测日期或当前时间填补缺失。",
+      "counterexample": "拒绝unknown/日期字符串、known/HH:mm、无偏移时间和缺失原因；Schema无法证明时间确实来自来源，仍需适配器与服务端验证。",
+      "verification": "part_schema_part_runtime"
+    },
+    {
+      "id": "INV-024",
+      "title": "投影、轨迹及引用一致",
+      "key": "state_projection_trace_consistency",
+      "rule": "会话投影与转换、风险投影与变化记录在同一版本事务内提交；前后版本、消息/资讯证据、意图当前性及通知提案精确关联。历史读取始终核验当前组织/空间、用途、保留及游标范围；禁止关闭即解决或重开即解除人工接管。",
+      "counterexample": "Schema不能证明引用属于当前空间/会话、证据覆盖最新消息、相同意图是否当前、头指针与事件原子一致或通知去重。并发更新、重启、旧分类/跨空间引用、撤回访问及分页新事件必须通过真实服务验证。",
+      "verification": "runtime_required"
+    },
+    {
+      "id": "INV-025",
+      "title": "派生值和规则定义不可冒充来源事实",
+      "key": "derived_cells_and_rule_heads",
+      "rule": "原始快照不可改写；标准化/填补另存新版本并逐值标normalized/imputed和真实规则版本，不能将未知变成未标记的真实0。字段分类/数据用途来自服务端真实政策。业务规则不可变定义与可变控制头分开，草稿不当启用，启用绑定头版本和具体候选。",
+      "counterexample": "Schema不证明值确实观测、填补不使用未来样本、字段/政策引用合法、权重和为1、规则头CAS或回滚无ABA；必须通过真实持久化、权限、独立计算和并发恢复验证。",
+      "verification": "runtime_required"
+    }
+  ]
+}

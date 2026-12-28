@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "local-history-analysis.schema.json",
+  "$defs": {
+    "Create": {
+      "type": "object",
+      "properties": {
+        "connection_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "window": {
+          "$ref": "common.schema.json#/$defs/Window"
+        },
+        "keywords": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retention_policy_ref": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        }
+      },
+      "required": [
+        "connection_ids",
+        "window",
+        "keywords",
+        "retention_policy_ref"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

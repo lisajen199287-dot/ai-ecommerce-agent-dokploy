@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "local-copy-source-review.schema.json",
+  "$defs": {
+    "Create": {
+      "type": "object",
+      "properties": {
+        "copy_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "selling_points_version": {
+          "$ref": "common.schema.json#/$defs/VersionRef"
+        },
+        "expected_review_version": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/VersionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "entries": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1000,
+          "items": {
+            "type": "object",
+            "properties": {
+              "unit_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "disposition": {
+                "enum": [
+                  "supported",
+                  "rhetoric",
+                  "unsupported",
+                  "unknown"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "point_index": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 999
+                    },
+                    "quote": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 5000
+                    },
+                    "position": {
+                      "type": "object",
+                      "properties": {
+                        "start": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "end": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "offset_unit": {
+                          "const": "utf16_code_unit"
+                        }
+                      },
+                      "required": [
+                        "start",
+                        "end",
+                        "offset_unit"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "point_index",
+                    "quote",
+                    "position"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 1000
+              }
+            },
+            "required": [
+              "unit_id",
+              "disposition",
+              "evidence",
+              "note"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "language_assessment": {
+          "enum": [
+            "matches_request",
+            "needs_changes",
+            "unknown"
+          ]
+        },
+        "style_assessment": {
+          "enum": [
+            "matches_request",
+            "needs_changes",
+            "unknown"
+          ]
+        },
+        "limitations_checked": {
+          "type": "boolean"
+        },
+        "confirmed_local_processing": {
+          "const": true
+        }
+      },
+      "required": [
+        "copy_version",
+        "selling_points_version",
+        "expected_review_version",
+        "entries",
+        "language_assessment",
+        "style_assessment",
+        "limitations_checked",
+        "confirmed_local_processing"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

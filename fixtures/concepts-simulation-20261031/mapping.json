@@ -1,0 +1,55 @@
+{
+  "kind": "field_mapping",
+  "dataset_kind": "ugc",
+  "identity_fields": [
+    "platform",
+    "post_id"
+  ],
+  "fields": [
+    {
+      "source_field": "platform",
+      "target": {
+        "id": "platform",
+        "label": "platform",
+        "type": "identifier",
+        "required": false
+      }
+    },
+    {
+      "source_field": "post_id",
+      "target": {
+        "id": "post_id",
+        "label": "post_id",
+        "type": "identifier",
+        "required": false
+      }
+    },
+    {
+      "source_field": "published_at",
+      "target": {
+        "id": "published_at",
+        "label": "published_at",
+        "type": "text",
+        "required": false
+      }
+    },
+    {
+      "source_field": "market",
+      "target": {
+        "id": "market",
+        "label": "market",
+        "type": "text",
+        "required": false
+      }
+    },
+    {
+      "source_field": "text",
+      "target": {
+        "id": "text",
+        "label": "text",
+        "type": "text",
+        "required": false
+      }
+    }
+  ]
+}
