@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from starlette.responses import HTMLResponse, JSONResponse, RedirectResponse
 
 from .cangshan import CALLBACK, Platform, reject
-from .enterprise import ACTIVE, Directory
+from .enterprise import ROLES, Directory
 from .store import Failure, encode
 
 FLOW = "__Host-aiec-flow"
@@ -67,40 +67,11 @@ def info(data, status=200):
     return JSONResponse(data, status, headers=HEADERS)
 
 
-def permits(user, path, method):
-    role = user["role"]
-    w = user["workspace"]["id"]
-    if role not in ACTIVE:
-        return False
-    for version in ("local", "v1"):
-        root = API + "/" + version + "/workspaces/" + w + "/"
-        if not path.startswith(root):
-            continue
-        rest = path[len(root) :]
-        if role == "support":
-            if version != "local":
-                return False
-            if method == "GET":
-                return rest == "care" or rest.startswith("care/media/")
-            return method == "POST" and rest in {
-                "care/" + k
-                for k in (
-                    "create",
-                    "answer",
-                    "invite",
-                    "accept",
-                    "transfer",
-                    "resolve",
-                    "reopen",
-                    "close",
-                    "profile",
-                    "model",
-                    "feedback",
-                    "customer",
-                )
-            }
-        return not (role == "operations" and rest.split("/")[0] in ("care", "support"))
-    return False
+def permits(user, path):
+    workspace = user["workspace"]["id"]
+    return user["role"] in ROLES and path.startswith(
+        (f"{API}/local/workspaces/{workspace}/", f"{API}/v1/workspaces/{workspace}/")
+    )
 
 
 class SsoGateway:
@@ -173,7 +144,7 @@ class SsoGateway:
             identity = await self.platform.identity(token)
             key, api = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
             await asyncio.to_thread(self.directory.login, identity, api, expiry)
-            profile = await asyncio.to_thread(self.directory.profile, api)
+            await asyncio.to_thread(self.directory.profile, api)
         except Exception:
             await self.revoke(token)
             raise
@@ -181,16 +152,15 @@ class SsoGateway:
         if previous:
             await asyncio.to_thread(self.directory.leave, previous.api)
         self.sessions[key] = Session(token, api, identity.account, identity.team, expiry, time.time())
-        response = self.workbench(profile)
+        response = self.workbench()
         self.cookie(response, self.flow_cookie, "", 0)
         self.cookie(response, self.session_cookie, key, ttl)
         if self.logout_cookie in request.cookies:
             self.cookie(response, self.logout_cookie, "", 0)
         return response
 
-    def workbench(self, profile):
-        home = "/support/inbox" if profile["role"] == "support" else "/"
-        return RedirectResponse(self.mount + "/#" + home, 303, headers=HEADERS)
+    def workbench(self):
+        return RedirectResponse(self.mount + "/#/", 303, headers=HEADERS)
 
     async def validate(self, key, session, force=False):
         async with session.lock:
@@ -251,14 +221,14 @@ class SsoGateway:
                 # A portal bookmark can be opened repeatedly. Recheck the platform
                 # identity and local permissions before reusing the original session.
                 try:
-                    profile = await self.validate(key, session, force=True)
+                    await self.validate(key, session, force=True)
                 except Failure as error:
                     if error.status not in (401, 403):
                         raise
                     if self.sessions.pop(key, None):
                         await asyncio.to_thread(self.directory.leave, session.api)
                 else:
-                    return self.workbench(profile)
+                    return self.workbench()
             return self.begin(request)
         if path == CALLBACK and method == "GET":
             return await self.finish(request)
@@ -317,17 +287,15 @@ class SsoGateway:
                 except (ValueError, RecursionError):
                     reject("数据格式错误。", 422)
                 if not isinstance(payload, dict):
-                    reject("请选择成员和岗位。", 422)
+                    reject("请选择成员和角色。", 422)
             members = await asyncio.to_thread(self.directory.members, session.api, payload)
             return info({"members": members})
         if path == LOCAL and method == "POST" and h.get("x-aiec-local") == "1":
-            if user["role"] not in ACTIVE:
-                reject("请等待企业管理员分配岗位。")
             return info({"token": session.api, "workspaces": [user["workspace"]], "mode": "sso"})
         if not path.startswith(API + "/"):
             reject("页面不存在。", 404)
         if h.getlist("authorization") != ["Bearer " + session.api]:
             reject("请刷新后重新进入工作台。", 401)
-        if not permits(user, path, method):
-            reject("当前岗位或工作空间无权执行这项操作。")
+        if not permits(user, path):
+            reject("当前账号无权访问此工作空间。")
         return None

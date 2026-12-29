@@ -1,5 +1,4 @@
-import {account,watchIdentity} from './identity';
-import {PermissionGate} from './components/Account';
+import { watchIdentity } from './identity';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
@@ -16,5 +15,5 @@ import './overview.css';
 
 watchIdentity();
 createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>{account?.role==='pending'?<PermissionGate user={account}/>:<App />}</React.StrictMode>,
+  <React.StrictMode><App /></React.StrictMode>,
 );

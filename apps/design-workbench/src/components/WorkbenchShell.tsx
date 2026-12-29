@@ -4,7 +4,7 @@ import {
   Database, Headset, LayoutDashboard, Megaphone, Menu, Monitor, PanelLeft, Search,
   Package, Settings2, SlidersHorizontal, Store,
 } from 'lucide-react';
-import {account,mayVisit,roles} from '../identity';
+import { account, canManageMembers, roles } from '../identity';
 import {AccountDialog} from './Account';
 import {UsersRound} from 'lucide-react';
 import { Modal } from './Shared';
@@ -69,8 +69,9 @@ export function WorkbenchShell({ children, path, params, activeNav, screens, go,
   const [rail, setRail] = useState(false);
   const [openGroup, setOpenGroup] = useState(path === '/ads/integration' ? 'ads' : careGroups[path]?'support':'');
   const [dialog, setDialog] = useState<'nav' | 'display' | 'help' | 'account' | null>(null);
+  const accountTitle = canManageMembers(account) ? '成员与权限' : '我的账号';
   const area = primaryNav.find(item => item.key === activeNav);
-  const pages = screens.filter(item => mayVisit(item.route)&&item.route !== '/data/connections').map(item =>
+  const pages = screens.filter(item => item.route !== '/data/connections').map(item =>
     item.route === '/ads/strategies' ? { ...item, title: '营销策略生成' } :
     item.route === '/ads/scenarios' ? { ...item, title: '场景化定向' } :
     item.route === '/ads/lookalike' ? { ...item, title: 'Lookalike 扩展' } :
@@ -117,7 +118,7 @@ export function WorkbenchShell({ children, path, params, activeNav, screens, go,
       <Store size={18} /><span className="side-label ac-side-name">{account?.workspace.name||'演示空间'}</span><ChevronsUpDown size={15} />
     </button>
     <nav aria-label="主要导航" className="side-links">
-      {primaryNav.filter(item=>mayVisit(item.route)).map(({ key, title, route, icon: Icon }, index) => {
+      {primaryNav.map(({ key, title, route, icon: Icon }, index) => {
         const subs = pages.filter(s => s.module === key);
         const expanded = openGroup === key;
         return <div className="side-section" key={key}>
@@ -138,7 +139,7 @@ export function WorkbenchShell({ children, path, params, activeNav, screens, go,
       })}
     </nav>
     <div className="side-extras">
-      {account&&<button title={account.role==='admin'?'成员与权限':'我的账号'} onClick={()=>setDialog('account')}><UsersRound size={17}/><span className="side-label">{account.role==='admin'?'成员与权限':'我的账号'}</span></button>}
+      {account&&<button title={accountTitle} onClick={()=>setDialog('account')}><UsersRound size={17}/><span className="side-label">{accountTitle}</span></button>}
       <button title="显示设置" onClick={() => setDialog('display')}><Settings2 size={17}/><span className="side-label">显示设置</span></button>
       <button title="使用帮助" onClick={() => setDialog('help')}><CircleHelp size={17}/><span className="side-label">使用帮助</span></button>
     </div>
@@ -183,14 +184,12 @@ export function WorkbenchShell({ children, path, params, activeNav, screens, go,
                 </div>)}
               </div>
             </Switcher>}
-            {account?.role!=='support'&&<button className="shell-search" aria-label="搜索商品、会话和任务" onClick={onSearch}>
+            <button className="shell-search" aria-label="搜索商品、会话和任务" onClick={onSearch}>
               <Search size={16}/><span>搜索商品、会话和任务</span><kbd>{navigator.platform.includes('Mac') ? '⌘ K' : 'Ctrl K'}</kbd>
             </button>
-            }
-            {mayVisit('/tasks')&&<button className="shell-action shell-notices" aria-label="查看待处理事项" title="查看待处理事项" onClick={() => visit('/tasks')}>
+            <button className="shell-action shell-notices" aria-label="查看待处理事项" title="查看待处理事项" onClick={() => visit('/tasks')}>
               <Bell size={19}/>{!account&&count > 0 && <i/>}
             </button>
-            }
             {account?<button className="shell-user" aria-label="我的账号" title={account.name+' · '+roles[account.role]} onClick={() => setDialog('account')}>{account.name.slice(0,1)}</button>:<button className="shell-user" aria-label="当前预览用户，演示空间" title="演示空间" onClick={() => setDialog('display')}>我</button>}
           </header>
           {children}

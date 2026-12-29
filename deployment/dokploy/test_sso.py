@@ -156,7 +156,7 @@ class TestSSO(TestCase):
         r = c.get(self.start(c, account, team))
         self.assertEqual(r.status_code, status, r.text[:128])
         if status == 303:
-            self.assertNotIn("code=", r.headers["location"])
+            self.assertEqual(r.headers["location"], "/#/")
             self.check_cookie(r, FLOW, "/", 0)
             self.check_cookie(r, SESSION, "/", 3600)
             self.assertNotIn(self.fake.used[-1], r.headers["set-cookie"])
@@ -173,11 +173,17 @@ class TestSSO(TestCase):
         c.headers["Authorization"] = "Bearer " + data["token"]
         return mount + LOCAL.removesuffix("/session") + "/workspaces/" + data["workspaces"][0]["id"]
 
-    def role(self, admin, account, role):
-        member = next(m for m in admin.get("/auth/members").json()["members"] if m["account"] == account)
-        res = admin.post("/auth/members", json=dict(member, role=role))
+    def member(self, admin, account):
+        res = admin.get("/auth/members")
         self.assertEqual(res.status_code, 200, res.text[:128])
+        member = next(m for m in res.json()["members"] if m["account"] == account)
+        self.assertIn(member["role"], ("user", "admin"))
+        self.assertIsInstance(member["disabled"], bool)
         return member
+
+    def update_member(self, admin, member, **changes):
+        payload = {"member": member["member"], "revision": member["revision"], **changes}
+        return admin.post("/auth/members", json=payload)
 
     def test_configuration(self):
         self.assertIsNone(Config.from_env({}))
@@ -321,7 +327,8 @@ class TestSSO(TestCase):
         self.assertIn("aiec-user", c.get(home).text)
         self.assertEqual(c.get(asset).text, "/* workbench */")
         me = c.get(mount + "/auth/me").json()
-        self.assertEqual(me["role"], "personal")
+        self.assertEqual(me["role"], "user")
+        self.assertEqual(me["team"], "")
         c.headers["X-AIEC-Member"] = me["member"]
         for invalid in (ORIGIN, origin + mount, origin.replace("https:", "http:")):
             self.assertEqual(c.post(mount + LOCAL, headers={"Origin": invalid}).status_code, 403)
@@ -454,7 +461,8 @@ class TestSSO(TestCase):
         )
         personal = self.connect("amy", None)
         self.assertNotIn(self.api(personal), (a, b))
-        self.assertEqual(personal.get("/auth/me").json()["role"], "personal")
+        self.assertEqual(personal.get("/auth/me").json()["role"], "user")
+        self.assertEqual(personal.get("/auth/me").json()["team"], "")
         self.assertEqual(personal.get("/auth/members").status_code, 403)
         self.assertEqual(admin.post(LOGOUT, headers={"Origin": "https://other.example"}).status_code, 403)
         self.assertEqual(admin.post(LOGOUT).status_code, 303)
@@ -462,24 +470,23 @@ class TestSSO(TestCase):
         self.assertNotIn(self.fake.used[0], self.fake.tokens)
         self.assertEqual(other.get(b + "/care").status_code, 200)
 
-    def test_approval_and_revocation(self):
+    def test_team_user_has_business_access_but_cannot_manage_members(self):
         admin = self.connect()
         a = self.api(admin)
         c = self.connect("c")
-        self.assertEqual(c.get("/auth/me").json()["role"], "pending")
-        self.assertEqual(c.post(LOCAL).status_code, 403)
-        self.assertEqual(c.get("/auth/members").status_code, 403)
-        prior = self.role(admin, "c", "support")
-        self.assertEqual(admin.post("/auth/members", json=dict(prior, role="admin")).status_code, 409)
-        self.start(c, "c")
-        self.assertEqual(c.get("/auth/me").status_code, 401)
-        c = self.connect("c")
-        self.assertEqual(c.get(LOGIN).headers["location"], "/#/support/inbox")
+        # The platform team_role in the fixture is admin. That alone grants no app admin access.
+        me = c.get("/auth/me").json()
+        self.assertEqual((me["role"], me["team"]), ("user", "acme"))
+        self.assertEqual(c.get(LOGIN).headers["location"], "/#/")
         self.assertEqual(self.api(c), a)
-        self.assertEqual(c.get(a + "/care").status_code, 200)
-        self.assertEqual(c.post(a + "/care/settings", json={}).status_code, 403)
-        self.assertEqual(c.get(a + "/market").status_code, 403)
-        self.assertEqual(c.post("/auth/members", json=dict(prior, role="admin")).status_code, 403)
+        for route in ("/care", "/market", "/seeds/setup"):
+            self.assertEqual(c.get(a + route).status_code, 200)
+        self.assertEqual(c.get("/auth/members").status_code, 403)
+        member = self.member(admin, "c")
+        self.assertEqual(member["role"], "user")
+        self.assertFalse(member["disabled"])
+        self.assertEqual(self.update_member(c, member, role="admin").status_code, 403)
+        self.assertEqual(self.update_member(c, self.member(admin, "amy"), disabled=True).status_code, 403)
         self.assertEqual(
             c.post(
                 a + "/care/create", json={"input": {"name": "顾客"}}, headers={"Idempotency-Key": uuid4().hex}
@@ -487,20 +494,66 @@ class TestSSO(TestCase):
             200,
         )
         self.assertEqual(admin.get(a + "/care").json()["data"]["room"]["name"], "顾客")
-        self.role(admin, "c", "operations")
+
+    def test_promotion_and_demotion_revoke_previous_sessions(self):
+        admin = self.connect()
+        c = self.connect("c")
+        a = self.api(c)
+        old = self.member(admin, "c")
+        self.assertEqual(self.update_member(admin, old, role="admin").status_code, 200)
+        self.assertEqual(self.update_member(admin, old, disabled=True).status_code, 409)
         self.assertEqual(c.get(a + "/care").status_code, 401)
         c = self.connect("c")
-        self.api(c)
-        self.assertEqual(c.get(a + "/care").status_code, 403)
-        self.assertEqual(c.get(a + "/market").status_code, 200)
+        self.assertEqual(self.api(c), a)
+        self.assertEqual(c.get("/auth/me").json()["role"], "admin")
+        self.assertEqual(c.get("/auth/members").status_code, 200)
+        promoted = self.member(admin, "c")
+        self.assertEqual(promoted["role"], "admin")
+        self.assertFalse(promoted["disabled"])
+        # Clients sending the full member row may change only one property at a time.
+        self.assertEqual(admin.post("/auth/members", json=dict(promoted, role="user")).status_code, 200)
+        self.assertEqual(c.get("/auth/members").status_code, 401)
+        self.assertEqual(c.get(a + "/market").status_code, 401)
+        c = self.connect("c")
+        self.assertEqual(c.get("/auth/me").json()["role"], "user")
+        self.assertEqual(c.get("/auth/members").status_code, 403)
+
+    def test_disabled_is_independent_of_role_and_survives_restart(self):
+        admin = self.connect()
+        c = self.connect("c")
+        a = self.api(c)
+        member = self.member(admin, "c")
+        self.assertEqual(self.update_member(admin, member, disabled=True).status_code, 200)
+        self.assertEqual(c.post(LOCAL).status_code, 401)
+        self.assertEqual(c.get(a + "/care").status_code, 401)
+        self.connect("c", status=403)
         self.restart()
         admin = self.connect()
         self.assertEqual(self.api(admin), a)
-        c = self.connect("c")
-        self.assertEqual(c.get("/auth/me").json()["role"], "operations")
-        self.role(admin, "c", "disabled")
-        self.assertEqual(c.post(LOCAL).status_code, 401)
         self.connect("c", status=403)
+        disabled = self.member(admin, "c")
+        self.assertEqual(disabled["role"], "user")
+        self.assertTrue(disabled["disabled"])
+        self.assertEqual(self.update_member(admin, disabled, role="admin").status_code, 422)
+        self.assertEqual(self.update_member(admin, disabled, disabled=False).status_code, 200)
+        self.assertFalse(self.member(admin, "c")["disabled"])
+        c = self.connect("c")
+        self.assertEqual(c.get("/auth/me").json()["role"], "user")
+        self.assertEqual(self.api(c), a)
+        self.assertEqual(c.get(a + "/market").status_code, 200)
+
+    def test_rejects_removed_roles_and_invalid_status_updates(self):
+        admin = self.connect()
+        c = self.connect("c")
+        member = self.member(admin, "c")
+        for role in ("pending", "operations", "support", "personal", "disabled", "unknown"):
+            with self.subTest(role=role):
+                self.assertEqual(self.update_member(admin, member, role=role).status_code, 422)
+        for changes in ({}, {"disabled": "false"}, {"disabled": 1}, {"role": "admin", "disabled": True}):
+            with self.subTest(changes=changes):
+                self.assertEqual(self.update_member(admin, member, **changes).status_code, 422)
+        self.assertEqual(self.member(admin, "c"), member)
+        self.assertEqual(c.get("/auth/me").json()["role"], "user")
 
     def test_team_scope_and_admin_boundaries(self):
         with patch.dict(os.environ, {"AIEC_SSO_SCOPE": "team"}):
@@ -510,11 +563,82 @@ class TestSSO(TestCase):
         other = self.connect("ben", "bee")
         for user, expected in ((other, 404), (admin, 403)):
             record = user.get("/auth/members").json()["members"][0]
-            self.assertEqual(
-                admin.post("/auth/members", json=dict(record, role="support")).status_code, expected
-            )
+            self.assertEqual(self.update_member(admin, record, role="user").status_code, expected)
+            self.assertEqual(self.update_member(admin, record, disabled=True).status_code, expected)
         self.assertEqual(admin.get("/auth/me").json()["role"], "admin")
         self.assertEqual(other.get("/auth/me").json()["role"], "admin")
+
+    def test_upgrade_old_roles_keeps_spaces_disables_stale_sessions_and_is_idempotent(self):
+        admin = self.connect()
+        team_base = self.api(admin)
+        legacy = ("personal", "operations", "support", "pending", "disabled", "unrecognized")
+        before = {}
+        for role in legacy:
+            member = self.connect(role, None if role == "personal" else "acme")
+            before[role] = member.get("/auth/me").json()
+
+        store = self.app.sso.directory.store
+        with store.transaction() as db:
+            # Recreate the seven-column table shipped before the two-role migration.
+            db.execute("ALTER TABLE sso_staff RENAME TO new_staff")
+            db.execute("""CREATE TABLE sso_staff(
+                actor TEXT PRIMARY KEY, person TEXT, w TEXT, role TEXT, revision INTEGER, platform_role TEXT,
+                last_login TEXT, UNIQUE(w,person))""")
+            db.execute("""INSERT INTO sso_staff
+                SELECT actor, person, w, role, revision, platform_role, last_login FROM new_staff""")
+            db.execute("DROP TABLE new_staff")
+            for role, old in before.items():
+                actor = old["member"]
+                db.execute("UPDATE sso_staff SET role=? WHERE actor=?", (role, actor))
+                # A migrated user must receive the missing grants, not just a new label.
+                db.execute("UPDATE policy_permissions SET active=0 WHERE actor=?", (actor,))
+                db.execute("UPDATE support_permissions SET active=0 WHERE actor=?", (actor,))
+                db.execute("UPDATE members SET active=0 WHERE actor=?", (actor,))
+
+        self.restart()
+        with store.connection() as db:
+            for role, old in before.items():
+                actor = old["member"]
+                record = db.execute("SELECT role,disabled,revision FROM sso_staff WHERE actor=?", (actor,)).fetchone()
+                self.assertEqual(tuple(record), ("user", int(role in ("disabled", "unrecognized")), 2))
+                self.assertIsNone(db.execute("SELECT 1 FROM sessions WHERE actor=?", (actor,)).fetchone())
+                for table in ("members", "organization_members", "policy_permissions",
+                              "support_permissions", "support_state_permissions"):
+                    states = [x[0] for x in db.execute("SELECT active FROM " + table + " WHERE actor=?", (actor,))]
+                    self.assertEqual(set(states), {int(not record["disabled"])})
+        admin = self.connect()
+        self.assertEqual(admin.get("/auth/me").json()["role"], "admin")
+        self.assertEqual(self.api(admin), team_base)
+        for role in legacy:
+            if role in ("disabled", "unrecognized"):
+                self.connect(role, status=403)
+                continue
+            member = self.connect(role, None if role == "personal" else "acme")
+            self.assertEqual(member.get("/auth/me").json(), before[role])
+            base = self.api(member)
+            self.assertEqual(base == team_base, role != "personal")
+            self.assertEqual(member.get(base + "/care").status_code, 200)
+            self.assertEqual(member.get(base + "/market").status_code, 200)
+            self.assertEqual(member.get("/auth/members").status_code, 403)
+        self.restart()
+        with store.connection() as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM sso_staff WHERE revision=2").fetchone()[0], len(legacy))
+            self.assertEqual(db.execute("SELECT count(*) FROM sso_staff WHERE disabled=1").fetchone()[0], 2)
+
+    def test_existing_team_user_can_bootstrap_first_admin_and_demotion_sticks(self):
+        with patch.dict(os.environ, {"AIEC_SSO_ADMINS": "{}"}):
+            self.restart()
+            first = self.connect()
+            self.assertEqual(first.get("/auth/me").json()["role"], "user")
+            self.assertEqual(first.get("/auth/members").status_code, 403)
+        self.restart()
+        admin = self.connect()
+        self.assertEqual(admin.get("/auth/me").json()["role"], "admin")
+        self.connect("second")
+        self.assertEqual(self.update_member(admin, self.member(admin, "second"), role="admin").status_code, 200)
+        second = self.connect("second")
+        self.assertEqual(self.update_member(second, self.member(second, "amy"), role="user").status_code, 200)
+        self.assertEqual(self.connect().get("/auth/me").json()["role"], "user")
 
     def test_expiry_and_external_revocation(self):
         c = self.connect()

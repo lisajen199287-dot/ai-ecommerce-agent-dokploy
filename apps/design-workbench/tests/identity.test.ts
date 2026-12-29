@@ -1,13 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mayVisit } from '../src/identity.ts';
+import { canManageMembers, roles } from '../src/identity.ts';
 
-test('企业岗位限制适用于菜单和带查询参数的直达地址', () => {
-  const paths = ['/support/inbox?demo=1', '/support/analytics', '/ads/creative', '/tasks', '/data/connections'];
-  for (const role of ['pending', 'disabled'] as const) assert.equal(paths.some(p => mayVisit(p, role)), false);
-  assert.deepEqual(paths.filter(p => mayVisit(p, 'support')), paths.slice(0, 2));
-  assert.deepEqual(paths.filter(p => mayVisit(p, 'operations')), paths.slice(2));
-  for (const role of ['personal', 'admin'] as const) assert.equal(paths.every(p => mayVisit(p, role)), true);
+test('角色只有管理员和普通用户，停用是独立的账号状态', () => {
+  assert.deepEqual(roles, { admin: '管理员', user: '普通用户' });
+});
+
+test('仅企业空间的管理员可以管理成员', () => {
+  assert.equal(canManageMembers({ role: 'admin', team: 'company' }), true);
+  assert.equal(canManageMembers({ role: 'user', team: 'company' }), false);
+  assert.equal(canManageMembers({ role: 'user', team: '' }), false);
+  assert.equal(canManageMembers({ role: 'admin', team: '' }), false);
+  assert.equal(canManageMembers(null), false);
 });
 
 test('共享浏览器的成员不会读到其他人的草稿或旧会话', async () => {
@@ -82,7 +86,7 @@ test('其他标签页退出或后退恢复缓存时先核验身份，避免自�
     assert.equal(root.hidden, true);
     response = new Response(null, { status: 403 });
     await handlers.get('visibilitychange')!();
-    response = Response.json({ ...user, role: 'support' });
+    response = Response.json({ ...user, role: 'user' });
     await handlers.get('poll')!();
     assert.deepEqual(requests, Array(4).fill('./auth/me'));
     assert.deepEqual(navigations, ['./auth/cangshan/signed-out', './auth/cangshan/signed-out', './']);

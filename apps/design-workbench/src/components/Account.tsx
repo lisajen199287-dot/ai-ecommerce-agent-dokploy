@@ -3,18 +3,23 @@ import {
   LogOut,
   UsersRound,
   RefreshCw,
-  ShieldCheck,
   ChevronRight,
   Headset,
   Database,
   Megaphone,
   Package,
 } from 'lucide-react';
-import { signedOutPath, roles, type Role, type Account, mayVisit } from '../identity';
+import { signedOutPath, roles, type Role, type Account, canManageMembers } from '../identity';
 import { Modal } from './Shared';
 import '../account.css';
 
-type Member = Pick<Account, 'member' | 'account' | 'name' | 'role'> & { revision: number; lastLogin: string };
+type Member = Pick<Account, 'member' | 'account' | 'name' | 'role'> & {
+  revision: number;
+  lastLogin: string;
+  disabled: boolean;
+};
+type Change = { role: Role } | { disabled: boolean };
+
 function SignOut() {
   return (
     <form action="./auth/cangshan/logout" method="post">
@@ -37,34 +42,6 @@ function Profile({ user }: { user: Account }) {
     </div>
   );
 }
-export function PermissionGate({ user }: { user: Account }) {
-  const [checking, setChecking] = useState(false);
-  return (
-    <main className="ac-gate">
-      <section className="ac-box">
-        <ShieldCheck size={30} />
-        <h1>等待企业分配岗位</h1>
-        <p>你已登录「{user.workspace.name}」。请联系企业管理员，在「成员与权限」中为你分配岗位后重新登录。</p>
-        <Profile user={user} />
-        <div className="ac-buttons">
-          <SignOut />
-          <button
-            className="button primary"
-            disabled={checking}
-            onClick={() => {
-              setChecking(true);
-              location.reload();
-            }}
-          >
-            <RefreshCw size={16} />
-            刷新授权状态
-          </button>
-        </div>
-      </section>
-    </main>
-  );
-}
-
 const links = [
   { title: '多维数据整合', detail: '导入商品与消费者资料', icon: Database, path: '/ads/integration' },
   { title: '市场洞察', detail: '查看趋势与经营机会', icon: Package, path: '/insights/opportunities' },
@@ -74,38 +51,43 @@ const links = [
 export function AccountHome({ user }: { user: Account }) {
   return (
     <section className="ac-home">
-      <small>电商经营工作台</small>
+      <small>电商经营工作台 · {user.team ? '企业空间' : '个人空间'}</small>
       <h1>{user.workspace.name}</h1>
       <p>
         {user.name}，欢迎回来。你正以{roles[user.role]}身份使用工作台。
       </p>
       <div className="ac-links">
-        {links
-          .filter((x) => mayVisit(x.path))
-          .map(({ icon: Icon, title, detail, path }) => (
-            <a key={path} href={'#' + path}>
-              <Icon size={21} />
-              <div>
-                <strong>{title}</strong>
-                <small>{detail}</small>
-              </div>
-              <ChevronRight size={18} />
-            </a>
-          ))}
+        {links.map(({ icon: Icon, title, detail, path }) => (
+          <a key={path} href={'#' + path}>
+            <Icon size={21} />
+            <div>
+              <strong>{title}</strong>
+              <small>{detail}</small>
+            </div>
+            <ChevronRight size={18} />
+          </a>
+        ))}
       </div>
     </section>
   );
 }
 export function AccountDialog({ user, close }: { user: Account; close: () => void }) {
-  const admin = user.role === 'admin';
+  const admin = canManageMembers(user);
   const [members, setMembers] = useState<Member[]>([]),
     [busy, setBusy] = useState(false),
     [query, find] = useState('');
   const [error, warn] = useState(''),
     [notice, say] = useState('');
-  async function load(m?: Member, role?: Role) {
-    if (m && role && !confirm('将「' + m.name + '」的岗位更新为「' + roles[role] + '」？当前登录会立即失效。'))
-      return;
+  async function load(m?: Member, change?: Change) {
+    if (!admin || busy || m?.member === user.member) return;
+    if (m && change) {
+      const message = 'role' in change
+        ? '将「' + m.name + '」的角色改为「' + roles[change.role] + '」？该成员需重新登录。'
+        : change.disabled
+          ? '停用「' + m.name + '」？该成员将立即失去本企业的访问权限。'
+          : '启用「' + m.name + '」？该成员将恢复「' + roles[m.role] + '」权限。';
+      if (!confirm(message)) return;
+    }
     setBusy(true);
     warn('');
     say('');
@@ -116,7 +98,7 @@ export function AccountDialog({ user, close }: { user: Account; close: () => voi
           ? {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'X-AIEC-Member': user.member },
-              body: JSON.stringify({ member: m.member, revision: m.revision, role }),
+              body: JSON.stringify({ member: m.member, revision: m.revision, ...change }),
             }
           : { cache: 'no-store', headers: { 'X-AIEC-Member': user.member } },
       );
@@ -127,7 +109,10 @@ export function AccountDialog({ user, close }: { user: Account; close: () => voi
       const data = await response.json();
       if (!response.ok) throw Error(data.detail || '无法读取成员');
       setMembers(data.members);
-      if (m && role) say(m.name + ' 已更新为' + roles[role] + '。');
+      if (m && change) {
+        const result = 'role' in change ? '角色已更新为' + roles[change.role] : change.disabled ? '已停用' : '已启用';
+        say('「' + m.name + '」' + result + '。');
+      }
     } catch (e) {
       warn(e instanceof Error ? e.message : '更新失败，请重试。');
     } finally {
@@ -145,7 +130,7 @@ export function AccountDialog({ user, close }: { user: Account; close: () => voi
       <div className="modal-body ac-body">
         <Profile user={user} />
         <p>
-          当前空间　<strong>{user.workspace.name}</strong>
+          {user.team ? '企业空间' : '个人空间'}　<strong>{user.workspace.name}</strong>
           {user.team && <small>企业 ID　{user.team}</small>}
         </p>
         {admin && (
@@ -161,7 +146,7 @@ export function AccountDialog({ user, close }: { user: Account; close: () => voi
               </button>
             </div>
             <p>
-              成员使用仓山企业账号首次登录后会出现在这里。运营负责商品、广告与数据，客服负责接待与统计。管理员可管理全部业务和成员权限。
+              普通用户可使用全部业务功能。管理员还可以更改成员角色、停用或启用账号。
             </p>
             <input
               type="search"
@@ -181,6 +166,7 @@ export function AccountDialog({ user, close }: { user: Account; close: () => voi
                       {m.member === user.member ? '（我）' : ''}
                     </strong>
                     <small>账号 ID　{m.account}</small>
+                    {m.disabled && <span className="ac-disabled">已停用</span>}
                   </div>
                   <small>
                     上次登录
@@ -190,22 +176,26 @@ export function AccountDialog({ user, close }: { user: Account; close: () => voi
                   {m.member === user.member ? (
                     <b>{roles[m.role]}</b>
                   ) : (
-                    <select
-                      aria-label={m.name + '的岗位'}
-                      disabled={busy}
-                      value={m.role}
-                      onChange={(e) => load(m, e.target.value as Role)}
-                    >
-                      {m.role === 'pending' && (
-                        <option value="pending" disabled>
-                          待分配
-                        </option>
-                      )}
-                      <option value="operations">运营</option>
-                      <option value="support">客服</option>
-                      <option value="admin">企业管理员</option>
-                      <option value="disabled">停用账号</option>
-                    </select>
+                    <>
+                      <select
+                        aria-label={m.name + '的角色'}
+                        disabled={busy || m.disabled}
+                        value={m.role}
+                        onChange={(e) => load(m, { role: e.target.value as Role })}
+                      >
+                        <option value="user">普通用户</option>
+                        <option value="admin">管理员</option>
+                      </select>
+                      <button
+                        type="button"
+                        className={'text-button' + (m.disabled ? '' : ' ac-stop')}
+                        aria-label={(m.disabled ? '启用' : '停用') + m.name}
+                        disabled={busy}
+                        onClick={() => load(m, { disabled: !m.disabled })}
+                      >
+                        {m.disabled ? '启用' : '停用'}
+                      </button>
+                    </>
                   )}
                 </div>
               ))}

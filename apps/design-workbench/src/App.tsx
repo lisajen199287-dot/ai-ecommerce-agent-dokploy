@@ -1,6 +1,6 @@
 import { LifecyclePanel } from './workspaces/LifecyclePanel';
 import { lifecycleCanRespond, lifecycleNames } from './conversation-lifecycle';
-import {account,mayVisit} from './identity';
+import { account } from './identity';
 import {AccountHome} from './components/Account';
 import { WorkbenchShell, primaryNav } from './components/WorkbenchShell';
 import { Overview } from './components/Overview';
@@ -128,10 +128,7 @@ const ownershipNames = { assistant: '待回复', pending: '待人工接管', hum
 function App() {
   const readHash = () => location.hash.slice(1) || '/';
   const [address, setAddress] = useState(readHash);
-  const requestedAddress=careAddress(address);
-  const allowed=mayVisit(requestedAddress);
-  const [path, rawQuery = ''] = (allowed?requestedAddress:account?.role==='support'?'/support/inbox':'/').split('?');
-  useEffect(()=>{if(!allowed)location.replace('#'+path)},[allowed,path,address]);
+  const [path, rawQuery = ''] = careAddress(address).split('?');
   const params = new URLSearchParams(rawQuery);
   const lastRoutes = useRef<Record<string, string>>({});
   const [searchOpen, setSearchOpen] = useState(false);
@@ -192,7 +189,7 @@ function App() {
   }, [view]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (account?.role!=='support' && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault(); setSearchOpen(open => !open);
       }
     };
@@ -371,8 +368,8 @@ function App() {
   }
 
   const searchEntries = navigationIndex([
-    ...pages.filter(item=>mayVisit(item.route)&&(item.module!=='support'||careGroups[item.route])).map(item => ({ title: item.route === '/ads/strategies' ? '营销策略生成' : item.route === '/ads/scenarios' ? '场景化定向' : item.route === '/ads/lookalike' ? 'Lookalike 扩展' : item.route === '/ads/audiences' ? '核心受众定向' : item.route === '/ads/profiles' ? '用户画像建模' : item.title, detail: item.primary_role, route: item.route })),
-    ...primaryNav.filter(item=>mayVisit(item.route)).map(item => ({ title: item.title, detail: '工作区', route: item.route })),
+    ...pages.filter(item=>item.module!=='support'||careGroups[item.route]).map(item => ({ title: item.route === '/ads/strategies' ? '营销策略生成' : item.route === '/ads/scenarios' ? '场景化定向' : item.route === '/ads/lookalike' ? 'Lookalike 扩展' : item.route === '/ads/audiences' ? '核心受众定向' : item.route === '/ads/profiles' ? '用户画像建模' : item.title, detail: item.primary_role, route: item.route })),
+    ...primaryNav.map(item => ({ title: item.title, detail: '工作区', route: item.route })),
     { title: '商品与选品', detail: '商品中心', route: '/insights/opportunities?catalog=1' },
     ...Object.entries(marketGroups).flatMap(([route,g])=>Object.entries(g.tabs).map(([tab,title])=>({title,detail:g.title,route:route+'?tab='+tab}))),
   ], account?[]:products, [], [], account?[]:tasks);

@@ -194,7 +194,6 @@ function Modal({ title, close, children }: { title: string; close: () => void; c
     </dialog>
   );
 }
-import { account } from '../identity';
 export default function CareDesk({ path, params }: { path: string; params: URLSearchParams }) {
   const requested = params.get('workspace') || '';
   const cached = useRef<Context | undefined>(undefined);
@@ -430,12 +429,10 @@ function Workspace({ ctx, demo, path, initial }: { ctx: Context; demo: boolean; 
                 <Package size={16} />
                 商品库
               </button>
-              {account?.role !== 'support' && (
-                <button disabled={!data || busy} className="button" onClick={() => panel('settings')}>
-                  <Settings2 size={15} />
-                  接待设置
-                </button>
-              )}
+              <button disabled={!data || busy} className="button" onClick={() => panel('settings')}>
+                <Settings2 size={15} />
+                接待设置
+              </button>
             </>
           )}
           {focused && (
@@ -1578,12 +1575,10 @@ function Catalog() {
         title={r ? '给' + r.name + '推荐商品' : '客服商品库'}
         help="优先匹配商品描述、图片颜色、顾客预算和历史反馈。发送前请核实规格。"
       >
-        {account?.role !== 'support' && (
-          <button className="button" onClick={() => set(null)}>
-            <Plus size={15} />
-            添加商品
-          </button>
-        )}
+        <button className="button" onClick={() => set(null)}>
+          <Plus size={15} />
+          添加商品
+        </button>
       </Line>
       {r?.insight && <Slots items={r.insight.slots} />}
       {item !== undefined && (
@@ -1656,16 +1651,14 @@ function Catalog() {
             )}
           </div>
           <div className="cs-line">
-            {account?.role !== 'support' && (
-              <div className="cs-tools">
-                <button className="text-button" onClick={() => set(p)}>
-                  编辑
-                </button>
-                <button className="text-button" onClick={() => save('product', { id: p.id, toggle: true })}>
-                  {p.enabled ? '停用' : '启用'}
-                </button>
-              </div>
-            )}
+            <div className="cs-tools">
+              <button className="text-button" onClick={() => set(p)}>
+                编辑
+              </button>
+              <button className="text-button" onClick={() => save('product', { id: p.id, toggle: true })}>
+                {p.enabled ? '停用' : '启用'}
+              </button>
+            </div>
             {possible && p.enabled && (
               <button className="button" onClick={() => choose(p)}>
                 推荐给顾客

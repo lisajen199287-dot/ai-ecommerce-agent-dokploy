@@ -1,11 +1,7 @@
 export const roles = {
-  personal: '个人账号',
-  admin: '企业管理员',
-  operations: '运营',
-  support: '客服',
-  pending: '待分配',
-  disabled: '已停用',
-};
+  admin: '管理员',
+  user: '普通用户',
+} as const;
 export type Role = keyof typeof roles;
 export type Account = {
   member: string;
@@ -19,12 +15,8 @@ const marker =
   typeof document !== 'undefined' && document.querySelector<HTMLMetaElement>('meta[name="aiec-user"]');
 export const account: Account | null = marker ? JSON.parse(marker.content) : null;
 
-export function mayVisit(route: string, role = account?.role) {
-  const path = route.split('?')[0];
-  if (role === 'pending' || role === 'disabled') return false;
-  if (role === 'support') return path === '/support/inbox' || path === '/support/analytics';
-  if (role === 'operations') return !path.startsWith('/support/');
-  return true;
+export function canManageMembers(user: Pick<Account, 'role' | 'team'> | null) {
+  return user?.role === 'admin' && Boolean(user.team);
 }
 
 // A browser may serve several colleagues. Keep each member's drafts separate.
